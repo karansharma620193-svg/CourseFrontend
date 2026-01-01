@@ -44,13 +44,15 @@ const Home = () => {
     if (countdownIntervalRef.current)
       clearInterval(countdownIntervalRef.current);
 
-    setCountdown(20);
+    // ⏱️ 2 minutes = 120 seconds
+    setCountdown(120);
 
     countdownIntervalRef.current = setInterval(() => {
       setCountdown((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
 
-    timeoutRef.current = setTimeout(handleLogout, 20000);
+    // ⏱️ 2 minutes = 120000 ms
+    timeoutRef.current = setTimeout(handleLogout, 120000);
   };
 
   useEffect(() => {
