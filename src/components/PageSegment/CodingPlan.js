@@ -21,11 +21,13 @@ const DSAStepByStepPlan = () => {
     {
       title: "Baby Step",
       description: "We Assume, You are new to coding and know nothing",
+
       note: "Please write code for all the questions and videos taught in the course; it is not a movie; don't just watch video; write code for it as well; run and test in the compiler",
       items: [
         {
           type: "Baby Step",
-          task: "First, do this",
+          task: "Go Below",
+          link: "Go Below",
         },
         {
           type: "Python",
@@ -133,7 +135,7 @@ const DSAStepByStepPlan = () => {
         {
           type: "Pro Plan Prerequisite",
           task: "Link",
-          link: "http://videsiqna.in",
+          link: "https://videsiqna.in",
         },
       ],
     },

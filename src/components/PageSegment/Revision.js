@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 const RevisionTable = () => {
   const [completedItems, setCompletedItems] = useState(new Set());
@@ -92,10 +93,10 @@ const RevisionTable = () => {
 
   const githubProfiles = [
     {
-      url: "https://github.com/om851",
+      url: "https://github.com/Aatom003",
     },
     {
-      url: "https://github.com/Anton003",
+      url: "https://github.com/arjyo851",
     },
   ];
 
@@ -135,9 +136,12 @@ const RevisionTable = () => {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/50 p-8 mb-6">
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
-              📋This is how you maintain Revision Document
-            </h1>
+            <Link to="https://docs.google.com/document/d/1K1Ko8PSaOwseEXgIOWoseo5mdPLqkJ_H9MaxuCBgus0/edit?tab=t.0">
+              {" "}
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+                📋This is how you maintain Revision Document
+              </h1>
+            </Link>
             <p className="text-xl text-gray-600"></p>
             <div className="mt-4">
               <a

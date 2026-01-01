@@ -5,7 +5,7 @@ export default function FullStackDevelopment() {
     {
       title: "Full Stack Development",
       description: "Complete web development course",
-      link: "https://docs.google.com/document/d/1V-lqQQ4Ck86OXRzPaYO5gukUFnKqcEqb0hw8L6IWTyo/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1h0Oxg2dqCHzowF034gVDeofJpWjUXiVNbsRiZMXoXmQ/edit?tab=t.0",
       available: true,
     },
     {
@@ -83,7 +83,7 @@ export default function FullStackDevelopment() {
             Access exclusive mentorship content:
           </p>
           <a
-            href="#"
+            href="https://drive.google.com/file/d/1XTbQ4zaDrP3vmQsB7GsQW0dobci2MwF5/view?usp=sharing"
             className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
           >
             <span className="mr-2">📹</span>

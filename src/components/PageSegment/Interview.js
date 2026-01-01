@@ -74,156 +74,121 @@ export default function InterviewPrep() {
       <div className="bg-blue-50 p-6 rounded-lg mb-8">
         <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
           <span className="text-green-500 mr-2 text-xl">✅</span>
-          Key Interview Tips
+          Key Interview Guidelines
         </h2>
+
         <div className="space-y-3 text-gray-700">
           <p>
-            • <strong>About how the tech-length of life:</strong> Clearly
-            interview are not going to ask the number of significant which can
-            be asked.
+            <strong>0.</strong> Always know the total duration of the DSA coding
+            interview you are going into and the number of questions that may be
+            asked.
           </p>
+
           <p>
-            • <strong>Never give up easily:</strong> Sometimes you might not
-            give the correct answer, but never give up. Keep trying and show
-            your problem-solving skills.
+            <strong>1.</strong> When a question is asked, think in terms of
+            multiple approaches—brute force and optimized solutions. One
+            approach is to explain everything in detail and then code. A smarter
+            approach is to first check how much time is left. If time is
+            limited, briefly explain all approaches along with their time and
+            space complexities, and discuss with the interviewer which approach
+            to code instead of coding everything.
           </p>
+
           <p>
-            • <strong>Practice coding:</strong> Make sure to do robust how much
-            time is left. If tired, go left - quickly explain all the algorithm
-            and free space complexity of data structures and information science
-            as well as to order output. Even asking all big plus time.
+            <strong>2.</strong> Follow all coding etiquette and best practices
+            (as taught in coding etiquette videos). Always write your thought
+            process, and clearly mention time and space complexities. This
+            creates a good impression even if you do not fully code the
+            brute-force solution.
           </p>
+
           <p>
-            • <strong>Communication is key:</strong> Always explain your thought
-            process. Talk through your solution step by step.
+            <strong>3.</strong> Before the interview, go through recent
+            interview experiences of the company for the role you are applying
+            for, and revise the most frequently asked standard interview
+            problems from those topics.
           </p>
+
           <p>
-            • <strong>Time management:</strong> Be aware of time constraints.
-            Don't spend too much time on any single part of the solution.
+            <strong>4.</strong> After analyzing interviews of hundreds of
+            students, these mistakes have been commonly observed and repeated by
+            many candidates.
+          </p>
+
+          <p>
+            <strong>5.</strong> Have faith in God.
+          </p>
+
+          <p>
+            ➜ Before attending any interview, thoroughly review interview
+            experiences of that company.
+          </p>
+
+          <p>
+            ➜ Prepare your introduction, projects, and internship/work
+            experience in detail, including possible cross-questions that may be
+            asked.
+          </p>
+
+          <p className="bg-red-100 text-red-700 px-3 py-2 rounded font-medium">
+            ➜ THEN revise all your DSA revision notes and have faith in God.
           </p>
         </div>
       </div>
 
       {/* Behavioral Questions */}
       <div className="mb-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-          <span className="text-purple-500 mr-2 text-xl">👥</span>
-          Behavioral Interview Preparation
-        </h2>
         <div className="bg-yellow-50 p-4 rounded-lg">
           <p className="text-gray-700 mb-2">
             <strong>
-              Then prepare your intro and project + interview/work experience
-              summary in detail with some questions that can be asked:
+              HR + Managerial round prep: Get full knowledge of the company and
+              their recent news before attending this round!
             </strong>
           </p>
-          <div className="bg-red-100 p-3 rounded border-l-4 border-red-400">
-            <p className="text-red-700 font-medium">
-              Tell me about your previous data or brief and how fresh is it?
-            </p>
-          </div>
+
+          <ul className="list-disc list-inside space-y-1 text-blue-600">
+            <li>
+              <a
+                href="https://www.desiqna.in/8362/amazon-behavioural-questions-leadership-principles-question"
+                className="hover:underline"
+              >
+                Link
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.desiqna.in/8365/round-questions-behavioural-leadership-questions-interviews"
+                className="hover:underline"
+              >
+                Link
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.interviewbit.com/hr-interview-questions/"
+                className="hover:underline"
+              >
+                Link
+              </a>
+            </li>
+          </ul>
+
+          <p className="mt-3">
+            ➜{" "}
+            <a
+              href="https://github.com/ashishps1/awesome-behavioral-interviews"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-700 font-medium hover:underline"
+            >
+              https://github.com/ashishps1/awesome-behavioral-interviews
+            </a>
+          </p>
         </div>
       </div>
 
       {/* Technical Preparation */}
-      <div className="mb-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-          <span className="text-green-500 mr-2 text-xl">💻</span>
-          Technical Knowledge Preparation
-        </h2>
-        <div className="bg-gray-50 p-4 rounded-lg">
-          <p className="text-gray-700 mb-4">
-            <strong>1st - Managerial model prep</strong> - Get full knowledge of
-            the company and their recent news before attending this round.
-          </p>
-
-          <div className="space-y-2">
-            <p className="font-semibold text-gray-800">Study Resources:</p>
-            <ul className="space-y-1">
-              <li>
-                <a
-                  href="https://github.com/ashishps1/awesome-behavioral-interviews"
-                  className="text-blue-600 hover:text-blue-800 underline flex items-center"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="mr-1">🔗</span>
-                  Behavioral Interview Resources
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Java Interview Questions */}
-      <div className="mb-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-4">
-          Java Interview Questions
-        </h2>
-        <div className="grid gap-3">
-          {videoSections.map((section, index) => (
-            <div
-              key={index}
-              className="bg-white border border-gray-200 p-4 rounded-lg hover:shadow-md transition-shadow"
-            >
-              <a
-                href={section.link}
-                className="text-blue-600 hover:text-blue-800 font-medium flex items-center"
-              >
-                <span className="mr-2">▶️</span>
-                {section.title}
-              </a>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Experience Section */}
-      <div className="mb-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-          <span className="text-orange-500 mr-2 text-xl">⏰</span>
-          Previous Work Experience
-        </h2>
-        <div className="bg-blue-50 p-4 rounded-lg">
-          <p className="text-gray-700 mb-4">
-            All these will explain to you how to explain previous work
-            experience, previous projects, and design of the systems:
-          </p>
-
-          <div className="space-y-3">
-            <div>
-              <p className="font-semibold text-gray-800 mb-2">
-                Experience of Java Backend SDE/2 Selected candidates:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {experienceLinks.map((link, index) => (
-                  <a
-                    key={index}
-                    href={link.url}
-                    className="text-blue-600 hover:text-blue-800 underline bg-white px-3 py-1 rounded border"
-                  >
-                    {link.text}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="font-semibold text-gray-800 mb-2">
-                How to Articulate and Explain your work experience in Java of
-                previous company:
-              </p>
-              <a
-                href="https://drive.google.com/file/d/1FchR0eagMnlHTP9wVyDQLfOVmNPKqM6r/view?usp=sharing"
-                className="text-blue-600 hover:text-blue-800 underline bg-white px-3 py-1 rounded border inline-block"
-              >
-                Link
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* ===================== Miscellaneous ===================== */}
 
       {/* Footer Note */}
       <div className="text-center text-gray-500 text-sm mt-8 p-4 bg-gray-50 rounded-lg">

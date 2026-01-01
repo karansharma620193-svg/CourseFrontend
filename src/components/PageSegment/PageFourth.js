@@ -46,21 +46,21 @@ const StudyPlanTable = () => {
         },
       ],
     },
-    {
-      id: 3,
-      topic: "Hashing mixed",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
+    // {
+    //   id: 3,
+    //   topic: "Hashing mixed",
+    //   subtopic: "",
+    //   steps: [
+    //     {
+    //       title: "Same link",
+    //       description: "",
+    //       priority: 1,
+    //     },
+    //   ],
+    // },
     {
       id: 4,
-      topic: "Hashing Mixed With Prefix Sum",
+      topic: "Hashing Mixed With Prefix/Suffix",
       subtopic: "",
       steps: [
         {
@@ -72,7 +72,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 5,
-      topic: "Hashing Frequency Concept",
+      topic: "Hashing {Frequency Concept]",
       subtopic: "",
       steps: [
         {
@@ -84,7 +84,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 5,
-      topic: "Hashing Range Update Query",
+      topic: "Hashing [Range Update Trick]",
       subtopic: "",
       steps: [
         {
@@ -96,7 +96,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 5,
-      topic: "Hashing Kadane Algorithm",
+      topic: "Hashing  [Kadane + Prefix/Suffix Concept ]",
       subtopic: "",
       steps: [
         {
@@ -108,7 +108,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 5,
-      topic: "Hashing Trick Concept",
+      topic: "Hashing [i..j concept]",
       subtopic: "",
       steps: [
         {
@@ -120,7 +120,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 5,
-      topic: "Hashing Mathematical Concept",
+      topic: "Hashing [Mathematical formula Concept]",
       subtopic: "",
       steps: [
         {
@@ -144,7 +144,8 @@ const StudyPlanTable = () => {
     },
     {
       id: 7,
-      topic: "",
+      topic:
+        "Hashing Mixed wih Prefix +Suffix+binary Search+ Two Pointer +Sorted Set",
       subtopic: "",
       steps: [
         {
@@ -157,7 +158,21 @@ const StudyPlanTable = () => {
 
     {
       id: 8,
-      topic: "Hashing Miscellaneous",
+      topic:
+        "Hashing Mixed wih [Prefix/Suffix concept over subsequences Concept]",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          priority: 1,
+        },
+      ],
+    },
+
+    {
+      id: 9,
+      topic: "Hashing Miscellaneuos",
       subtopic: "",
       steps: [
         {
@@ -169,8 +184,44 @@ const StudyPlanTable = () => {
     },
     {
       id: 9,
-      topic: "Two Pointers",
-      subtopic: "[Fundamentals Building]",
+      topic: "Hashing + Contribution trick",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 10,
+      topic: "Hashing mixed with Bit Manipulation",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 10,
+      topic: "Hashing mixed with greedy",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 9,
+      topic: "Two Pointers Algorithm Mastery",
+      subtopic: "",
       steps: [
         {
           title: "Link",
@@ -189,7 +240,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 10,
-      topic: "Sliding Window",
+      topic: "Sliding Window Mastery",
 
       steps: [
         {
@@ -210,7 +261,7 @@ const StudyPlanTable = () => {
 
     {
       id: 11,
-      topic: "implementation+observation",
+      topic: "implementation+observation (Constructive)",
 
       steps: [
         {
@@ -321,7 +372,7 @@ const StudyPlanTable = () => {
 
     {
       id: 17,
-      topic: "heap",
+      topic: "Heap(Priority Queue)",
 
       steps: [
         {
@@ -391,7 +442,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 20,
-      topic: "Recursion and Backtracking",
+      topic: "Recursion",
 
       steps: [
         {
@@ -512,7 +563,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 26,
-      topic: "Bit Manipulation",
+      topic: "Bit Manipulation + Bit Masking Dp",
 
       steps: [
         {
@@ -529,15 +580,81 @@ const StudyPlanTable = () => {
         },
       ],
     },
+
     {
       id: 27,
-      topic: "Maths and Number Theory",
+      topic: "Maths (Part-1)",
 
       steps: [
         {
           title: "Link",
           description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 27,
+      topic: "Segment Tree +BIT",
+
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 27,
+      topic: "MO Algorithm",
+
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 27,
+      topic: "Math (part-2)",
+
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 27,
+      topic: "SOS DP+Advanced  Tree algorithms",
+
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 28,
+      topic: "Digit Dp",
+
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -656,7 +773,7 @@ const StudyPlanTable = () => {
                       {item.topic}
                     </div>
                     {item.subtopic && (
-                      <div className="text-sm text-gray-700 leading-relaxed">
+                      <div className="text-sm text-gray-700 font-bold leading-relaxed">
                         {item.subtopic}
                       </div>
                     )}
@@ -741,50 +858,8 @@ const StudyPlanTable = () => {
       </div>
 
       {/* Instructions Panel */}
-      <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <h3 className="text-sm font-medium text-blue-800 mb-3">
-          Study Instructions:
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-blue-700">
-          <div>
-            <strong>Step 1 - Written Tutorial:</strong> Start with theory and
-            concepts
-          </div>
-          <div>
-            <strong>Step 2 - Videos:</strong> Visual learning for OA + CP +
-            Interview prep
-          </div>
-          <div>
-            <strong>Step 3 - Practice:</strong> Solve problems for interview
-            preparation
-          </div>
-          <div>
-            <strong>Step 4 - Theory:</strong> Deep dive for advanced interview
-            topics
-          </div>
-        </div>
-      </div>
 
       {/* Add New Topic Form */}
-      <div className="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
-        <h3 className="text-sm font-medium text-gray-800 mb-3">
-          Quick Actions:
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          <button className="px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition-colors duration-200">
-            Add New Topic
-          </button>
-          <button className="px-3 py-1 bg-green-500 text-white text-xs rounded hover:bg-green-600 transition-colors duration-200">
-            Mark Complete
-          </button>
-          <button className="px-3 py-1 bg-purple-500 text-white text-xs rounded hover:bg-purple-600 transition-colors duration-200">
-            Export Plan
-          </button>
-          <button className="px-3 py-1 bg-orange-500 text-white text-xs rounded hover:bg-orange-600 transition-colors duration-200">
-            Reset Progress
-          </button>
-        </div>
-      </div>
     </div>
   );
 };

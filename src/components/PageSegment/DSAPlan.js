@@ -110,7 +110,7 @@ const DSAStudyPlan = () => {
         <div className="mb-6">
           <p className="text-sm text-gray-600 mb-2">[Beginner DSA plan over]</p>
           <p className="text-sm text-gray-700 mb-4">
-            Please do this summary before starting the real DSA plan →
+            Please do this Warmup before starting the real DSA plan →
             <a
               href="http://videsiqna.in"
               className="text-blue-600 underline hover:text-blue-800 ml-1"
@@ -213,30 +213,11 @@ const DSAStudyPlan = () => {
         <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-8 mb-6">
           <div className="relative h-96 overflow-hidden">
             {/* SVG for connections */}
-            <svg className="absolute inset-0 w-full h-full z-0">
-              {connections.map((conn, index) => {
-                const fromNode = roadmapNodes.find((n) => n.id === conn.from);
-                const toNode = roadmapNodes.find((n) => n.id === conn.to);
-                if (fromNode && toNode) {
-                  return (
-                    <line
-                      key={index}
-                      x1={fromNode.x + 40}
-                      y1={fromNode.y + 15}
-                      x2={toNode.x + 40}
-                      y2={toNode.y + 15}
-                      stroke="#e5e7eb"
-                      strokeWidth="2"
-                      strokeDasharray="5,5"
-                    />
-                  );
-                }
-                return null;
-              })}
-            </svg>
+
+            <img src="https://res.cloudinary.com/derywmjpv/image/upload/v1767280999/Screenshot_2026-01-01_205246_de9gyz.png"></img>
 
             {/* Topic Nodes */}
-            {roadmapNodes.map((node) => (
+            {/* {roadmapNodes.map((node) => (
               <div
                 key={node.id}
                 className={`absolute z-10 px-3 py-2 rounded-lg border-2 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer text-sm font-medium ${node.color}`}
@@ -248,22 +229,11 @@ const DSAStudyPlan = () => {
               >
                 {node.text}
               </div>
-            ))}
+            ))} */}
           </div>
         </div>
 
         {/* Bottom Note */}
-        <div className="text-center">
-          <p className="text-sm text-gray-700">
-            Please do this summary before starting the real DSA plan →
-            <a
-              href="#"
-              className="text-blue-600 underline hover:text-blue-800 ml-1"
-            >
-              Link
-            </a>
-          </p>
-        </div>
 
         {/* Action Buttons */}
 

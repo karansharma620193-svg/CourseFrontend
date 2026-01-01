@@ -27,12 +27,17 @@ export default function InterviewResources() {
       link: "https://docs.google.com/document/d/1t4Jjt2UC0KPe44KD7Jv8QCGDddU9yxR1M8LK7Mc_HT8/edit?tab=t.0",
     },
     {
+      company: "Salesforce",
+      type: "OA + Interview Prep",
+      link: "https://docs.google.com/document/d/15h9_LagZIytiOPQaK0il2_oshvKNIWR5TsllKZoO6pM/edit?tab=t.0",
+    },
+    {
       company: "Cisco",
       type: "OA + Interview Prep",
       link: "https://docs.google.com/document/d/17WWhOyuWck0v4rQ-bY1BiRHyRSFRUQdct8G7QZ4ajS0/edit",
     },
     {
-      company: "ZScalar",
+      company: "ZScaler",
       type: "OA + Interview Prep",
       link: "https://docs.google.com/document/d/14c4Qx5G-qSe-1EzMXYAeUAcvsRJVfQURjwkxGK7QxD8/edit",
     },
@@ -536,7 +541,7 @@ export default function InterviewResources() {
 
       {/* Footer */}
       <footer className="text-center mt-12 p-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-white">
-        <h3 className="text-2xl font-bold mb-2">🎯 DESIGNS</h3>
+        <h3 className="text-2xl font-bold mb-2">🎯 DESIQNA</h3>
         <p className="text-blue-100">
           Master your interview skills with comprehensive preparation materials
         </p>
