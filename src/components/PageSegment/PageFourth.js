@@ -66,6 +66,7 @@ const StudyPlanTable = () => {
         {
           title: "Same link",
           description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -78,86 +79,105 @@ const StudyPlanTable = () => {
         {
           title: "Same link",
           description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 5,
-      topic: "Hashing [Range Update Trick]",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 5,
-      topic: "Hashing  [Kadane + Prefix/Suffix Concept ]",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 5,
-      topic: "Hashing [i..j concept]",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 5,
-      topic: "Hashing [Mathematical formula Concept]",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
         },
       ],
     },
     {
       id: 6,
-      topic: "Hashing Mixed wih Prefix +Suffix+binary Search",
+      topic: "Hashing [Range Update Trick]",
       subtopic: "",
       steps: [
         {
           title: "Same link",
           description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
         },
       ],
     },
     {
       id: 7,
-      topic:
-        "Hashing Mixed wih Prefix +Suffix+binary Search+ Two Pointer +Sorted Set",
+      topic: "Hashing  [Kadane + Prefix/Suffix Concept ]",
       subtopic: "",
       steps: [
         {
           title: "Same link",
           description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
         },
       ],
     },
-
     {
       id: 8,
+      topic: "Hashing [i..j concept]",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 9,
+      topic: "Hashing [Mathematical formula Concept]",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 10,
+      topic: "Hashing Mixed wih Prefix +Suffix+binary Search",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 11,
+      topic:
+        "Hashing mixed with Prefix/Suffix Binary Search + Two Pointer + SortedSet",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 12,
+      topic: "Hashing Prefix/Suffix concept over subsequences concept]",
+      subtopic: "",
+      steps: [
+        {
+          title: "Same link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 13,
       topic:
         "Hashing Mixed wih [Prefix/Suffix concept over subsequences Concept]",
       subtopic: "",
@@ -165,185 +185,31 @@ const StudyPlanTable = () => {
         {
           title: "Same link",
           description: "",
-          priority: 1,
-        },
-      ],
-    },
-
-    {
-      id: 9,
-      topic: "Hashing Miscellaneuos",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 9,
-      topic: "Hashing + Contribution trick",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 10,
-      topic: "Hashing mixed with Bit Manipulation",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 10,
-      topic: "Hashing mixed with greedy",
-      subtopic: "",
-      steps: [
-        {
-          title: "Same link",
-          description: "",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 9,
-      topic: "Two Pointers Algorithm Mastery",
-      subtopic: "",
-      steps: [
-        {
-          title: "Link",
-          description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
-          priority: 2,
-        },
-      ],
-    },
-    {
-      id: 10,
-      topic: "Sliding Window Mastery",
-
-      steps: [
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
-          priority: 2,
-        },
-      ],
-    },
-
-    {
-      id: 11,
-      topic: "implementation+observation (Constructive)",
-
-      steps: [
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-      ],
-    },
-
-    {
-      id: 12,
-      topic: "String",
-
-      steps: [
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
-          priority: 1,
-        },
-      ],
-    },
-    {
-      id: 13,
-      topic: "Binary Search",
-
-      steps: [
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
           priority: 1,
         },
       ],
     },
     {
       id: 14,
-      topic: "Linked List",
-
+      topic: "Hashing Miscellaneous",
+      subtopic: "",
       steps: [
         {
-          title: "Link",
+          title: "Same link",
           description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
           priority: 1,
         },
       ],
     },
-
     {
       id: 15,
-      topic: "Array Warm-up",
-
+      topic: "Hashing + Contribution Tricks",
+      subtopic: "",
       steps: [
         {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-        {
-          title: "Link",
+          title: "Same link",
           description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
@@ -352,73 +218,34 @@ const StudyPlanTable = () => {
     },
     {
       id: 16,
-      topic: "Searching + Sorting",
-
+      topic: "Hashing mixed with Bit Manipulation",
+      subtopic: "",
       steps: [
         {
-          title: "Link",
+          title: "Same link",
           description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
-          priority: 1,
-        },
-      ],
-    },
-
-    {
-      id: 17,
-      topic: "Heap(Priority Queue)",
-
-      steps: [
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
-        },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
           priority: 1,
         },
       ],
     },
     {
       id: 17,
-      topic: "Greedy",
-
+      topic: "Hashing mixed with Greedy",
+      subtopic: "",
       steps: [
         {
-          title: "Link",
+          title: "Same link",
           description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
         },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/document/d/1n6sJngGMtNKCWyl80wj9H79VGb9AhUygjy7sBWpAqnY/edit?tab=t.0",
-          priority: 2,
-        },
-        {
-          title: "Link",
-          description: "",
-          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
-          priority: 3,
-        },
       ],
     },
-
     {
       id: 18,
-      topic: "Stack and Queue",
-
+      topic: "Two Pointers",
+      subtopic: "[Fundamentals Building]",
       steps: [
         {
           title: "Link",
@@ -429,21 +256,32 @@ const StudyPlanTable = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1n6sJngGMtNKCWyl80wj9H79VGb9AhUygjy7sBWpAqnY/edit?tab=t.0",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
           priority: 2,
+        },
+      ],
+    },
+    {
+      id: 19,
+      topic: "Sliding Window",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
         },
         {
           title: "Link",
           description: "",
           link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
-          priority: 3,
+          priority: 2,
         },
       ],
     },
     {
       id: 20,
-      topic: "Recursion",
-
+      topic: "implementation+observation",
       steps: [
         {
           title: "Link",
@@ -455,8 +293,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 21,
-      topic: "Binary Tree",
-
+      topic: "String",
       steps: [
         {
           title: "Link",
@@ -474,8 +311,7 @@ const StudyPlanTable = () => {
     },
     {
       id: 22,
-      topic: "Binary Search Tree",
-
+      topic: "Binary Search",
       steps: [
         {
           title: "Link",
@@ -493,13 +329,192 @@ const StudyPlanTable = () => {
     },
     {
       id: 23,
-      topic: "Dynamic Programming",
-
+      topic: "Linked List",
       steps: [
         {
           title: "Link",
           description: "",
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 24,
+      topic: "Array Warm-up",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 25,
+      topic: "Matrix",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 26,
+      topic: "Searching + Sorting",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 27,
+      topic: "Heap(Priority Queue)",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 28,
+      topic: "Greedy",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1n6sJngGMtNKCWyl80wj9H79VGb9AhUygjy7sBWpAqnY/edit?tab=t.0",
+          priority: 2,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 3,
+        },
+      ],
+    },
+    {
+      id: 29,
+      topic: "Stack and Queue",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 30,
+      topic: "Recursion and Backtracking",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 31,
+      topic: "Binary Tree",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 32,
+      topic: "Binary Search Tree",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          priority: 1,
+        },
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
+        },
+      ],
+    },
+    {
+      id: 33,
+      topic: "Dynamic Programming",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -517,9 +532,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 24,
+      id: 34,
       topic: "Graph and General Trees",
-
       steps: [
         {
           title: "Link",
@@ -541,11 +555,9 @@ const StudyPlanTable = () => {
         },
       ],
     },
-
     {
-      id: 25,
+      id: 35,
       topic: "Trie",
-
       steps: [
         {
           title: "Link",
@@ -562,9 +574,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 26,
-      topic: "Bit Manipulation + Bit Masking Dp",
-
+      id: 36,
+      topic: "Bit Manipulation",
       steps: [
         {
           title: "Link",
@@ -580,11 +591,9 @@ const StudyPlanTable = () => {
         },
       ],
     },
-
     {
-      id: 27,
-      topic: "Maths (Part-1)",
-
+      id: 37,
+      topic: "Bit Masking DP",
       steps: [
         {
           title: "Link",
@@ -592,25 +601,17 @@ const StudyPlanTable = () => {
           link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
           priority: 1,
         },
-      ],
-    },
-    {
-      id: 27,
-      topic: "Segment Tree +BIT",
-
-      steps: [
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
-          priority: 1,
+          link: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+          priority: 2,
         },
       ],
     },
     {
-      id: 27,
-      topic: "MO Algorithm",
-
+      id: 38,
+      topic: "Maths part-1",
       steps: [
         {
           title: "Link",
@@ -621,9 +622,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 27,
-      topic: "Math (part-2)",
-
+      id: 39,
+      topic: "Segment Tree+Bit",
       steps: [
         {
           title: "Link",
@@ -634,9 +634,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 27,
-      topic: "SOS DP+Advanced  Tree algorithms",
-
+      id: 40,
+      topic: "MO algorithm",
       steps: [
         {
           title: "Link",
@@ -647,9 +646,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 28,
-      topic: "Digit Dp",
-
+      id: 41,
+      topic: "Math Part-2",
       steps: [
         {
           title: "Link",
@@ -660,9 +658,32 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 28,
+      id: 42,
+      topic: "SOS DP+Advanced Tree Algorithm",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 43,
+      topic: "Digit DP",
+      steps: [
+        {
+          title: "Link",
+          description: "",
+          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          priority: 1,
+        },
+      ],
+    },
+    {
+      id: 44,
       topic: "Kumar K interview Sheet",
-
       steps: [
         {
           title: "Link",
@@ -673,9 +694,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 29,
+      id: 45,
       topic: "Contest Course",
-
       steps: [
         {
           title: "Link",
@@ -686,9 +706,8 @@ const StudyPlanTable = () => {
       ],
     },
     {
-      id: 30,
-      topic: "DSA Questions Topic wise Sheet",
-
+      id: 46,
+      topic: "DSA Questions To Prepare for interviews",
       steps: [
         {
           title: "Link",
@@ -829,37 +848,9 @@ const StudyPlanTable = () => {
                 })}
               </tr>
             ))}
-
-            {/* Empty rows to match the original table structure */}
-            {[4, 5, 6, 7, 8, 9, 10].map((rowNum) => (
-              <tr key={rowNum} className="border-b border-gray-300 h-20">
-                <td className="px-4 py-6 border-r border-gray-300 align-top">
-                  <span className="text-lg font-bold text-gray-900">
-                    {rowNum})
-                  </span>
-                </td>
-                <td className="px-4 py-6 border-r border-gray-300"></td>
-                <td className="px-4 py-6 border-r border-gray-300 text-center">
-                  <div className="text-gray-400 text-sm">-</div>
-                </td>
-                <td className="px-4 py-6 border-r border-gray-300 text-center">
-                  <div className="text-gray-400 text-sm">-</div>
-                </td>
-                <td className="px-4 py-6 border-r border-gray-300 text-center">
-                  <div className="text-gray-400 text-sm">-</div>
-                </td>
-                <td className="px-4 py-6 text-center">
-                  <div className="text-gray-400 text-sm">-</div>
-                </td>
-              </tr>
-            ))}
           </tbody>
         </table>
       </div>
-
-      {/* Instructions Panel */}
-
-      {/* Add New Topic Form */}
     </div>
   );
 };
