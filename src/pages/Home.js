@@ -315,10 +315,7 @@ const Home = () => {
 
         {/* Footer Info */}
         <div className="mt-12 text-center text-sm text-gray-500">
-          <p>
-            🔒 Protected session • Auto-logout enabled • {chapters.length}{" "}
-            chapters available
-          </p>
+          <p>🔒 Desiqna• {chapters.length} chapters available</p>
         </div>
       </main>
     </div>
