@@ -25,8 +25,9 @@ import InterviewResources from "../components/PageSegment/PageThird";
 import DSAStudyPlan from "../components/PageSegment/DSAPlan";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
 import CourseInfoJan from "../components/PageSegment/PageJan";
-import JanRevisionTable from "../components/PageSegment/RevisionJanjs";
+
 import FullStackDevelopmentJan from "../components/PageSegment/JanPage";
+import JanRevisionTable from "../components/PageSegment/RevisionJan";
 
 const JanuaryHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
