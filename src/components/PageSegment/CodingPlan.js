@@ -343,6 +343,17 @@ const DSAStepByStepPlan = () => {
                     </tbody>
                   </table>
                 </div>
+                <div class="w-full rounded-xl border-l-4 border-orange-500 bg-orange-50 p-4">
+                  <p class="text-orange-800 font-semibold">
+                    ⚠️ Important Notice
+                  </p>
+                  <p class="mt-1 text-orange-700 text-sm leading-relaxed">
+                    You are supposed to complete the <b>Beginner DSA Plan</b> in{" "}
+                    <b>30–45 days</b>. After completion, please message the{" "}
+                    <b>Manager (9798316854)</b> to request a shift to the
+                    upcoming <b>Pro DSA Cohort</b>.
+                  </p>
+                </div>
               </div>
             </div>
           ))}
