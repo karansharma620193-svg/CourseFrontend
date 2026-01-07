@@ -29,7 +29,8 @@ const Login = () => {
 
     setIsLoading(true);
     setError("");
-    // Redirect to backend which stores month in session then starts OAuth
+
+    // ✅ LOCAL backend
     window.location.href = `https://coursewebsite-1.onrender.com/auth/google?month=${encodeURIComponent(
       selectedMonth
     )}`;
@@ -96,7 +97,7 @@ const Login = () => {
               <p className="text-sm text-center mt-2 text-purple-100">
                 Need help?{" "}
                 <a href="mailto:admin@example.com" className="underline">
-                  Contact admin
+                  Contact admin-
                 </a>
               </p>
             </div>

@@ -1,43 +1,46 @@
 import React, { useEffect, useState } from "react";
 import api from "../api/api";
-import Home from "./Home";
+import JanuaryHome from "./JanuaryHome";
+import DecemberHome from "./DecemberHome";
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [courseTitle, setCourseTitle] = useState("");
-  const [modules, setModules] = useState([]);
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
-    const fetchCourse = async () => {
+    const loadDashboard = async () => {
       try {
-        const res = await api.get("/course");
-        setCourseTitle(res.data.courseTitle || "");
-        setModules(res.data.modules || []);
-      } catch (err) {
-        setError("Failed to load dashboard data");
+        const res = await api.get("/auth/check");
+        setUser(res.data.user);
+      } catch {
+        // handled by ProtectedRoute
       } finally {
-        setLoading(false); // 🔥 always runs
+        setLoading(false);
       }
     };
 
-    fetchCourse();
+    loadDashboard();
   }, []);
 
   if (loading) {
     return <div className="p-8 text-center">Loading dashboard...</div>;
   }
 
-  if (error) {
-    return <div className="p-8 text-center text-red-500">{error}</div>;
-  }
+  // 🔐 BACKEND-DRIVEN RENDERING
+  switch (user.month) {
+    case "January":
+      return <JanuaryHome />;
 
-  return (
-    <div className="p-6">
-      <h1 className="text-xl font-semibold mb-4">{courseTitle}</h1>
-      <Home />
-    </div>
-  );
+    case "December":
+      return <DecemberHome />;
+
+    default:
+      return (
+        <div className="p-8 text-center text-red-500">
+          You are not enrolled in any active cohort.
+        </div>
+      );
+  }
 };
 
 export default Dashboard;

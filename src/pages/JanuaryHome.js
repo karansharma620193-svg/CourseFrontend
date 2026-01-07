@@ -24,8 +24,9 @@ import FullStackDevelopment from "../components/PageSegment/PageSecond";
 import InterviewResources from "../components/PageSegment/PageThird";
 import DSAStudyPlan from "../components/PageSegment/DSAPlan";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
+import CourseInfoJan from "../components/PageSegment/PageJan";
 
-const Home = () => {
+const JanuaryHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
   const [countdown, setCountdown] = useState(20);
   const timeoutRef = useRef(null);
@@ -134,7 +135,7 @@ const Home = () => {
       title: "Course Overview",
       subtitle: "Get started with the fundamentals",
       icon: BookOpen,
-      component: <CourseInfo />,
+      component: <CourseInfoJan />,
       color: "from-blue-500 to-blue-600",
     },
     {
@@ -324,4 +325,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default JanuaryHome;

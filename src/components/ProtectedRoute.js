@@ -3,33 +3,22 @@ import { useEffect, useState } from "react";
 import api from "../api/api";
 
 const ProtectedRoute = ({ children }) => {
-  const [auth, setAuth] = useState("loading"); // loading | authenticated | unauthenticated
+  const [state, setState] = useState("loading");
 
   useEffect(() => {
-    let mounted = true;
-
-    const checkAuth = async () => {
-      try {
-        await api.get("/auth/check");
-        if (mounted) setAuth("authenticated");
-      } catch {
-        if (mounted) setAuth("unauthenticated");
-      }
-    };
-
-    checkAuth();
-    return () => {
-      mounted = false;
-    };
+    api
+      .get("/auth/check")
+      .then((res) => {
+        localStorage.setItem("userMonth", res.data.user.month); // ✅ store allowed month
+        setState("ok");
+      })
+      .catch(() => {
+        setState("fail");
+      });
   }, []);
 
-  if (auth === "loading") {
-    return <div className="p-8 text-center">Checking session...</div>;
-  }
-
-  if (auth === "unauthenticated") {
-    return <Navigate to="/" replace />;
-  }
+  if (state === "loading") return <p>Checking session...</p>;
+  if (state === "fail") return <Navigate to="/" replace />;
 
   return children;
 };
