@@ -25,6 +25,8 @@ import InterviewResources from "../components/PageSegment/PageThird";
 import DSAStudyPlan from "../components/PageSegment/DSAPlan";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
 import CourseInfoJan from "../components/PageSegment/PageJan";
+import JanRevisionTable from "../components/PageSegment/RevisionJanjs";
+import FullStackDevelopmentJan from "../components/PageSegment/JanPage";
 
 const JanuaryHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -143,7 +145,7 @@ const JanuaryHome = () => {
       title: "Very Important Document for Placement",
       subtitle: "Build your professional profile",
       icon: FileText,
-      component: <RevisionTable />,
+      component: <JanRevisionTable />,
       color: "from-purple-500 to-purple-600",
     },
     {
@@ -183,7 +185,7 @@ const JanuaryHome = () => {
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
-      component: <FullStackDevelopment />,
+      component: <FullStackDevelopmentJan />,
       color: "from-indigo-500 to-indigo-600",
     },
     {
