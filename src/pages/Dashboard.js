@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import api from "../api/api";
 import JanuaryHome from "./JanuaryHome";
 import DecemberHome from "./DecemberHome";
+import NovemberHome from "./NovemberHome";
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -33,6 +34,9 @@ const Dashboard = () => {
 
     case "December":
       return <DecemberHome />;
+
+    case "November":
+      return <NovemberHome />;
 
     default:
       return (
