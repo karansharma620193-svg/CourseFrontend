@@ -1,6 +1,7 @@
 import React from "react";
-import StudyPlanTable from "../PageSegment/PageFourth";
-const DSAStudyPlan = () => {
+
+import StudyPlanTableJan from "./PageFourthJan";
+const DSAStudyPlanJan = () => {
   const roadmapNodes = [
     {
       id: 1,
@@ -240,9 +241,9 @@ const DSAStudyPlan = () => {
         {/* Progress Tracker */}
         <div className="mt-8 bg-gray-100 rounded-lg p-4"></div>
       </div>
-      <StudyPlanTable />
+      <StudyPlanTableJan />
     </>
   );
 };
 
-export default DSAStudyPlan;
+export default DSAStudyPlanJan;

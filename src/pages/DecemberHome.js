@@ -22,8 +22,9 @@ import DSAStepByStepPlan from "../components/PageSegment/CodingPlan";
 import InterviewPrep from "../components/PageSegment/Interview";
 import FullStackDevelopment from "../components/PageSegment/PageSecond";
 import InterviewResources from "../components/PageSegment/PageThird";
-import DSAStudyPlan from "../components/PageSegment/DSAPlan";
+
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
+import DSAStudyPlanDec from "../components/PageSegment/DSAPlaDec";
 
 const DecemberHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -158,7 +159,7 @@ const DecemberHome = () => {
       title: "Pro DSA Plan",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
-      component: <DSAStudyPlan />,
+      component: <DSAStudyPlanDec />,
       color: "from-orange-500 to-orange-600",
     },
     {
