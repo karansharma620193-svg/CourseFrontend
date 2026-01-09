@@ -106,7 +106,7 @@ const Login = () => {
           {/* Month selection dropdown */}
           <div className="mb-6">
             <label className="block text-white text-sm font-semibold mb-3">
-              Select Your Month
+              Select Your Batch Month
             </label>
             <select
               value={selectedMonth}
