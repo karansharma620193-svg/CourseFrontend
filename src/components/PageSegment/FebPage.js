@@ -5,7 +5,7 @@ export default function FullStackDevelopmentFeb() {
     {
       title: "Full Stack Development",
       description: "Complete web development course",
-      link: "https://docs.google.com/document/d/1KzFSmxHB4WIwwcHle7YcChdzbOHF0MA_sHn2_sLandg/edit?usp=sharing",
+      link: "https://docs.google.com/document/d/1GJk1B2Cd1g0SDOl-WN659aw8xTJo4LVBPHtG4A4tQQw/edit?usp=sharing",
       available: true,
     },
     {

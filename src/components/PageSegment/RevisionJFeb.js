@@ -86,7 +86,7 @@ const FebRevisionTable = () => {
     {
       title: "51 hour Off Campus course",
       action: "Watch all the videos and read all the articles",
-      link: "https://docs.google.com/document/d/1dFnjNWI1rwMJveBYUk34XVBgm8r15IStLQ2kaDpe2KY/edit?usp=sharing",
+      link: "https://docs.google.com/document/d/1cOqKzPGpt2Zr8Rj3MkwyC4MNKo5hFiD1jz3Wh7QJ88U/edit?usp=sharing",
       type: "course",
     },
   ];
