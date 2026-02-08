@@ -14,8 +14,6 @@ const Dashboard = () => {
       try {
         const res = await api.get("/auth/check");
         setUser(res.data.user);
-      } catch {
-        // handled by ProtectedRoute
       } finally {
         setLoading(false);
       }
@@ -28,18 +26,20 @@ const Dashboard = () => {
     return <div className="p-8 text-center">Loading dashboard...</div>;
   }
 
-  // 🔐 BACKEND-DRIVEN RENDERING
-  switch (user?.month?.trim()?.toLowerCase()) {
+  // ✅ IMPORTANT: no toLowerCase()
+  const month = user?.month?.trim();
+
+  console.log("MONTH USED IN SWITCH:", month);
+
+  switch (month) {
     case "January":
       return <JanuaryHome />;
     case "February":
       return <FebruaryHome />;
     case "December":
       return <DecemberHome />;
-
     case "November":
       return <NovemberHome />;
-
     default:
       return (
         <div className="p-8 text-center text-red-500">

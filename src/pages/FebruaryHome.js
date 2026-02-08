@@ -16,17 +16,14 @@ import {
 import { useNavigate } from "react-router-dom";
 
 // Import your actual components
-import CourseInfo from "../components/PageSegment/PageFirst";
-import RevisionTable from "../components/PageSegment/Revision";
+
 import DSAStepByStepPlan from "../components/PageSegment/CodingPlan";
 import InterviewPrep from "../components/PageSegment/Interview";
 
 import InterviewResources from "../components/PageSegment/PageThird";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
-import CourseInfoJan from "../components/PageSegment/PageJan";
 
 import FullStackDevelopmentJan from "../components/PageSegment/JanPage";
-import JanRevisionTable from "../components/PageSegment/RevisionJan";
 import DSAStudyPlanJan from "../components/PageSegment/DSAPlanJan";
 import CourseInfoFeb from "../components/PageSegment/PageFeb";
 import FullStackDevelopmentFeb from "../components/PageSegment/FebPage";
