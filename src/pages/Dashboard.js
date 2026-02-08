@@ -29,7 +29,7 @@ const Dashboard = () => {
   }
 
   // 🔐 BACKEND-DRIVEN RENDERING
-  switch (user.month) {
+  switch (user?.month?.trim()?.toLowerCase()) {
     case "January":
       return <JanuaryHome />;
     case "February":
