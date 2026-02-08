@@ -3,6 +3,7 @@ import api from "../api/api";
 import JanuaryHome from "./JanuaryHome";
 import DecemberHome from "./DecemberHome";
 import NovemberHome from "./NovemberHome";
+import FebruaryHome from "./FebruaryHome";
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -31,7 +32,8 @@ const Dashboard = () => {
   switch (user.month) {
     case "January":
       return <JanuaryHome />;
-
+    case "February":
+      return <FebruaryHome />;
     case "December":
       return <DecemberHome />;
 
