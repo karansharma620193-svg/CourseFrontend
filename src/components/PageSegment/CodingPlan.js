@@ -42,7 +42,7 @@ const DSAStepByStepPlan = () => {
         {
           type: "Java",
           task: "Link",
-          link: "https://docs.google.com/document/d/1tEjKB5msG8fzp15AcRu4O0yJgM-acM3K2pjA2Lwqwto/edit",
+          link: "https://docs.google.com/document/d/1fWamZgCWZsGS_GBft4h-xSCjBjdOtGqqEXnomZ-0iN8/edit?tab=t.0",
         },
       ],
     },
@@ -272,8 +272,8 @@ const DSAStepByStepPlan = () => {
                               isCompleted
                                 ? "bg-green-50"
                                 : isHighlighted
-                                ? "bg-red-50 hover:bg-red-100"
-                                : "hover:bg-gray-50"
+                                  ? "bg-red-50 hover:bg-red-100"
+                                  : "hover:bg-gray-50"
                             }`}
                           >
                             <td className="px-4 py-4">
@@ -296,10 +296,10 @@ const DSAStepByStepPlan = () => {
                                   item.type === "Baby Step"
                                     ? "bg-purple-100 text-purple-800"
                                     : item.type === "Python"
-                                    ? "bg-blue-100 text-blue-800"
-                                    : item.type === "C++"
-                                    ? "bg-green-100 text-green-800"
-                                    : "bg-orange-100 text-orange-800"
+                                      ? "bg-blue-100 text-blue-800"
+                                      : item.type === "C++"
+                                        ? "bg-green-100 text-green-800"
+                                        : "bg-orange-100 text-orange-800"
                                 } ${
                                   isHighlighted ? "ring-2 ring-red-400" : ""
                                 }`}
