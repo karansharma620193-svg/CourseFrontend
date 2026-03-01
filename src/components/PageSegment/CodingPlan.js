@@ -128,7 +128,7 @@ const DSAStepByStepPlan = () => {
       ],
     },
     {
-      title: "Step5",
+      title: "Step4",
       description: "Pre-Requisites for DSA",
       items: [
         {
