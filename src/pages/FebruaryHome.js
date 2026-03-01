@@ -48,15 +48,15 @@ const FebruaryHome = () => {
     if (countdownIntervalRef.current)
       clearInterval(countdownIntervalRef.current);
 
-    // ⏱️ 2 minutes = 120 seconds
-    setCountdown(120);
+    // ⏱️ 10 minutes = 600 seconds
+    setCountdown(600);
 
     countdownIntervalRef.current = setInterval(() => {
       setCountdown((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
 
-    // ⏱️ 2 minutes = 120000 ms
-    timeoutRef.current = setTimeout(handleLogout, 120000);
+    // ⏱️ 10 minutes = 600000 ms
+    timeoutRef.current = setTimeout(handleLogout, 600000);
   };
 
   useEffect(() => {

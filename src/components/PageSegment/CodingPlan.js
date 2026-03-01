@@ -42,13 +42,13 @@ const DSAStepByStepPlan = () => {
         {
           type: "Java",
           task: "Link",
-          link: "https://docs.google.com/document/d/1fWamZgCWZsGS_GBft4h-xSCjBjdOtGqqEXnomZ-0iN8/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1fWamZgCWZsGS_GBft4h-xSCjBjdOtGqqEXnomZ-0iN8/edit?usp=sharing",
         },
       ],
     },
     {
       title: "Step 0",
-      description: "Second, do this",
+      description: "First, do this",
       items: [
         {
           type: "Python",
@@ -69,7 +69,7 @@ const DSAStepByStepPlan = () => {
     },
     {
       title: "Step1",
-      description: "Third, do this",
+      description: "Second, do this",
       items: [
         {
           type: "Python",
@@ -91,29 +91,7 @@ const DSAStepByStepPlan = () => {
 
     {
       title: "Step2",
-      description: "Fourth",
-      items: [
-        {
-          type: "Python",
-          task: "Link",
-          link: "https://www.hackerearth.com/practice/notes/standard-template-library/",
-        },
-        {
-          type: "C++",
-          task: "Link",
-          link: "https://docs.google.com/document/d/1A95uqkh78f71Iqwe5ANKujpVrhbeGvjK0fIZBF_K7gM/edit",
-        },
-        {
-          type: "Java",
-          task: "Link",
-          link: "https://docs.google.com/document/d/1X_FZE3GrB7BOLtsLhaNGJcL9Gy7xGTCjmd2Bmc88INo/edit",
-        },
-      ],
-    },
-
-    {
-      title: "Step3",
-      description: "Fifth",
+      description: "Third",
       items: [
         {
           type: "Question1",
@@ -127,9 +105,30 @@ const DSAStepByStepPlan = () => {
         },
       ],
     },
-
     {
-      title: "Step4",
+      title: "Step3",
+      description: "4th",
+
+      items: [
+        {
+          type: "Python",
+          task: "Link",
+          link: "https://www.geeksforgeeks.org/python-dictionary/",
+        },
+        {
+          type: "C++",
+          task: "Link",
+          link: "https://www.hackerearth.com/practice/notes/standard-template-library/",
+        },
+        {
+          type: "Java",
+          task: "Link",
+          link: "https://www.youtube.com/watch?v=rzA7UJ-hQn4&ab_channel=AnujBhaiya",
+        },
+      ],
+    },
+    {
+      title: "Step5",
       description: "Pre-Requisites for DSA",
       items: [
         {
