@@ -4,6 +4,7 @@ import JanuaryHome from "./JanuaryHome";
 import DecemberHome from "./DecemberHome";
 import NovemberHome from "./NovemberHome";
 import FebruaryHome from "./FebruaryHome";
+import MarchHome from "./MarchHome";
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -36,6 +37,8 @@ const Dashboard = () => {
       return <JanuaryHome />;
     case "February":
       return <FebruaryHome />;
+    case "March":
+      return <MarchHome />;
     case "December":
       return <DecemberHome />;
     case "November":
