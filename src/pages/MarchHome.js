@@ -30,6 +30,7 @@ import FullStackDevelopmentFeb from "../components/PageSegment/FebPage";
 import FebRevisionTable from "../components/PageSegment/RevisionJFeb";
 import CourseInfoMarch from "../components/PageSegment/PageMarch";
 import FullStackDevelopmentMarch from "../components/PageSegment/FebMarch";
+import MarchRevisionTable from "../components/PageSegment/RevisionMarch";
 
 const MarchHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -148,7 +149,7 @@ const MarchHome = () => {
       title: "Very Important Document for Placement",
       subtitle: "Build your professional profile",
       icon: FileText,
-      component: <FebRevisionTable />,
+      component: <MarchRevisionTable />,
       color: "from-purple-500 to-purple-600",
     },
     {
