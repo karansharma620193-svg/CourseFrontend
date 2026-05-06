@@ -35,6 +35,7 @@ import CourseInApril from "../components/PageSegment/PageApril";
 import AprilRevisionTable from "../components/PageSegment/RevisionApril";
 import FullStackDevelopmentApril from "../components/PageSegment/FebApril";
 import FullStackDevelopmentMay from "../components/PageSegment/MayFull";
+import CourseInMay from "../components/PageSegment/PageMay";
 
 const MayHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -145,7 +146,7 @@ const MayHome = () => {
       title: "Course Overview",
       subtitle: "Get started with the fundamentals",
       icon: BookOpen,
-      component: <CourseInApril />,
+      component: <CourseInMay />,
       color: "from-blue-500 to-blue-600",
     },
     {
