@@ -5,7 +5,7 @@ export default function FullStackDevelopmentMay() {
     {
       title: "Full Stack Development",
       description: "Complete web development course",
-      link: "fullstack dev april - https://docs.google.com/document/d/1sb7TEL4lk_0KdxAb_JU4XMvxmSfdJQ8MpcwvVpE1Dtk/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1sb7TEL4lk_0KdxAb_JU4XMvxmSfdJQ8MpcwvVpE1Dtk/edit?tab=t.0",
       available: true,
     },
     {
