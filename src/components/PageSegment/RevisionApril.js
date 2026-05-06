@@ -25,13 +25,13 @@ const AprilRevisionTable = () => {
     {
       title: "Resume Guide",
       action: "Read this article and watch the video",
-      link: "https://docs.google.com/document/d/1oGlaMLFon6a0qkDdQhOgp4D1m2RoAoHuwtxBTrGwtTo/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1tYXXCnh0YylUPGrKc1O-Ls1mjSHtANh5aZdqaujwoXE/edit?tab=t.0",
       type: "article-video",
     },
     {
       title: "LinkedIn Guide",
       action: "Read this article",
-      link: "https://docs.google.com/document/d/16yxThOHclE5oXM0WFIxCy3oDm0YtFLuD7_VfGhJJ8A0/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1M3P794Ku-4g-76PFOrQU8Tt_AydzvaeNtWKKOdJL2T0/edit?tab=t.0#heading=h.9azw7tr7i2td",
       type: "article",
     },
 
@@ -86,7 +86,7 @@ const AprilRevisionTable = () => {
     {
       title: "51 hour Off Campus course",
       action: "Watch all the videos and read all the articles",
-      link: " https://docs.google.com/document/d/1I2lszXIn9w3xLfS-F9dAQExrsRpGja9LvrFB2aHQfFU/edit?tab=t.0",
+      link: "https://docs.google.com/document/u/3/d/1WJSL7uarRTSdPggWUclHnRCbMVtxyfr6IfeQqL4fAaU/edit?tab=t.0&usp=gmail_thread",
       type: "course",
     },
   ];
