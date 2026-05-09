@@ -52,7 +52,7 @@ const CourseInApril = () => {
                 🎯 851 hour course link for hard level DSA + OA + CP
               </div>
               <a
-                href="851 hour april course link - https://docs.google.com/document/d/1vDm7jMOpcOSG_8tqzulbn2HLP0V1_7VhqqqzYhTHGT4/edit?tab=t.0"
+                href="https://docs.google.com/document/d/1vDm7jMOpcOSG_8tqzulbn2HLP0V1_7VhqqqzYhTHGT4/edit?tab=t.0"
                 className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-md"
               >
                 Access Course Link
