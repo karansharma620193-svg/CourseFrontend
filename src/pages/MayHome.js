@@ -89,7 +89,7 @@ const MayHome = () => {
   /* ======================= SECURITY PROTECTION ======================= */
   useEffect(() => {
     // Disable right click
-    const disableRightClick = (e) => e.preventDefault();
+    // const disableRightClick = (e) => e.preventDefault();
 
     // Disable copy, cut, paste
     const disableClipboard = (e) => e.preventDefault();
@@ -105,7 +105,7 @@ const MayHome = () => {
       }
     };
 
-    document.addEventListener("contextmenu", disableRightClick);
+    // document.addEventListener("contextmenu", disableRightClick);
     document.addEventListener("copy", disableClipboard);
     document.addEventListener("cut", disableClipboard);
     document.addEventListener("paste", disableClipboard);
@@ -126,7 +126,7 @@ const MayHome = () => {
     const devToolsInterval = setInterval(detectDevTools, 1000);
 
     return () => {
-      document.removeEventListener("contextmenu", disableRightClick);
+      // document.removeEventListener("contextmenu", disableRightClick);
       document.removeEventListener("copy", disableClipboard);
       document.removeEventListener("cut", disableClipboard);
       document.removeEventListener("paste", disableClipboard);
