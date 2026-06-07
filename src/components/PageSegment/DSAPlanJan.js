@@ -2,6 +2,7 @@ import React from "react";
 
 import StudyPlanTableJan from "./PageFourthJan";
 import StudyPlanTableMay from "./PageFourthMay";
+import StudyPlanTableJune from "./PageFourtJune";
 const DSAStudyPlanJan = () => {
   const roadmapNodes = [
     {
@@ -242,7 +243,7 @@ const DSAStudyPlanJan = () => {
         {/* Progress Tracker */}
         <div className="mt-8 bg-gray-100 rounded-lg p-4"></div>
       </div>
-      <StudyPlanTableMay />
+      <StudyPlanTableJune />
     </>
   );
 };
