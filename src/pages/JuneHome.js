@@ -38,6 +38,7 @@ import FullStackDevelopmentMay from "../components/PageSegment/MayFull";
 import CourseInMay from "../components/PageSegment/PageMay";
 import CourseInJune from "../components/PageSegment/PageJune";
 import JuneRevisionTable from "../components/PageSegment/RevisionJune";
+import FullStackDevelopmentJune from "../components/PageSegment/JUneFull copy";
 
 const JuneHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -196,7 +197,7 @@ const JuneHome = () => {
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
-      component: <FullStackDevelopmentMay />,
+      component: <FullStackDevelopmentJune />,
       color: "from-indigo-500 to-indigo-600",
     },
     {
