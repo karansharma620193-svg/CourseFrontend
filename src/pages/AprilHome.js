@@ -34,6 +34,7 @@ import MarchRevisionTable from "../components/PageSegment/RevisionMarch";
 import CourseInApril from "../components/PageSegment/PageApril";
 import AprilRevisionTable from "../components/PageSegment/RevisionApril";
 import FullStackDevelopmentApril from "../components/PageSegment/FebApril";
+import DSAStudyPlanApril from "../components/PageSegment/DSAPlanApril";
 
 const AprilHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -168,7 +169,7 @@ const AprilHome = () => {
       title: "Pro DSA Plan",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
-      component: <DSAStudyPlanJan />,
+      component: <DSAStudyPlanApril />,
       color: "from-orange-500 to-orange-600",
     },
     {
