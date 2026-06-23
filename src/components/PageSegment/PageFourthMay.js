@@ -22,13 +22,13 @@ const StudyPlanTableMay = () => {
         {
           title: "Hashing Practice Question List",
           description: "(Third do this for Only Interview prep)",
-          link: "https://docs.google.com/document/d/1NzfS0sHasRwIZ94CA3oL6ymzmnabn1vTpSTJiIAFDEM/edit",
+          link: "https://docs.google.com/document/d/138gUJrbiFroshoie34kA1ng0jp-195QUV_L8wGh5Pbk/edit?tab=t.0",
           priority: 3,
         },
         {
           title: "Hashing Theory for Interviews",
           description: "(Fourth do this for Only Interview prep)",
-          link: "https://docs.google.com/document/d/1zKoi25NjOLL97qlpWzI7D3FTfoRFgUSRno8liAk8odM/edit",
+          link: "https://docs.google.com/document/d/138gUJrbiFroshoie34kA1ng0jp-195QUV_L8wGh5Pbk/edit?tab=t.0",
           priority: 4,
         },
       ],

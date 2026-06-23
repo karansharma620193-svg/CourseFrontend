@@ -36,6 +36,7 @@ import AprilRevisionTable from "../components/PageSegment/RevisionApril";
 import FullStackDevelopmentApril from "../components/PageSegment/FebApril";
 import FullStackDevelopmentMay from "../components/PageSegment/MayFull";
 import CourseInMay from "../components/PageSegment/PageMay";
+import MayRevisionTable from "../components/PageSegment/RevisionMay";
 
 const MayHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -154,7 +155,7 @@ const MayHome = () => {
       title: "Very Important Document for Placement",
       subtitle: "Build your professional profile",
       icon: FileText,
-      component: <AprilRevisionTable />,
+      component: <MayRevisionTable />,
       color: "from-purple-500 to-purple-600",
     },
     {

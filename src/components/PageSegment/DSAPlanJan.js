@@ -243,7 +243,7 @@ const DSAStudyPlanJan = () => {
         {/* Progress Tracker */}
         <div className="mt-8 bg-gray-100 rounded-lg p-4"></div>
       </div>
-      <StudyPlanTableJune />
+      <StudyPlanTableMay />
     </>
   );
 };
