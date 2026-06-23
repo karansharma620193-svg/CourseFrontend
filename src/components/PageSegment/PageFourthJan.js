@@ -16,19 +16,20 @@ const StudyPlanTableJan = () => {
         {
           title: "Hashing Videos",
           description: "(Second do this for OA + CP + Interview prep)",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
+          link: "",
           priority: 2,
         },
         {
           title: "Hashing Practice Question List",
           description: "(Third do this for Only Interview prep)",
-          link: "https://docs.google.com/document/d/1NzfS0sHasRwIZ94CA3oL6ymzmnabn1vTpSTJiIAFDEM/edit",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 3,
         },
         {
           title: "Hashing Theory for Interviews",
           description: "(Fourth do this for Only Interview prep)",
-          link: "https://docs.google.com/document/d/1zKoi25NjOLL97qlpWzI7D3FTfoRFgUSRno8liAk8odM/edit",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 4,
         },
       ],
@@ -41,7 +42,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1ox7meTB0RfuO7VQ7EUc7prKVimZetas0Y2mn4eF9XxE/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -66,7 +67,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -79,7 +80,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -92,7 +93,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -105,7 +106,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -118,7 +119,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -131,7 +132,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -144,7 +145,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -158,7 +159,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -171,7 +172,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -185,7 +186,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -198,7 +199,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -211,7 +212,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -224,7 +225,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -237,7 +238,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Same link",
           description: "",
-          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?usp=sharing",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -250,7 +251,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -268,7 +269,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -286,7 +287,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -298,7 +299,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -316,7 +317,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -334,7 +335,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -352,7 +353,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -370,7 +371,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -388,7 +389,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -406,7 +407,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -424,13 +425,13 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1n6sJngGMtNKCWyl80wj9H79VGb9AhUygjy7sBWpAqnY/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 2,
         },
         {
@@ -448,7 +449,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -466,7 +467,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -478,7 +479,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -496,7 +497,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -514,13 +515,13 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1eOPwuTEbpeTy_XfobFN109OZHz-S8Hgvxh2CixABYF8/edit",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 2,
         },
         {
@@ -538,13 +539,13 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1bFmHKJDJtxO0U1t1gsr0UVWLBwssbICwBGo3llwzG6k/edit",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 2,
         },
         {
@@ -562,7 +563,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -580,13 +581,13 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 2,
         },
       ],
@@ -598,7 +599,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
         {
@@ -616,7 +617,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -628,7 +629,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -640,7 +641,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -652,7 +653,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -664,7 +665,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -676,7 +677,7 @@ const StudyPlanTableJan = () => {
         {
           title: "Link",
           description: "",
-          link: "https://docs.google.com/document/d/1DXS7BPL06yj8PEHJO86WqDIfM2tLWSsQTkmE7nVRHPw/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1bhreV65pmTBFsMGKoqDrCkBew0ugxRs4ztFmA7TnWkE/edit?tab=t.0",
           priority: 1,
         },
       ],
@@ -817,7 +818,7 @@ const StudyPlanTableJan = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                               className={`font-medium underline transition-colors duration-200 ${getLinkColor(
-                                step.priority
+                                step.priority,
                               )}`}
                             >
                               {step.title}
@@ -833,7 +834,7 @@ const StudyPlanTableJan = () => {
                           <div>
                             <span
                               className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${getPriorityBadge(
-                                step.priority
+                                step.priority,
                               )}`}
                             >
                               Priority {step.priority}
