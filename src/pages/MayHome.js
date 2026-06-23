@@ -37,6 +37,7 @@ import FullStackDevelopmentApril from "../components/PageSegment/FebApril";
 import FullStackDevelopmentMay from "../components/PageSegment/MayFull";
 import CourseInMay from "../components/PageSegment/PageMay";
 import MayRevisionTable from "../components/PageSegment/RevisionMay";
+import DSAStudyPlanMarch from "../components/PageSegment/DSAPlanMarch";
 
 const MayHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -171,7 +172,7 @@ const MayHome = () => {
       title: "Pro DSA Plan",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
-      component: <DSAStudyPlanJan />,
+      component: <DSAStudyPlanMarch />,
       color: "from-orange-500 to-orange-600",
     },
     {
