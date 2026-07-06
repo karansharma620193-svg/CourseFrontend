@@ -42,6 +42,8 @@ import FullStackDevelopmentJune from "../components/PageSegment/JUneFull copy";
 import DSAStudyPlanJune from "../components/PageSegment/DSAPlanJune";
 import JulyRevisionTable from "../components/PageSegment/JulyRevisionTable";
 import FullStackDevelopmentJuly from "../components/PageSegment/JulyFull";
+import DSAStudyPlanJuly from "../components/PageSegment/DSAPlanJuly";
+import CourseInJuly from "../components/PageSegment/PageJuly";
 
 const JulyHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -152,7 +154,7 @@ const JulyHome = () => {
       title: "Course Overview",
       subtitle: "Get started with the fundamentals",
       icon: BookOpen,
-      component: <CourseInJune />,
+      component: <CourseInJuly />,
       color: "from-blue-500 to-blue-600",
     },
     {
@@ -176,7 +178,7 @@ const JulyHome = () => {
       title: "Pro DSA Plan",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
-      component: <DSAStudyPlanJune />,
+      component: <DSAStudyPlanJuly />,
       color: "from-orange-500 to-orange-600",
     },
     {
