@@ -1,5 +1,5 @@
 import React from "react";
-import StudyPlanTableJuly from "./PageFourtJune";
+import StudyPlanTableJuly from "./PageFourtJuly";
 
 
 const DSAStudyPlanJuly = () => {
