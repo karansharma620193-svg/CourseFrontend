@@ -1,8 +1,8 @@
 import React from "react";
+import StudyPlanTableJune from "./PageFourtJunejs";
 
-import StudyPlanTableJan from "./PageFourthJan";
-import StudyPlanTableMay from "./PageFourthMay";
-import StudyPlanTableJune from "./PageFourtJune";
+
+
 const DSAStudyPlanJune = () => {
   const roadmapNodes = [
     {
