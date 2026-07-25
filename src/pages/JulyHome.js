@@ -16,13 +16,10 @@ import {
 import { useNavigate } from "react-router-dom";
 
 // Import your actual components
-
 import DSAStepByStepPlan from "../components/PageSegment/CodingPlan";
 import InterviewPrep from "../components/PageSegment/Interview";
-
 import InterviewResources from "../components/PageSegment/PageThird";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
-
 import FullStackDevelopmentJan from "../components/PageSegment/JanPage";
 import DSAStudyPlanJan from "../components/PageSegment/DSAPlanJan";
 import CourseInfoFeb from "../components/PageSegment/PageFeb";
@@ -52,7 +49,7 @@ const JulyHome = () => {
   const countdownIntervalRef = useRef(null);
   const navigate = useNavigate();
 
-  /* ======================= LOGUT ======================= */
+  /* ======================= LOGOUT ======================= */
   const handleLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");
@@ -94,56 +91,7 @@ const JulyHome = () => {
     };
   }, []);
 
-  /* ======================= SECURITY PROTECTION ======================= */
-  useEffect(() => {
-    // Disable right click
-    // const disableRightClick = (e) => e.preventDefault();
-
-    // Disable copy, cut, paste
-    const disableClipboard = (e) => e.preventDefault();
-
-    // Disable inspect shortcuts
-    const disableKeys = (e) => {
-      if (
-        e.key === "F12" ||
-        (e.ctrlKey && e.shiftKey && ["I", "C", "J"].includes(e.key)) ||
-        (e.ctrlKey && ["U", "S", "C", "V", "X"].includes(e.key))
-      ) {
-        e.preventDefault();
-      }
-    };
-
-    // document.addEventListener("contextmenu", disableRightClick);
-    document.addEventListener("copy", disableClipboard);
-    document.addEventListener("cut", disableClipboard);
-    document.addEventListener("paste", disableClipboard);
-    document.addEventListener("keydown", disableKeys);
-
-    // DevTools detection
-    const detectDevTools = () => {
-      const threshold = 160;
-      if (
-        window.outerWidth - window.innerWidth > threshold ||
-        window.outerHeight - window.innerHeight > threshold
-      ) {
-        alert("⚠️ DevTools detected! Logging out.");
-        handleLogout();
-      }
-    };
-
-    const devToolsInterval = setInterval(detectDevTools, 1000);
-
-    return () => {
-      // document.removeEventListener("contextmenu", disableRightClick);
-      document.removeEventListener("copy", disableClipboard);
-      document.removeEventListener("cut", disableClipboard);
-      document.removeEventListener("paste", disableClipboard);
-      document.removeEventListener("keydown", disableKeys);
-      clearInterval(devToolsInterval);
-    };
-  }, []);
-
-  // /* ======================= DATA ======================= */
+  /* ======================= DATA ======================= */
   const toggleChapter = (id) => {
     setExpandedChapters((prev) => ({ ...prev, [id]: !prev[id] }));
   };
