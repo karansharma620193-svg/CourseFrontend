@@ -21,9 +21,6 @@ import InterviewPrep from "../components/PageSegment/Interview";
 import InterviewResources from "../components/PageSegment/PageThird";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
 
-import DSAStudyPlanAugust from "../components/PageSegment/DSAPlanJulyAugust";
-import FullStackDevelopmentAugust from "../components/PageSegment/AugsutFull";
-import AugustRevisionTable from "../components/PageSegment/AugustRevisionTable copy";
 import CourseInSeptember from "../components/PageSegment/PageSeptember";
 import SeptemberRevisionTable from "../components/PageSegment/SeptemberRevisionTable copy";
 import DSAStudyPlanSeptember from "../components/PageSegment/DSAPlanSeptember";
@@ -125,7 +122,7 @@ const SeptemberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c5",
+      id: "c6",
       title: "Miscellaneous",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -133,7 +130,7 @@ const SeptemberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c6",
+      id: "c7",
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
@@ -141,7 +138,7 @@ const SeptemberHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c7",
+      id: "c8",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,
