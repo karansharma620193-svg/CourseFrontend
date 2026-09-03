@@ -39,7 +39,7 @@ const CourseInSeptember = () => {
             </div>
 
             <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white text-2xl font-bold py-4 px-8 rounded-2xl mb-6 shadow-lg">
-              August
+              September
             </div>
 
             <div className="text-2xl font-semibold text-gray-800 mb-8 italic">
