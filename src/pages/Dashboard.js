@@ -10,6 +10,7 @@ import MayHome from "./MayHome";
 import JuneHome from "./JuneHome";
 import JulyHome from "./JulyHome";
 import AugustHome from "./AugustHome";
+import SeptemberHome from "./SeptemberHome";
 
 const Dashboard = () => {
   const [loading, setLoading] = useState(true);
@@ -54,6 +55,8 @@ const Dashboard = () => {
       return <JulyHome />;
     case "August":
       return <AugustHome />;
+    case "September":
+      return <SeptemberHome />;
     case "December":
       return <DecemberHome />;
     case "November":
