@@ -5,7 +5,7 @@ export default function FullStackDevelopmentSeptember() {
     {
       title: "Full Stack Development",
       description: "Complete web development course",
-      link: "https://docs.google.com/document/d/1h-B-8D4RLyTn6PG9K06mXqw694wXYzkzsQlsa8ru6Kc/edit?usp=sharing",
+      link: "https://docs.google.com/document/d/1s7q5VDYUEye_-0oT79kpq9SM7aRxboSDxRYcivwi2b4/edit?tab=t.0",
       available: true,
     },
     {

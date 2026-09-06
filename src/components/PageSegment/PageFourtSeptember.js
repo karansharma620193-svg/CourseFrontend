@@ -22,7 +22,7 @@ const StudyPlanTableSeptember = () => {
         {
           title: "Hashing Practice Question List",
           description: "(Third do this for Only Interview prep)",
-          link: " https://docs.google.com/document/d/1SosypDZMd652GT3AOHnBDLHdj66ST78-5eysJi7VQq8/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1SosypDZMd652GT3AOHnBDLHdj66ST78-5eysJi7VQq8/edit?tab=t.0",
           priority: 3,
         },
         {
@@ -33,7 +33,7 @@ const StudyPlanTableSeptember = () => {
         },
       ],
     },
-    {
+  {
       id: 2,
       topic: "Hashing",
       subtopic: "[Fundamentals Building]",
@@ -250,7 +250,7 @@ const StudyPlanTableSeptember = () => {
         {
           title: "Link",
           description: "",
-          link: " https://docs.google.com/document/d/1SosypDZMd652GT3AOHnBDLHdj66ST78-5eysJi7VQq8/edit?tab=t.0",
+          link: "https://docs.google.com/document/d/1SosypDZMd652GT3AOHnBDLHdj66ST78-5eysJi7VQq8/edit?tab=t.0",
           priority: 1,
         },
         {
