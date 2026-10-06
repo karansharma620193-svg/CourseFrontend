@@ -22,9 +22,10 @@ import InterviewResources from "../components/PageSegment/PageThird";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
 
 import CourseInSeptember from "../components/PageSegment/PageSeptember";
-import SeptemberRevisionTable from "../components/PageSegment/SeptemberRevisionTable copy";
+
 import DSAStudyPlanSeptember from "../components/PageSegment/DSAPlanSeptember";
 import FullStackDevelopmentSeptember from "../components/PageSegment/SeptemberFull";
+import SeptemberRevisionTable from "../components/PageSegment/SeptemberRevisionTable copy 2";
 
 const SeptemberHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
