@@ -21,10 +21,6 @@ import InterviewPrep from "../components/PageSegment/Interview";
 import InterviewResources from "../components/PageSegment/PageThird";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
 
-import CourseInSeptember from "../components/PageSegment/PageSeptember";
-import SeptemberRevisionTable from "../components/PageSegment/SeptemberRevisionTable copy";
-import DSAStudyPlanSeptember from "../components/PageSegment/DSAPlanSeptember";
-import FullStackDevelopmentSeptember from "../components/PageSegment/SeptemberFull";
 import CourseInOctober from "../components/PageSegment/PageOctober";
 import OctoberRevisionTable from "../components/PageSegment/OctoberRevisionTable";
 import DSAStudyPlanOctober from "../components/PageSegment/DSAPlanOctober";

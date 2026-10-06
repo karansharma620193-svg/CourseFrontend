@@ -1,6 +1,6 @@
 import React from "react";
 
-import StudyPlanTableSeptember from "./PageFourtSeptember";
+
 import StudyPlanTableOctober from "./PageFourtOctober";
 
 
