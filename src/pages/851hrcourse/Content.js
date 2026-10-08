@@ -1395,6 +1395,122 @@ const SolutionChips = ({ solutions, visibleLangs, onOpenViewer }) => {
 // RESOURCE VIEWER
 // =============================================================
 
+// const ResourceViewer = ({ resource, onClose }) => {
+//   // ✅ Hooks must run unconditionally — put them FIRST.
+//   useEffect(() => {
+//     const handleKeyDown = (event) => {
+//       if (event.key === "Escape") {
+//         onClose();
+//       }
+//     };
+
+//     const blockEvent = (event) => {
+//       event.preventDefault();
+//       event.stopPropagation();
+//       return false;
+//     };
+
+//     document.addEventListener("keydown", handleKeyDown);
+//     document.addEventListener("copy", blockEvent);
+//     document.addEventListener("cut", blockEvent);
+//     document.addEventListener("paste", blockEvent);
+//     document.addEventListener("contextmenu", blockEvent);
+//     document.addEventListener("dragstart", blockEvent);
+
+//     const previousOverflow = document.body.style.overflow;
+//     document.body.style.overflow = "hidden";
+
+//     return () => {
+//       document.removeEventListener("keydown", handleKeyDown);
+//       document.removeEventListener("copy", blockEvent);
+//       document.removeEventListener("cut", blockEvent);
+//       document.removeEventListener("paste", blockEvent);
+//       document.removeEventListener("contextmenu", blockEvent);
+//       document.removeEventListener("dragstart", blockEvent);
+//       document.body.style.overflow = previousOverflow;
+//     };
+//   }, [onClose]);
+
+//   const url = cleanUrl(resource?.url);
+
+//   if (!url) {
+//     return null;
+//   }
+
+//   const viewerUrl = convertToViewerUrl(url);
+
+//   const isVideo =
+//     url.includes("drive.google.com/file/") ||
+//     url.includes("youtube.com/") ||
+//     url.includes("youtu.be/");
+
+//   const isDocument = url.includes("docs.google.com/document/");
+
+//   return (
+//     <div
+//       className="fixed inset-0 z-[9999] flex flex-col bg-slate-950 select-none"
+//       onCopy={(e) => e.preventDefault()}
+//       onCut={(e) => e.preventDefault()}
+//       onPaste={(e) => e.preventDefault()}
+//       onContextMenu={(e) => e.preventDefault()}
+//       onDragStart={(e) => e.preventDefault()}
+//     >
+//       {/* =====================================================
+//           VIEWER HEADER
+//       ===================================================== */}
+
+//       <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-slate-900 px-4 py-3">
+//         <div className="min-w-0 flex-1">
+//           <div className="flex items-center gap-2">
+//             <span className="rounded-md bg-indigo-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+//               {isVideo ? "Video" : isDocument ? "Document" : "Resource"}
+//             </span>
+//           </div>
+
+//           <h2 className="mt-1 truncate pr-4 text-sm font-semibold text-white md:text-base">
+//             {resource.title}
+//           </h2>
+//         </div>
+
+//         <div className="ml-3 flex shrink-0 items-center gap-2">
+//           <button
+//             type="button"
+//             onClick={onClose}
+//             className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-red-500"
+//             aria-label="Close viewer"
+//           >
+//             <Icon d={ICONS.close} className="h-5 w-5" />
+//           </button>
+//         </div>
+//       </div>
+
+//       {/* =====================================================
+//           VIEWER BODY
+//       ===================================================== */}
+
+//       <div className="min-h-0 flex-1 bg-slate-100">
+//         <iframe
+//           src={viewerUrl}
+//           title={resource.title}
+//           className="h-full w-full border-0"
+//           /* ✅ Fullscreen removed: no `allowFullScreen`, no "fullscreen" in allow */
+//           /* ✅ Popups & top-navigation removed: sandbox has no allow-popups,
+//                 allow-top-navigation, or allow-popups-to-escape-sandbox,
+//                 so links inside the iframe cannot open new tabs or replace
+//                 the current page. */
+//           allow="autoplay; encrypted-media"
+//           sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+//           referrerPolicy="no-referrer"
+//           loading="lazy"
+//         />
+//       </div>
+//     </div>
+//   );
+// };
+// =============================================================
+// RESOURCE VIEWER
+// =============================================================
+
 const ResourceViewer = ({ resource, onClose }) => {
   // ✅ Hooks must run unconditionally — put them FIRST.
   useEffect(() => {
@@ -1410,12 +1526,24 @@ const ResourceViewer = ({ resource, onClose }) => {
       return false;
     };
 
+    // Block keyboard copy/save shortcuts globally while viewer is open
+    const blockKeys = (event) => {
+      const ctrl = event.ctrlKey || event.metaKey;
+      const key = event.key?.toLowerCase();
+      if (ctrl && ["c", "x", "v", "a", "s", "p", "u"].includes(key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+      }
+    };
+
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("copy", blockEvent);
     document.addEventListener("cut", blockEvent);
     document.addEventListener("paste", blockEvent);
     document.addEventListener("contextmenu", blockEvent);
     document.addEventListener("dragstart", blockEvent);
+    document.addEventListener("keydown", blockKeys, true);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -1427,6 +1555,7 @@ const ResourceViewer = ({ resource, onClose }) => {
       document.removeEventListener("paste", blockEvent);
       document.removeEventListener("contextmenu", blockEvent);
       document.removeEventListener("dragstart", blockEvent);
+      document.removeEventListener("keydown", blockKeys, true);
       document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
@@ -1465,6 +1594,12 @@ const ResourceViewer = ({ resource, onClose }) => {
             <span className="rounded-md bg-indigo-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
               {isVideo ? "Video" : isDocument ? "Document" : "Resource"}
             </span>
+
+            {isDocument && (
+              <span className="rounded-md bg-amber-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                View Only
+              </span>
+            )}
           </div>
 
           <h2 className="mt-1 truncate pr-4 text-sm font-semibold text-white md:text-base">
@@ -1488,22 +1623,54 @@ const ResourceViewer = ({ resource, onClose }) => {
           VIEWER BODY
       ===================================================== */}
 
-      <div className="min-h-0 flex-1 bg-slate-100">
+      <div className="relative min-h-0 flex-1 bg-slate-100">
+        {/* The actual iframe — always rendered */}
         <iframe
           src={viewerUrl}
           title={resource.title}
-          className="h-full w-full border-0"
-          /* ✅ Fullscreen removed: no `allowFullScreen`, no "fullscreen" in allow */
-          /* ✅ Popups & top-navigation removed: sandbox has no allow-popups,
-                allow-top-navigation, or allow-popups-to-escape-sandbox,
-                so links inside the iframe cannot open new tabs or replace
-                the current page. */
+          className="absolute inset-0 h-full w-full border-0"
+          style={
+            isDocument
+              ? { pointerEvents: "none" } // ← documents: kill all interaction
+              : undefined
+          }
           allow="autoplay; encrypted-media"
           sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
           referrerPolicy="no-referrer"
           loading="lazy"
         />
+
+        {/* ✅ Transparent overlay — ONLY for documents.
+            Swallows every mouse event before it reaches the iframe,
+            so no text selection, no right-click, no drag-to-copy.
+            Videos skip this so play/pause controls still work. */}
+        {isDocument && (
+          <div
+            className="absolute inset-0 z-10"
+            style={{
+              background: "transparent",
+              cursor: "default",
+              userSelect: "none",
+            }}
+            onContextMenu={(e) => e.preventDefault()}
+            onCopy={(e) => e.preventDefault()}
+            onCut={(e) => e.preventDefault()}
+            onPaste={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+            onMouseDown={(e) => e.preventDefault()}
+          />
+        )}
       </div>
+
+      {/* =====================================================
+          FOOTER NOTE (documents only)
+      ===================================================== */}
+
+      {isDocument && (
+        <div className="shrink-0 border-t border-white/10 bg-slate-900 px-4 py-2 text-center text-[11px] text-slate-400">
+          Protected content · Copy and selection are disabled
+        </div>
+      )}
     </div>
   );
 };
