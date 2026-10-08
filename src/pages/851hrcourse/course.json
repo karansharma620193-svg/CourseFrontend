@@ -16623,8 +16623,68 @@
       "session": [],
       "questions": [],
       "solutions": []
-    }
+    },
+{
+      "topic": "Session 1",
+      "session": [
+        {
+          "title": "Intro",
+          "url": "https://drive.google.com/file/d/1pexFYj9Fdnk-UNVZo_duoHWuVD6Jr467/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1YqTwsICFocdcM3NKwhAmTn5JmrRaPWGScqYXBS_FGyM/edit"
+        }
+      ],
+      "solutions": [
+        {
+          "title": "C++",
+          "url": "https://ideone.com/Pg48MU"
+        },
+        {
+          "title": "Java",
+          "url": "https://ideone.com/Ic4hry"
+        },
+        {
+          "title": "Python",
+          "url": "https://ideone.com/plFRb6"
+        }
+      ]
+    },
 
+    {
+      "topic": "Session 2",
+      "session": [
+        {
+          "title": "Implementation Video",
+          "url": "https://drive.google.com/file/d/1lGtDVMvoFOhCqsLJfLmaytm8O5_oJJfd/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1YqTwsICFocdcM3NKwhAmTn5JmrRaPWGScqYXBS_FGyM/edit"
+        }
+      ],
+      "solutions": [
+        {
+          "title": "C++",
+          "url": "https://ideone.com/NChCQP"
+        },
+        {
+          "title": "Java",
+          "url": "https://ideone.com/PARCtU"
+        },
+        {
+          "title": "Python",
+          "url": "https://ideone.com/71chfo"
+        }
+      ]
+    }
 
     
   ]
