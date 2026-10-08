@@ -16684,7 +16684,465 @@
           "url": "https://ideone.com/71chfo"
         }
       ]
+    },
+    {
+      "topic": "Segment Tree",
+      "session": [],
+      "questions": [],
+      "solutions": []
+    },
+{
+      "topic": "Session 1",
+      "session": [
+        {
+          "title": "Intro",
+          "url": "https://drive.google.com/file/d/1j2I5koLySl58s3Dp3z8CfVfAshrhcfKZ/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Session 2",
+      "session": [
+        {
+          "title": "Intro",
+          "url": "https://drive.google.com/file/d/1_PSTL0UyGSjT-eK8H7-V1jimlxOzxAYi/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
+        }
+      ]
+      
+    },
+
+    {
+      "topic": "Session 3",
+      "session": [
+        {
+          "title": "Foundational",
+          "url": "https://drive.google.com/file/d/127iYRfURac8wIzKMI_jLwg6MZhW0IADj/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Session 4",
+      "session": [
+        {
+          "title": "Foundational",
+          "url": "https://drive.google.com/file/d/1krElB-JKCUEY8P_L0mg_dDwWllsF0jFp/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Segment Tree 5",
+      "session": [
+        {
+          "title": "Google SDE-3 Interview",
+          "url": "https://drive.google.com/file/d/1WAl8Vbx0ChEBZggj4xz99FB7zzkOZO5s/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1i6fNJla0FqtlM2-KcCVhxaJtyLY_8anzMYexu3GhSo4/edit"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Segment Tree 6",
+      "session": [
+        {
+          "title": "Leetcode Biweekly contest session",
+          "url": "https://drive.google.com/file/d/14nwOFK4h9tHhYmXeycmEuf7Dnn_c0esg/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1MIFTIFGOQu_pA9nilr29Q_R-Gi4DLxqk5mjlJ-RdWf4/edit"
+        }
+      ],
+      "solutions": [
+        {
+          "title": "C++",
+          "url": "https://leetcode.com/problems/block-placement-queries/submissions/1268209144/",
+          "url2": "https://leetcode.com/problems/block-placement-queries/submissions/1268206955/"
+        },
+        {
+         "title": "Java",
+          "url": "https://leetcode.com/problems/block-placement-queries/submissions/1268210821/",
+          "url2": "https://leetcode.com/problems/block-placement-queries/submissions/1268219823/"
+        },
+        {
+          "title": "Python",
+          "url": "https://leetcode.com/problems/block-placement-queries/submissions/1268216349/"
+          
+        }
+      ]
+      
+    },
+
+    {
+      "topic": "Segment Tree 7",
+      "session": [
+        {
+          "title": "Leetcode contest session P1",
+          "url": "https://drive.google.com/file/d/1zM2YnvczoHjC35rsSJheiYGN3VE9abNP/view?usp=sharing"
+        },
+        {
+          "title": "Leetcode contest session P2",
+          "url": "https://drive.google.com/file/d/1iSz2MRjI257Ork1qG22EQOpIaw4ZjyHR/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1UZB3ebOKdMZbEvS1KkFaKEebp6Zt5RnoAk6aUAAILIc/edit?usp=sharing"
+        }
+      ]
+      
+    },
+    {
+      "topic": "LIS DP + Segment Tree 8",
+      "session": [
+        {
+          "title": "Leetcode contest session P1",
+          "url": "https://drive.google.com/file/d/1p6jf_K7MaKGLdWzip0dW6nzoZDVy6kBv/view?usp=sharing"
+        },
+        {
+          "title": "Leetcode contest session P2",
+          "url": "https://drive.google.com/file/d/1urytwtbJrlGI-SaSj1ggZeMVhAIef2Je/view?usp=sharing"
+        },
+        {
+          "title": "Leetcode contest session P3",
+          "url": "https://drive.google.com/file/d/1mbhIPhZqN9_TMdg8qiTCTmYp6JGdt_xd/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1Pfr_RT1wq7GUbOUeTyJOp9joCEXCIkx1hSlRE3g3zMY/edit?tab=t.0"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Sorted Set",
+      "session": [],
+      "questions": [],
+      "solutions": []
+    },
+{
+      "topic": "Session 1",
+      "session": [
+        {
+          "title": "Intro",
+          "url": "https://drive.google.com/file/d/1ESAsYDDKNZnbKk2PHCV9FvtIqa7hv5VA/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/15LD53ap3lr6frBW9eUFowSnDWdnnRD4Vc-dHO_4jURQ/edit?usp=sharing"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Session 2",
+      "session": [
+        {
+          "title": "Atlassian SDE-2 OA Session",
+          "url": "https://drive.google.com/file/d/1q-v1vSn6QCUV3sm39Cqhuii5Ts4HP9s9/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/14VC06ecyA6hLuWB1IngYx3LSyNCPrF_GkRSO952RpQ0/edit"
+        }
+      ]
+      
+    },
+
+    {
+      "topic": "Session 3",
+      "session": [
+        {
+          "title": "Amazon HackOn OA Session",
+          "url": "https://drive.google.com/file/d/1xAQF474ZhSTP_3pKz26XFLhNbu5xYrSX/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1LeEukEIM2B9wNXsSOVwl9GoRgFxbWLjoHYAq3NvGnlU/edit"
+        }
+      ]
+      
+    },
+    {
+      "topic": "PBDS Sorted Multisets[4]",
+      "session": [
+        {
+          "title": "Google OA",
+          "url": "https://youtu.be/W7PBk9slc0E?si=kmeZM5NRvcoBniY2"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1n6DzruBi01ZHJvDEe4mtN5dUw24hAG7Fw5z_mB1XgJ8/edit?tab=t.0"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Hashing - \\n[i…j + Mathematical formula concept +PBDS Sorted Multisets] (5)",
+      "session": [
+        {
+          "title": "LeetCode Weekly Contest",
+          "url": "https://drive.google.com/file/d/1D6zjm-pL_EhvPZ7z3B_yUkCfSCJ6DxoF/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1366B6TzVw-6d_ROk62FVw3SZsJeskMScgC1cg3I3ECM/edit?tab=t.0"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Problem Solving",
+      "session": [
+        {
+          "title": "Google OA DSA session",
+          "url": "https://drive.google.com/file/d/15BXXB6CpRPnMA6lb_8asBcOTah4bqWUv/view?usp=sharing"
+        },
+        {
+          "title": "Google OA DSA session1",
+          "url": "https://drive.google.com/file/d/1uJp8ySm6FqIzKVqcYwht9Rhs9ZJLcN9v/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/19wSxwKFzhBgjy59QMtxQHCnQs8OKeX_gtWUOlzeqyFI/edit"
+        }
+      ]
+      
+      
+    },
+
+    {
+      "topic": "Greedy (Range Interval + Sorting + Set)[7]",
+      "session": [
+        {
+          "title": "Amazon OA Session P1",
+          "url": "https://drive.google.com/file/d/1KGDawk5u-T4gkTcvKfB3r7F2nL_V8e3t/view?usp=sharing"
+        },
+        {
+          "title": "Amazon OA Session P11",
+          "url": "https://drive.google.com/file/d/1-eG_pnuXqOAYxO1rJhxD0KENU2V8mi6H/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1Hv1Q7IRQ6LMOaGeMh5OkdS5lXuyuReXeWIChgDlkdgI/edit?tab=t.0"
+        }
+      ]
+      
+    },
+    {
+      "topic": "DP + Sorted Set[8]",
+      "session": [
+        {
+          "title": "Microsoft OA  session P1",
+          "url": "https://drive.google.com/file/d/1fJrTCfRE0zBE-zGCt8Ah4_R-RoSGwaAp/view?usp=sharing"
+        },
+        {
+          "title": "Microsoft OA  session P2",
+          "url": "https://drive.google.com/file/d/1NCm7qlN5qsIskX7eG6Nl2e8EpegGYzyH/view?usp=sharing"
+        }
+        
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/12E7-VhVEkn_hlYxV1850-cejHPEyNNm5_EWx5b6s82U/edit?tab=t.0"
+        }
+      ]
+      
+    },
+    {
+      "topic": "String + \nSorted \nSet[9]",
+      "session": [
+        {
+          "title": "Amazon OA  session P1",
+          "url": "https://www.youtube.com/watch?v=VrFHmmeRWq0&ab_channel=KumarK%5BAmazon%5D"
+        },
+        {
+          "title": "Amazon OA  session P2",
+          "url": "https://drive.google.com/file/d/1mqNRE2FUyBwmuvpBb3Cwtxym3v6xwvqB/view?usp=sharing"
+        }
+        
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1YoXWwpT_NIFsligcJ2NnP126ThawJ-RBWUmnUm14g0U/edit?tab=t.0"
+        }
+      ]
+      
+    },
+     {
+      "topic": "Inversion Count + Permutation",
+      "session": [],
+      "questions": [],
+      "solutions": []
+    },
+{
+      "topic": "Session 1",
+      "session": [
+        {
+          "title": "UBER SDE Interview Session",
+          "url": "https://drive.google.com/file/d/1C2ixfvutKjHJlsJ_z64fGq9q1cWuZI0v/view?usp=sharing"
+        },
+        {
+          "title": "Part-2",
+          "url": "https://drive.google.com/file/d/1jub2PQkWqZh3yClchT6fVlJOgsqLJuSl/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1WxyIoFwf4JF9ebLIz22kCwiSjVz_uA1zjJxfZS4fhjE/edit"
+        }
+      ],
+      "solutions": [
+        {
+          "title": "C++",
+          "url": "https://ideone.com/Rg6oKu"
+        },
+        {
+          "title": "Java",
+          "url": "https://ideone.com/Rg6oKu"
+        },
+        {
+          "title": "Python",
+          "url": "https://ideone.com/hsWPIU"
+        }
+      ]
+    },
+    {
+      "topic": "Session 2",
+      "session": [
+        {
+          "title": "Segment Tree(Upcoming)",
+          "url": ""
+        }
+       
+      ]
+      
+      
+      
+    },
+
+    {
+      "topic": "Session 3",
+      "session": [
+        {
+          "title": "Segment  DP Tree(Upcoming)",
+          "url": "#"
+        }
+       
+      ]
+      
+      
+    },
+    {
+      "topic": "Session -4",
+      "session": [
+        {
+          "title": "CodeChef Contest Session",
+          "url": "https://drive.google.com/file/d/1rAROxKaWlZwlpMwdBDDhmi7GnBn0Y2D_/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/1NKb9uIgQRmfoQ-4E7k05xIO-lwR7_SQ_Paa2mtg1Lhc/edit"
+        }
+      ]
+      
+    },
+    {
+      "topic": "Session-5",
+      "session": [
+        {
+          "title": "CodeChef Contest Session",
+          "url": "https://drive.google.com/file/d/1N7lOBgkbx74jk7Op9bQ4YAIemT9OsUll/view?usp=sharing"
+        }
+       
+      ],
+      "questions": [
+        {
+          "title": "Doc",
+          "url": "https://docs.google.com/document/d/17XnphWdzL7y9y4WUnUOwYkCTZARxjYwcc1WIQJHIqmk/edit?tab=t.0"
+        }
+      ]
+      
     }
+   
+
+
+    
+
 
     
   ]
