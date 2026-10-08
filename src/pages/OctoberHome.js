@@ -165,7 +165,7 @@ const OctoberHome = () => {
     },
     {
       id: "c5",
-      title: "851 DSA course",
+      title: "851 DSA course for October",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
       component: <MainCours />,
