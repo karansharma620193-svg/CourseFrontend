@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -29,19 +29,19 @@ import MainCours from "./851hrcourse/MainCours";
 
 const OctoberHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
-  const [countdown, setCountdown] = useState(20);
+  const [countdown, setCountdown] = useState(600);
   const timeoutRef = useRef(null);
   const countdownIntervalRef = useRef(null);
   const navigate = useNavigate();
 
   /* ======================= LOGOUT ======================= */
-  const handleLogout = () => {
+  const handleLogout = useCallback(() => {
     localStorage.removeItem("token");
     navigate("/login");
-  };
+  }, [navigate]);
 
   /* ======================= AUTO LOGOUT TIMER ======================= */
-  const resetTimer = () => {
+  const resetTimer = useCallback(() => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     if (countdownIntervalRef.current)
       clearInterval(countdownIntervalRef.current);
@@ -55,7 +55,7 @@ const OctoberHome = () => {
 
     // ⏱️ 10 minutes = 600000 ms
     timeoutRef.current = setTimeout(handleLogout, 600000);
-  };
+  }, [handleLogout]);
 
   useEffect(() => {
     const events = [
@@ -73,6 +73,55 @@ const OctoberHome = () => {
       events.forEach((e) => document.removeEventListener(e, resetTimer));
       clearTimeout(timeoutRef.current);
       clearInterval(countdownIntervalRef.current);
+    };
+  }, [resetTimer]);
+
+  /* ======================= CONTENT PROTECTION ======================= */
+  // Blocks: copy / cut / paste / right-click / drag on the shell.
+  // Blocks: Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+S, Ctrl+P, Ctrl+U, Ctrl+A, F12.
+  //
+  // ⚠️ Note: this does NOT affect any iframe (Google Docs / Drive / YouTube)
+  // because same-origin policy prevents the parent from touching iframe DOM.
+  useEffect(() => {
+    const blockDefault = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      return false;
+    };
+
+    const handleKeyDown = (event) => {
+      const key = event.key?.toLowerCase();
+      const ctrl = event.ctrlKey || event.metaKey;
+
+      // Block common save / view-source / print / select-all / copy-paste combos
+      if (ctrl && ["c", "x", "v", "s", "p", "u", "a"].includes(key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+      }
+
+      // Block F12 (DevTools) — best effort, many browsers ignore this
+      if (event.key === "F12") {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+      }
+    };
+
+    document.addEventListener("copy", blockDefault);
+    document.addEventListener("cut", blockDefault);
+    document.addEventListener("paste", blockDefault);
+    document.addEventListener("contextmenu", blockDefault);
+    document.addEventListener("dragstart", blockDefault);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("copy", blockDefault);
+      document.removeEventListener("cut", blockDefault);
+      document.removeEventListener("paste", blockDefault);
+      document.removeEventListener("contextmenu", blockDefault);
+      document.removeEventListener("dragstart", blockDefault);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
@@ -158,7 +207,14 @@ const OctoberHome = () => {
 
   /* ======================= UI ======================= */
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+    <div
+      className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 select-none"
+      onCopy={(e) => e.preventDefault()}
+      onCut={(e) => e.preventDefault()}
+      onPaste={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
+      onDragStart={(e) => e.preventDefault()}
+    >
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
