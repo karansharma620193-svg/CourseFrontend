@@ -115,7 +115,7 @@ const OctoberHome = () => {
       color: "from-orange-500 to-orange-600",
     },
     {
-      id: "c4",
+      id: "c5",
       title: "851 DSA course",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
@@ -123,7 +123,7 @@ const OctoberHome = () => {
       color: "from-orange-500 to-orange-600",
     },
     {
-      id: "c5",
+      id: "c6",
       title: "Interview & Communication Skill Prep",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -131,7 +131,7 @@ const OctoberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c6",
+      id: "c7",
       title: "Miscellaneous",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -139,7 +139,7 @@ const OctoberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c7",
+      id: "c8",
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
@@ -147,7 +147,7 @@ const OctoberHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c8",
+      id: "c9",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,
