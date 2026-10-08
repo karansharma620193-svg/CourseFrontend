@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
-import course from "../851hrcourse/course.json"; // adjust path if this file is not in src/components/
 
-/* =============================================================
-   CONSTANTS
-============================================================= */
+import course from "../851hrcourse/course.json";
+
+// =============================================================
+// CONSTANTS
+// =============================================================
 
 const STORAGE_KEY = "course-progress-v1";
 
@@ -28,59 +29,99 @@ const LANGS = [
   },
 ];
 
-/* =============================================================
-   HELPERS
-============================================================= */
+// =============================================================
+// HELPERS
+// =============================================================
 
-const asArray = (v) => (Array.isArray(v) ? v : []);
+const asArray = (value) => (Array.isArray(value) ? value : []);
 
+// Clean Google Doc / Markdown URLs
 const cleanUrl = (url) => {
-  if (typeof url !== "string") return "";
+  if (typeof url !== "string") {
+    return "";
+  }
+
   const value = url.trim();
-  if (!value) return "";
 
-  // [text](https://example.com)
-  const md = value.match(/\((https?:\/\/[^)]+)\)/);
-  if (md) return md[1];
+  if (!value) {
+    return "";
+  }
 
+  // Example:
+  // [https://example.com](https://example.com)
+
+  const markdownMatch = value.match(/\((https?:\/\/[^)]+)\)/);
+
+  if (markdownMatch) {
+    return markdownMatch[1];
+  }
+
+  // Example:
   // [https://example.com]
+
   if (value.startsWith("[") && value.endsWith("]")) {
     const inner = value.slice(1, -1);
-    if (/^https?:\/\//.test(inner)) return inner;
+
+    if (/^https?:\/\//.test(inner)) {
+      return inner;
+    }
   }
 
   return value;
 };
 
+// Clean topic title
 const cleanTopic = (topic) =>
   topic ? String(topic).replace(/\s+/g, " ").trim() : "Untitled Topic";
 
+// Detect topic separator rows
 const isTopicHeader = (row) =>
   !!row?.topic &&
-  asArray(row.session).length === 0 &&
-  asArray(row.questions).length === 0 &&
-  asArray(row.solutions).length === 0;
+  asArray(row?.session).length === 0 &&
+  asArray(row?.questions).length === 0 &&
+  asArray(row?.solutions).length === 0;
 
-const getSolutions = (solutions, language) =>
-  asArray(solutions).filter((item) => {
-    if (!item) return false;
-    const t = String(item.title || "").toLowerCase();
-    if (language === "cpp")
+// Get language-specific solutions
+const getSolutions = (solutions, language) => {
+  return asArray(solutions).filter((item) => {
+    if (!item) {
+      return false;
+    }
+
+    const title = String(item?.title || "").toLowerCase();
+
+    if (language === "cpp") {
       return (
-        t.includes("c++") || t.includes("cpp") || t.includes("c plus plus")
+        title.includes("c++") ||
+        title.includes("cpp") ||
+        title.includes("c plus plus")
       );
-    if (language === "java") return t.includes("java");
-    if (language === "python") return t.includes("python");
+    }
+
+    if (language === "java") {
+      return title.includes("java");
+    }
+
+    if (language === "python") {
+      return title.includes("python");
+    }
+
     return false;
   });
+};
 
+// Build major-topic sections
 const buildSections = (rows) => {
   const sections = [];
+
   let current = null;
 
-  rows.forEach((row, i) => {
+  rows.forEach((row, index) => {
     if (isTopicHeader(row)) {
-      if (current) sections.push(current);
+      if (current) {
+        sections.push(current);
+      }
+
       current = {
         id: `s-${sections.length}`,
         title: cleanTopic(row.topic),
@@ -94,26 +135,40 @@ const buildSections = (rows) => {
           rows: [],
         };
       }
-      current.rows.push({ row, id: `r-${i}` });
+
+      current.rows.push({
+        row,
+        id: `r-${index}`,
+      });
     }
   });
 
-  if (current) sections.push(current);
+  if (current) {
+    sections.push(current);
+  }
+
   return sections;
 };
 
+// Search
 const rowMatches = (row, keyword) => {
   const haystack = [
     row?.topic,
-    ...asArray(row?.session).map((x) => x?.title),
-    ...asArray(row?.questions).map((x) => x?.title),
+
+    ...asArray(row?.session).map((item) => item?.title),
+
+    ...asArray(row?.questions).map((item) => item?.title),
+
+    ...asArray(row?.solutions).map((item) => item?.title),
   ]
     .filter(Boolean)
     .join(" ")
     .toLowerCase();
+
   return haystack.includes(keyword);
 };
 
+// Load progress
 const loadProgress = () => {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
@@ -122,9 +177,9 @@ const loadProgress = () => {
   }
 };
 
-/* =============================================================
-   ICONS
-============================================================= */
+// =============================================================
+// ICON
+// =============================================================
 
 const Icon = ({ d, className = "h-4 w-4", fill = "none" }) => (
   <svg
@@ -141,379 +196,48 @@ const Icon = ({ d, className = "h-4 w-4", fill = "none" }) => (
   </svg>
 );
 
+// =============================================================
+// ICONS
+// =============================================================
+
 const ICONS = {
   search: "m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
+
   chevron: "m6 9 6 6 6-6",
+
   external: "M7 17 17 7M8 7h9v9",
+
   play: "M8 5v14l11-7z",
+
   check: "M5 13l4 4L19 7",
+
   up: "m18 15-6-6-6 6",
+
   close: "M6 6l12 12M18 6 6 18",
 };
 
-/* =============================================================
-   MAIN COMPONENT
-============================================================= */
+// =============================================================
+// MAIN COMPONENT
+// =============================================================
 
-// const CourseTable = () => {
-//   const [search, setSearch] = useState("");
-//   const [lang, setLang] = useState("all");
-//   const [collapsed, setCollapsed] = useState({});
-//   const [done, setDone] = useState(loadProgress);
-//   const [showTop, setShowTop] = useState(false);
-
-//   /* ---------- persist progress ---------- */
-//   useEffect(() => {
-//     try {
-//       localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
-//     } catch {
-//       /* ignore */
-//     }
-//   }, [done]);
-
-//   /* ---------- back to top button ---------- */
-//   useEffect(() => {
-//     const onScroll = () => setShowTop(window.scrollY > 600);
-//     window.addEventListener("scroll", onScroll, { passive: true });
-//     return () => window.removeEventListener("scroll", onScroll);
-//   }, []);
-
-//   const toggleDone = useCallback((id) => {
-//     setDone((prev) => {
-//       const next = { ...prev };
-//       if (next[id]) delete next[id];
-//       else next[id] = true;
-//       return next;
-//     });
-//   }, []);
-
-//   const toggleSection = (id) =>
-//     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
-
-//   /* ---------- derived data ---------- */
-//   const sections = useMemo(() => buildSections(asArray(course?.rows)), []);
-
-//   const keyword = search.trim().toLowerCase();
-
-//   const filteredSections = useMemo(() => {
-//     if (!keyword) return sections;
-//     return sections
-//       .map((s) => {
-//         const titleHit = s.title.toLowerCase().includes(keyword);
-//         const rows = titleHit
-//           ? s.rows
-//           : s.rows.filter(({ row }) => rowMatches(row, keyword));
-//         return { ...s, rows };
-//       })
-//       .filter(
-//         (s) => s.rows.length > 0 || s.title.toLowerCase().includes(keyword),
-//       );
-//   }, [sections, keyword]);
-
-//   const totals = useMemo(() => {
-//     let lessons = 0;
-//     let questions = 0;
-//     sections.forEach((s) =>
-//       s.rows.forEach(({ row }) => {
-//         lessons += 1;
-//         questions += asArray(row.questions).length;
-//       }),
-//     );
-//     return { topics: sections.length, lessons, questions };
-//   }, [sections]);
-
-//   const doneCount = useMemo(() => {
-//     let n = 0;
-//     sections.forEach((s) =>
-//       s.rows.forEach(({ id }) => {
-//         if (done[id]) n += 1;
-//       }),
-//     );
-//     return n;
-//   }, [sections, done]);
-
-//   const progress = totals.lessons
-//     ? Math.round((doneCount / totals.lessons) * 100)
-//     : 0;
-
-//   const visibleRows = filteredSections.reduce((a, s) => a + s.rows.length, 0);
-//   const allCollapsed =
-//     filteredSections.length > 0 &&
-//     filteredSections.every((s) => collapsed[s.id]);
-
-//   const toggleAll = () => {
-//     const next = {};
-//     if (!allCollapsed) filteredSections.forEach((s) => (next[s.id] = true));
-//     setCollapsed(next);
-//   };
-
-//   const visibleLangs =
-//     lang === "all" ? LANGS : LANGS.filter((l) => l.key === lang);
-
-//   /* ---------- loading ---------- */
-//   if (loading) {
-//     return (
-//       <div className="flex min-h-screen items-center justify-center bg-slate-50">
-//         <div className="text-center">
-//           <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-indigo-600" />
-//           <p className="mt-4 text-sm font-medium text-slate-500">
-//             Loading course…
-//           </p>
-//         </div>
-//       </div>
-//     );
-//   }
-
-//   /* ---------- error ---------- */
-//   if (error) {
-//     return (
-//       <div className="min-h-screen bg-slate-50 p-6">
-//         <div className="mx-auto max-w-3xl rounded-2xl border border-red-200 bg-white p-6 shadow-sm">
-//           <div className="flex items-center gap-3">
-//             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 text-red-600">
-//               <Icon d={ICONS.close} />
-//             </div>
-//             <h2 className="font-semibold text-red-700">
-//               Unable to load course
-//             </h2>
-//           </div>
-//           <p className="mt-3 text-sm text-red-600">{error}</p>
-//           <p className="mt-4 text-sm text-slate-600">
-//             Make sure the file exists at:
-//           </p>
-//           <code className="mt-2 block rounded-lg bg-slate-100 p-3 text-sm">
-//             public/course.json
-//           </code>
-//         </div>
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="min-h-screen bg-slate-50 text-slate-900">
-//       {/* =====================================================
-//           HERO
-//       ===================================================== */}
-//       <header className="relative overflow-hidden bg-slate-950">
-//         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.55),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(217,70,239,0.40),_transparent_55%)]" />
-//         <div
-//           className="absolute inset-0 opacity-[0.07]"
-//           style={{
-//             backgroundImage:
-//               "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-//             backgroundSize: "36px 36px",
-//           }}
-//         />
-
-//         <div className="relative mx-auto max-w-[1500px] px-4 pb-24 pt-12 md:px-8 md:pt-16">
-//           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-100 backdrop-blur">
-//             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-//             Premium DSA Course
-//           </span>
-
-//           <h1 className="mt-5 max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-white md:text-5xl">
-//             {course?.title}
-//           </h1>
-
-//           <p className="mt-4 max-w-2xl text-sm leading-6 text-indigo-100/90 md:text-base">
-//             DSA + Online Assessment + Competitive Programming
-//           </p>
-
-//           <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 md:max-w-3xl">
-//             <Stat value={totals.topics} label="Major Topics" />
-//             <Stat value={totals.lessons} label="Lessons" />
-//             <Stat value={totals.questions} label="Questions" />
-//             <Stat value="800+" label="Hours" />
-//           </div>
-
-//           {/* Progress */}
-//           <div className="mt-8 max-w-xl">
-//             <div className="flex items-center justify-between text-xs font-semibold text-indigo-100">
-//               <span>Your progress</span>
-//               <span>
-//                 {doneCount}/{totals.lessons} · {progress}%
-//               </span>
-//             </div>
-//             <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/15">
-//               <div
-//                 className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300 transition-all duration-500"
-//                 style={{ width: `${progress}%` }}
-//               />
-//             </div>
-//           </div>
-//         </div>
-//       </header>
-
-//       {/* =====================================================
-//           TOOLBAR (sticky)
-//       ===================================================== */}
-//       <div className="sticky top-0 z-30 -mt-10 px-3 md:px-8">
-//         <div className="mx-auto max-w-[1500px] rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-lg shadow-slate-900/5 backdrop-blur-md">
-//           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-//             {/* Search */}
-//             <div className="relative w-full lg:max-w-md">
-//               <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-//                 <Icon d={ICONS.search} className="h-5 w-5" />
-//               </span>
-//               <input
-//                 type="text"
-//                 value={search}
-//                 onChange={(e) => setSearch(e.target.value)}
-//                 placeholder="Search topics, sessions, questions…"
-//                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-//               />
-//               {search && (
-//                 <button
-//                   onClick={() => setSearch("")}
-//                   className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-600"
-//                   aria-label="Clear search"
-//                 >
-//                   <Icon d={ICONS.close} className="h-4 w-4" />
-//                 </button>
-//               )}
-//             </div>
-
-//             <div className="flex flex-wrap items-center gap-3">
-//               {/* Language filter */}
-//               <div className="inline-flex rounded-xl bg-slate-100 p-1">
-//                 {[{ key: "all", label: "All" }, ...LANGS].map((l) => (
-//                   <button
-//                     key={l.key}
-//                     onClick={() => setLang(l.key)}
-//                     className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-//                       lang === l.key
-//                         ? "bg-white text-indigo-700 shadow-sm"
-//                         : "text-slate-500 hover:text-slate-800"
-//                     }`}
-//                   >
-//                     {l.label}
-//                   </button>
-//                 ))}
-//               </div>
-
-//               <button
-//                 onClick={toggleAll}
-//                 className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700"
-//               >
-//                 {allCollapsed ? "Expand all" : "Collapse all"}
-//               </button>
-
-//               <div className="text-sm text-slate-500">
-//                 <span className="font-bold text-slate-800">{visibleRows}</span>{" "}
-//                 lessons ·{" "}
-//                 <span className="font-bold text-slate-800">
-//                   {filteredSections.length}
-//                 </span>{" "}
-//                 topics
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-
-//       {/* =====================================================
-//           BODY: TOC + SECTIONS
-//       ===================================================== */}
-//       <div className="mx-auto mt-6 flex max-w-[1500px] gap-6 px-3 pb-20 md:px-8">
-//         {/* Sidebar TOC */}
-//         <aside className="hidden w-64 shrink-0 xl:block">
-//           <nav className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-//             <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-widest text-slate-400">
-//               Topics
-//             </p>
-//             <ul className="space-y-0.5">
-//               {filteredSections.map((s) => {
-//                 const total = s.rows.length;
-//                 const completed = s.rows.filter(({ id }) => done[id]).length;
-//                 const full = total > 0 && completed === total;
-//                 return (
-//                   <li key={s.id}>
-//                     <a
-//                       href={`#${s.id}`}
-//                       className="group flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-slate-600 transition hover:bg-indigo-50 hover:text-indigo-700"
-//                     >
-//                       <span
-//                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-//                           full
-//                             ? "bg-emerald-500 text-white"
-//                             : "bg-slate-100 text-slate-500 group-hover:bg-indigo-100 group-hover:text-indigo-700"
-//                         }`}
-//                       >
-//                         {full ? (
-//                           <Icon d={ICONS.check} className="h-3 w-3" />
-//                         ) : (
-//                           sections.findIndex((x) => x.id === s.id) + 1
-//                         )}
-//                       </span>
-//                       <span className="line-clamp-2 leading-snug">
-//                         {s.title}
-//                       </span>
-//                     </a>
-//                   </li>
-//                 );
-//               })}
-//             </ul>
-//           </nav>
-//         </aside>
-
-//         {/* Sections */}
-//         <main className="min-w-0 flex-1 space-y-6">
-//           {filteredSections.map((section) => (
-//             <TopicSection
-//               key={section.id}
-//               section={section}
-//               number={sections.findIndex((x) => x.id === section.id) + 1}
-//               isCollapsed={!!collapsed[section.id] && !keyword}
-//               onToggle={() => toggleSection(section.id)}
-//               visibleLangs={visibleLangs}
-//               done={done}
-//               onToggleDone={toggleDone}
-//             />
-//           ))}
-
-//           {filteredSections.length === 0 && (
-//             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
-//               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400">
-//                 <Icon d={ICONS.search} className="h-6 w-6" />
-//               </div>
-//               <h3 className="mt-4 text-lg font-bold">No topics found</h3>
-//               <p className="mt-1 text-sm text-slate-500">
-//                 Nothing matches “{search}”. Try a different keyword.
-//               </p>
-//               <button
-//                 onClick={() => setSearch("")}
-//                 className="mt-5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
-//               >
-//                 Clear search
-//               </button>
-//             </div>
-//           )}
-//         </main>
-//       </div>
-
-//       {/* Back to top */}
-//       {showTop && (
-//         <button
-//           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-//           className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-700"
-//           aria-label="Back to top"
-//         >
-//           <Icon d={ICONS.up} className="h-5 w-5" />
-//         </button>
-//       )}
-//     </div>
-//   );
-// };
 const CourseTable = () => {
   const [search, setSearch] = useState("");
+
   const [lang, setLang] = useState("all");
+
   const [collapsed, setCollapsed] = useState({});
+
   const [done, setDone] = useState(loadProgress);
+
   const [showTop, setShowTop] = useState(false);
 
-  // =========================================================
-  // PERSIST PROGRESS
-  // =========================================================
+  // NEW:
+  // Currently opened video/document
+  const [viewer, setViewer] = useState(null);
+
+  // ===========================================================
+  // SAVE PROGRESS
+  // ===========================================================
 
   useEffect(() => {
     try {
@@ -523,31 +247,31 @@ const CourseTable = () => {
     }
   }, [done]);
 
-  // =========================================================
+  // ===========================================================
   // BACK TO TOP
-  // =========================================================
+  // ===========================================================
 
   useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 600);
     };
 
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  // =========================================================
+  // ===========================================================
   // TOGGLE COMPLETED
-  // =========================================================
+  // ===========================================================
 
   const toggleDone = useCallback((id) => {
-    setDone((prev) => {
-      const next = { ...prev };
+    setDone((previous) => {
+      const next = {
+        ...previous,
+      };
 
       if (next[id]) {
         delete next[id];
@@ -559,26 +283,26 @@ const CourseTable = () => {
     });
   }, []);
 
-  // =========================================================
+  // ===========================================================
   // TOGGLE SECTION
-  // =========================================================
+  // ===========================================================
 
   const toggleSection = (id) => {
-    setCollapsed((prev) => ({
-      ...prev,
-      [id]: !prev[id],
+    setCollapsed((previous) => ({
+      ...previous,
+      [id]: !previous[id],
     }));
   };
 
-  // =========================================================
+  // ===========================================================
   // BUILD SECTIONS
-  // =========================================================
+  // ===========================================================
 
   const sections = useMemo(() => buildSections(asArray(course?.rows)), []);
 
-  // =========================================================
+  // ===========================================================
   // SEARCH
-  // =========================================================
+  // ===========================================================
 
   const keyword = search.trim().toLowerCase();
 
@@ -607,9 +331,9 @@ const CourseTable = () => {
       );
   }, [sections, keyword]);
 
-  // =========================================================
+  // ===========================================================
   // TOTALS
-  // =========================================================
+  // ===========================================================
 
   const totals = useMemo(() => {
     let lessons = 0;
@@ -618,6 +342,7 @@ const CourseTable = () => {
     sections.forEach((section) => {
       section.rows.forEach(({ row }) => {
         lessons += 1;
+
         questions += asArray(row?.questions).length;
       });
     });
@@ -629,52 +354,40 @@ const CourseTable = () => {
     };
   }, [sections]);
 
-  // =========================================================
-  // COMPLETED COUNT
-  // =========================================================
+  // ===========================================================
+  // COMPLETED
+  // ===========================================================
 
   const doneCount = useMemo(() => {
-    let n = 0;
+    let count = 0;
 
     sections.forEach((section) => {
       section.rows.forEach(({ id }) => {
         if (done[id]) {
-          n += 1;
+          count += 1;
         }
       });
     });
 
-    return n;
+    return count;
   }, [sections, done]);
-
-  // =========================================================
-  // PROGRESS
-  // =========================================================
 
   const progress = totals.lessons
     ? Math.round((doneCount / totals.lessons) * 100)
     : 0;
-
-  // =========================================================
-  // VISIBLE ROWS
-  // =========================================================
 
   const visibleRows = filteredSections.reduce(
     (total, section) => total + section.rows.length,
     0,
   );
 
-  // =========================================================
-  // COLLAPSED
-  // =========================================================
-
   const allCollapsed =
     filteredSections.length > 0 &&
     filteredSections.every((section) => collapsed[section.id]);
 
-  // =========================================================
-  // TOGGLE ALL
-  // =========================================================
+  // ===========================================================
+  // COLLAPSE ALL
+  // ===========================================================
 
   const toggleAll = () => {
     const next = {};
@@ -688,16 +401,16 @@ const CourseTable = () => {
     setCollapsed(next);
   };
 
-  // =========================================================
-  // LANGUAGE FILTER
-  // =========================================================
+  // ===========================================================
+  // LANGUAGES
+  // ===========================================================
 
   const visibleLangs =
     lang === "all" ? LANGS : LANGS.filter((language) => language.key === lang);
 
-  // =========================================================
+  // ===========================================================
   // UI
-  // =========================================================
+  // ===========================================================
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -781,7 +494,7 @@ const CourseTable = () => {
               <input
                 type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search topics, sessions, questions..."
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
               />
@@ -801,7 +514,13 @@ const CourseTable = () => {
 
             <div className="flex flex-wrap items-center gap-3">
               <div className="inline-flex rounded-xl bg-slate-100 p-1">
-                {[{ key: "all", label: "All" }, ...LANGS].map((language) => (
+                {[
+                  {
+                    key: "all",
+                    label: "All",
+                  },
+                  ...LANGS,
+                ].map((language) => (
                   <button
                     key={language.key}
                     onClick={() => setLang(language.key)}
@@ -837,7 +556,7 @@ const CourseTable = () => {
       </div>
 
       {/* =====================================================
-          CONTENT
+          BODY
       ===================================================== */}
 
       <div className="mx-auto mt-6 flex max-w-[1500px] gap-6 px-3 pb-20 md:px-8">
@@ -850,7 +569,7 @@ const CourseTable = () => {
             </p>
 
             <ul className="space-y-0.5">
-              {filteredSections.map((section) => {
+              {filteredSections.map((section, index) => {
                 const total = section.rows.length;
 
                 const completed = section.rows.filter(
@@ -875,7 +594,7 @@ const CourseTable = () => {
                         {full ? (
                           <Icon d={ICONS.check} className="h-3 w-3" />
                         ) : (
-                          sections.findIndex((x) => x.id === section.id) + 1
+                          index + 1
                         )}
                       </span>
 
@@ -903,6 +622,7 @@ const CourseTable = () => {
               visibleLangs={visibleLangs}
               done={done}
               onToggleDone={toggleDone}
+              onOpenViewer={setViewer}
             />
           ))}
 
@@ -929,7 +649,9 @@ const CourseTable = () => {
         </main>
       </div>
 
-      {/* Back to top */}
+      {/* =====================================================
+          BACK TO TOP
+      ===================================================== */}
 
       {showTop && (
         <button
@@ -945,12 +667,21 @@ const CourseTable = () => {
           <Icon d={ICONS.up} className="h-5 w-5" />
         </button>
       )}
+
+      {/* =====================================================
+          VIDEO / DOCUMENT VIEWER
+      ===================================================== */}
+
+      {viewer && (
+        <ResourceViewer resource={viewer} onClose={() => setViewer(null)} />
+      )}
     </div>
   );
 };
-/* =============================================================
-   TOPIC SECTION
-============================================================= */
+
+// =============================================================
+// TOPIC SECTION
+// =============================================================
 
 const TopicSection = ({
   section,
@@ -960,9 +691,12 @@ const TopicSection = ({
   visibleLangs,
   done,
   onToggleDone,
+  onOpenViewer,
 }) => {
   const total = section.rows.length;
+
   const completed = section.rows.filter(({ id }) => done[id]).length;
+
   const pct = total ? Math.round((completed / total) * 100) : 0;
 
   return (
@@ -970,7 +704,10 @@ const TopicSection = ({
       id={section.id}
       className="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
     >
-      {/* Header */}
+      {/* =====================================================
+          TOPIC HEADER
+      ===================================================== */}
+
       <button
         onClick={onToggle}
         className="flex w-full items-center gap-4 bg-gradient-to-r from-indigo-50 via-white to-white px-5 py-4 text-left transition hover:from-indigo-100/70 md:px-6"
@@ -984,6 +721,7 @@ const TopicSection = ({
           <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-500">
             Major Topic
           </p>
+
           <h2 className="truncate text-lg font-extrabold text-slate-900 md:text-xl">
             {section.title}
           </h2>
@@ -995,14 +733,18 @@ const TopicSection = ({
               <span>
                 {completed}/{total}
               </span>
+
               <span>{pct}%</span>
             </div>
+
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200">
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
                   pct === 100 ? "bg-emerald-500" : "bg-indigo-500"
                 }`}
-                style={{ width: `${pct}%` }}
+                style={{
+                  width: `${pct}%`,
+                }}
               />
             </div>
           </div>
@@ -1017,7 +759,10 @@ const TopicSection = ({
         </span>
       </button>
 
-      {/* Body */}
+      {/* =====================================================
+          BODY
+      ===================================================== */}
+
       {!isCollapsed && (
         <div className="border-t border-slate-200">
           {total === 0 ? (
@@ -1026,30 +771,42 @@ const TopicSection = ({
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[900px] border-collapse">
+              <table className="w-full min-w-[1000px] border-collapse">
                 <thead>
                   <tr className="bg-slate-50 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     <th className="w-12 border-b border-slate-200 py-3 pl-5 pr-2" />
-                    <th className="w-[26%] border-b border-slate-200 px-4 py-3">
-                      Topic
+
+                    <th className="w-[25%] border-b border-slate-200 px-4 py-3">
+                      Major Topic
                     </th>
-                    <th className="w-[18%] border-b border-slate-200 px-4 py-3">
+
+                    <th className="w-[20%] border-b border-slate-200 px-4 py-3">
                       Session
+                      <br />
+                      Link
                     </th>
-                    <th className="w-[26%] border-b border-slate-200 px-4 py-3">
-                      Questions
+
+                    <th className="w-[25%] border-b border-slate-200 px-4 py-3">
+                      Question
+                      <br />
+                      Links
                     </th>
+
                     <th className="border-b border-slate-200 px-4 py-3">
-                      <div className="flex items-center gap-4">
-                        {visibleLangs.map((l) => (
+                      <div className="flex flex-wrap items-center gap-4">
+                        {visibleLangs.map((language) => (
                           <span
-                            key={l.key}
+                            key={language.key}
                             className="flex items-center gap-1.5"
                           >
-                            <span className={`h-2 w-2 rounded-full ${l.dot}`} />
-                            {l.label}
+                            <span
+                              className={`h-2 w-2 rounded-full ${language.dot}`}
+                            />
+
+                            {language.label}
                           </span>
                         ))}
+
                         <span className="normal-case tracking-normal text-slate-400">
                           solutions
                         </span>
@@ -1057,6 +814,7 @@ const TopicSection = ({
                     </th>
                   </tr>
                 </thead>
+
                 <tbody className="divide-y divide-slate-100">
                   {section.rows.map(({ row, id }) => (
                     <CourseRow
@@ -1065,6 +823,7 @@ const TopicSection = ({
                       checked={!!done[id]}
                       onToggle={() => onToggleDone(id)}
                       visibleLangs={visibleLangs}
+                      onOpenViewer={onOpenViewer}
                     />
                   ))}
                 </tbody>
@@ -1077,18 +836,20 @@ const TopicSection = ({
   );
 };
 
-/* =============================================================
-   COURSE ROW
-============================================================= */
+// =============================================================
+// COURSE ROW
+// =============================================================
 
-const CourseRow = ({ row, checked, onToggle, visibleLangs }) => {
+const CourseRow = ({ row, checked, onToggle, visibleLangs, onOpenViewer }) => {
   const topicParts = String(row?.topic || "")
     .split("\n")
-    .map((t) => t.trim())
+    .map((text) => text.trim())
     .filter(Boolean);
 
   const session = asArray(row?.session);
+
   const questions = asArray(row?.questions);
+
   const solutions = asArray(row?.solutions);
 
   return (
@@ -1097,7 +858,10 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs }) => {
         checked ? "bg-emerald-50/40" : "hover:bg-indigo-50/40"
       }`}
     >
-      {/* Checkbox */}
+      {/* =====================================================
+          CHECKBOX
+      ===================================================== */}
+
       <td className="py-4 pl-5 pr-2">
         <button
           onClick={onToggle}
@@ -1112,18 +876,19 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs }) => {
         </button>
       </td>
 
-      {/* Topic */}
+      {/* =====================================================
+          TOPIC
+      ===================================================== */}
+
       <td className="px-4 py-4">
         <div className="space-y-1">
-          {topicParts.map((part, i) => (
+          {topicParts.map((part, index) => (
             <div
-              key={i}
+              key={index}
               className={
-                i === 0
+                index === 0
                   ? `font-bold leading-snug ${
-                      checked
-                        ? "text-slate-400 line-through decoration-slate-300"
-                        : "text-slate-900"
+                      checked ? "text-slate-400 line-through" : "text-slate-900"
                     }`
                   : "text-sm text-slate-500"
               }
@@ -1134,70 +899,95 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs }) => {
         </div>
       </td>
 
-      {/* Session */}
+      {/* =====================================================
+          SESSION
+      ===================================================== */}
+
       <td className="px-4 py-4">
         {session.length === 0 ? (
           <Dash />
         ) : (
           <div className="flex flex-col items-start gap-2">
-            {session.map((item, i) => {
+            {session.map((item, index) => {
               const url = cleanUrl(item?.url);
+
               const title = (item?.title || "Watch").trim();
-              return url ? (
-                <a
-                  key={i}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+
+              if (!url) {
+                return (
+                  <span key={index} className="text-sm text-slate-500">
+                    {title}
+                  </span>
+                );
+              }
+
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() =>
+                    onOpenViewer({
+                      title,
+                      url,
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 hover:shadow-md"
                 >
                   <Icon
                     d={ICONS.play}
                     className="h-3 w-3"
                     fill="currentColor"
                   />
+
                   {title}
-                </a>
-              ) : (
-                <span key={i} className="text-sm text-slate-500">
-                  {title}
-                </span>
+                </button>
               );
             })}
           </div>
         )}
       </td>
 
-      {/* Questions */}
+      {/* =====================================================
+          QUESTIONS
+      ===================================================== */}
+
       <td className="px-4 py-4">
         {questions.length === 0 ? (
           <Dash />
         ) : (
-          <ul className="space-y-1.5">
-            {questions.map((item, i) => {
+          <ul className="space-y-2">
+            {questions.map((item, index) => {
               const url = cleanUrl(item?.url);
+
               const title = (item?.title || "Open").trim();
+
               return (
                 <li
-                  key={i}
+                  key={index}
                   className="flex items-start gap-2 text-sm leading-5"
                 >
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-slate-300" />
+
                   {url ? (
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/link inline-flex items-start gap-1 font-medium text-slate-700 transition hover:text-indigo-700"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenViewer({
+                          title,
+                          url,
+                        })
+                      }
+                      className="group/link inline-flex items-start gap-1 text-left font-medium text-slate-700 transition hover:text-indigo-700"
                     >
                       <span className="group-hover/link:underline">
                         {title}
                       </span>
+
                       <Icon
                         d={ICONS.external}
-                        className="mt-0.5 h-3 w-3 shrink-0 opacity-40 transition group-hover/link:opacity-100"
+                        className="mt-0.5 h-3 w-3 shrink-0 opacity-40"
                       />
-                    </a>
+                    </button>
                   ) : (
                     <span className="text-slate-500">{title}</span>
                   )}
@@ -1208,48 +998,75 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs }) => {
         )}
       </td>
 
-      {/* Solutions */}
+      {/* =====================================================
+          SOLUTIONS
+      ===================================================== */}
+
       <td className="px-4 py-4">
-        <SolutionChips solutions={solutions} visibleLangs={visibleLangs} />
+        <SolutionChips
+          solutions={solutions}
+          visibleLangs={visibleLangs}
+          onOpenViewer={onOpenViewer}
+        />
       </td>
     </tr>
   );
 };
 
-/* =============================================================
-   SOLUTION CHIPS (grouped by language)
-============================================================= */
+// =============================================================
+// SOLUTION CHIPS
+// =============================================================
 
-const SolutionChips = ({ solutions, visibleLangs }) => {
+const SolutionChips = ({ solutions, visibleLangs, onOpenViewer }) => {
   const groups = visibleLangs
-    .map((l) => ({ ...l, items: getSolutions(solutions, l.key) }))
-    .filter((g) => g.items.length > 0);
+    .map((language) => ({
+      ...language,
+      items: getSolutions(solutions, language.key),
+    }))
+    .filter((group) => group.items.length > 0);
 
-  if (groups.length === 0) return <Dash />;
+  if (groups.length === 0) {
+    return <Dash />;
+  }
 
   return (
     <div className="flex flex-wrap gap-2">
-      {groups.map((g) =>
-        g.items.map((item, i) => {
+      {groups.map((group) =>
+        group.items.map((item, index) => {
           const url = cleanUrl(item?.url);
-          const cls = `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 ring-inset transition ${g.chip}`;
-          const label = g.items.length > 1 ? `${g.label} ${i + 1}` : g.label;
-          return url ? (
-            <a
-              key={`${g.key}-${i}`}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={item?.title}
-              className={cls}
+
+          const label =
+            group.items.length > 1
+              ? `${group.label} ${index + 1}`
+              : group.label;
+
+          const className = `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 ring-inset transition ${group.chip}`;
+
+          if (!url) {
+            return (
+              <span key={`${group.key}-${index}`} className={className}>
+                {label}
+              </span>
+            );
+          }
+
+          return (
+            <button
+              key={`${group.key}-${index}`}
+              type="button"
+              onClick={() =>
+                onOpenViewer({
+                  title: item?.title || label,
+                  url,
+                })
+              }
+              title={item?.title || label}
+              className={`${className} cursor-pointer`}
             >
               {label}
+
               <Icon d={ICONS.external} className="h-3 w-3 opacity-60" />
-            </a>
-          ) : (
-            <span key={`${g.key}-${i}`} className={cls}>
-              {label}
-            </span>
+            </button>
           );
         }),
       )}
@@ -1257,15 +1074,164 @@ const SolutionChips = ({ solutions, visibleLangs }) => {
   );
 };
 
-/* =============================================================
-   SMALL PIECES
-============================================================= */
+// =============================================================
+// RESOURCE VIEWER
+// =============================================================
+
+const ResourceViewer = ({ resource, onClose }) => {
+  if (!resource?.url) {
+    return null;
+  }
+
+  const url = cleanUrl(resource.url);
+
+  const viewerUrl = convertToViewerUrl(url);
+
+  const isVideo = url.includes("drive.google.com/file/");
+
+  const isDocument = url.includes("docs.google.com/document/");
+
+  // Close with ESC
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    // Prevent background scrolling
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[9999] flex flex-col bg-slate-950">
+      {/* =====================================================
+          VIEWER HEADER
+      ===================================================== */}
+
+      <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-slate-900 px-4 py-3">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2">
+            <span className="rounded-md bg-indigo-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+              {isVideo ? "Video" : isDocument ? "Document" : "Resource"}
+            </span>
+          </div>
+
+          <h2 className="mt-1 truncate pr-4 text-sm font-semibold text-white md:text-base">
+            {resource.title}
+          </h2>
+        </div>
+
+        <div className="ml-3 flex shrink-0 items-center gap-2">
+          {/* Open original only as fallback */}
+
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-lg bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/20 sm:block"
+          >
+            Open externally ↗
+          </a>
+
+          {/* Close */}
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-red-500"
+            aria-label="Close viewer"
+          >
+            <Icon d={ICONS.close} className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* =====================================================
+          VIEWER BODY
+      ===================================================== */}
+
+      <div className="min-h-0 flex-1 bg-slate-100">
+        <iframe
+          src={viewerUrl}
+          title={resource.title}
+          className="h-full w-full border-0"
+          allow="autoplay; fullscreen; encrypted-media"
+          allowFullScreen
+        />
+      </div>
+    </div>
+  );
+};
+
+// =============================================================
+// GOOGLE DRIVE / GOOGLE DOC VIEWER URL
+// =============================================================
+
+const convertToViewerUrl = (url) => {
+  if (!url) {
+    return "";
+  }
+
+  // ---------------------------------------------------------
+  // Google Drive
+  //
+  // /file/d/FILE_ID/view
+  //
+  // becomes
+  //
+  // /file/d/FILE_ID/preview
+  // ---------------------------------------------------------
+
+  if (url.includes("drive.google.com/file/d/")) {
+    const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+
+    if (match?.[1]) {
+      return `https://drive.google.com/file/d/${match[1]}/preview`;
+    }
+  }
+
+  // ---------------------------------------------------------
+  // Google Docs
+  //
+  // /document/d/FILE_ID/edit
+  //
+  // becomes
+  //
+  // /document/d/FILE_ID/preview
+  // ---------------------------------------------------------
+
+  if (url.includes("docs.google.com/document/d/")) {
+    const match = url.match(/docs\.google\.com\/document\/d\/([^/]+)/);
+
+    if (match?.[1]) {
+      return `https://docs.google.com/document/d/${match[1]}/preview`;
+    }
+  }
+
+  return url;
+};
+
+// =============================================================
+// SMALL COMPONENTS
+// =============================================================
 
 const Dash = () => <span className="text-sm text-slate-300">—</span>;
 
 const Stat = ({ value, label }) => (
   <div className="rounded-2xl border border-white/10 bg-white/10 px-5 py-4 backdrop-blur-sm transition hover:bg-white/15">
     <div className="text-2xl font-extrabold text-white">{value}</div>
+
     <div className="mt-0.5 text-xs font-medium text-indigo-100/80">{label}</div>
   </div>
 );
