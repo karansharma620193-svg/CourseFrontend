@@ -1276,17 +1276,134 @@ const SolutionChips = ({ solutions, visibleLangs, onOpenViewer }) => {
 // RESOURCE VIEWER
 // =============================================================
 
+// const ResourceViewer = ({ resource, onClose }) => {
+//   // ✅ Hooks must run unconditionally — put them FIRST.
+//   useEffect(() => {
+//     // ESC to close
+//     const handleKeyDown = (event) => {
+//       if (event.key === "Escape") {
+//         onClose();
+//       }
+//     };
+
+//     // Block copy / cut / paste / drag on the shell
+//     const blockEvent = (event) => {
+//       event.preventDefault();
+//       event.stopPropagation();
+//       return false;
+//     };
+
+//     document.addEventListener("keydown", handleKeyDown);
+//     document.addEventListener("copy", blockEvent);
+//     document.addEventListener("cut", blockEvent);
+//     document.addEventListener("paste", blockEvent);
+//     document.addEventListener("contextmenu", blockEvent);
+//     document.addEventListener("dragstart", blockEvent);
+
+//     // Prevent background scrolling
+//     const previousOverflow = document.body.style.overflow;
+//     document.body.style.overflow = "hidden";
+
+//     return () => {
+//       document.removeEventListener("keydown", handleKeyDown);
+//       document.removeEventListener("copy", blockEvent);
+//       document.removeEventListener("cut", blockEvent);
+//       document.removeEventListener("paste", blockEvent);
+//       document.removeEventListener("contextmenu", blockEvent);
+//       document.removeEventListener("dragstart", blockEvent);
+
+//       document.body.style.overflow = previousOverflow;
+//     };
+//   }, [onClose]);
+
+//   // ✅ Early return now happens AFTER the hook.
+//   const url = cleanUrl(resource?.url);
+
+//   if (!url) {
+//     return null;
+//   }
+
+//   const viewerUrl = convertToViewerUrl(url);
+
+//   const isVideo =
+//     url.includes("drive.google.com/file/") ||
+//     url.includes("youtube.com/") ||
+//     url.includes("youtu.be/");
+
+//   const isDocument = url.includes("docs.google.com/document/");
+
+//   return (
+//     <div
+//       className="fixed inset-0 z-[9999] flex flex-col bg-slate-950 select-none"
+//       onCopy={(e) => e.preventDefault()}
+//       onCut={(e) => e.preventDefault()}
+//       onPaste={(e) => e.preventDefault()}
+//       onContextMenu={(e) => e.preventDefault()}
+//       onDragStart={(e) => e.preventDefault()}
+//     >
+//       {/* =====================================================
+//           VIEWER HEADER
+//       ===================================================== */}
+
+//       <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-slate-900 px-4 py-3">
+//         <div className="min-w-0 flex-1">
+//           <div className="flex items-center gap-2">
+//             <span className="rounded-md bg-indigo-500/15 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-300">
+//               {isVideo ? "Video" : isDocument ? "Document" : "Resource"}
+//             </span>
+//           </div>
+
+//           <h2 className="mt-1 truncate pr-4 text-sm font-semibold text-white md:text-base">
+//             {resource.title}
+//           </h2>
+//         </div>
+
+//         <div className="ml-3 flex shrink-0 items-center gap-2">
+//           {/* Close */}
+
+//           <button
+//             type="button"
+//             onClick={onClose}
+//             className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-red-500"
+//             aria-label="Close viewer"
+//           >
+//             <Icon d={ICONS.close} className="h-5 w-5" />
+//           </button>
+//         </div>
+//       </div>
+
+//       {/* =====================================================
+//           VIEWER BODY
+//       ===================================================== */}
+
+//       <div className="min-h-0 flex-1 bg-slate-100">
+//         <iframe
+//           src={viewerUrl}
+//           title={resource.title}
+//           className="h-full w-full border-0"
+//           allow="autoplay; fullscreen; encrypted-media"
+//           allowFullScreen
+//           // sandbox intentionally omitted — Google Drive/Docs/YouTube embeds
+//           // require scripts + same-origin to render. Adding a restrictive
+//           // sandbox here will produce a blank iframe.
+//         />
+//       </div>
+//     </div>
+//   );
+// };
+// =============================================================
+// RESOURCE VIEWER
+// =============================================================
+
 const ResourceViewer = ({ resource, onClose }) => {
   // ✅ Hooks must run unconditionally — put them FIRST.
   useEffect(() => {
-    // ESC to close
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onClose();
       }
     };
 
-    // Block copy / cut / paste / drag on the shell
     const blockEvent = (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -1300,7 +1417,6 @@ const ResourceViewer = ({ resource, onClose }) => {
     document.addEventListener("contextmenu", blockEvent);
     document.addEventListener("dragstart", blockEvent);
 
-    // Prevent background scrolling
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -1311,12 +1427,10 @@ const ResourceViewer = ({ resource, onClose }) => {
       document.removeEventListener("paste", blockEvent);
       document.removeEventListener("contextmenu", blockEvent);
       document.removeEventListener("dragstart", blockEvent);
-
       document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
 
-  // ✅ Early return now happens AFTER the hook.
   const url = cleanUrl(resource?.url);
 
   if (!url) {
@@ -1359,8 +1473,6 @@ const ResourceViewer = ({ resource, onClose }) => {
         </div>
 
         <div className="ml-3 flex shrink-0 items-center gap-2">
-          {/* Close */}
-
           <button
             type="button"
             onClick={onClose}
@@ -1381,11 +1493,15 @@ const ResourceViewer = ({ resource, onClose }) => {
           src={viewerUrl}
           title={resource.title}
           className="h-full w-full border-0"
-          allow="autoplay; fullscreen; encrypted-media"
-          allowFullScreen
-          // sandbox intentionally omitted — Google Drive/Docs/YouTube embeds
-          // require scripts + same-origin to render. Adding a restrictive
-          // sandbox here will produce a blank iframe.
+          /* ✅ Fullscreen removed: no `allowFullScreen`, no "fullscreen" in allow */
+          /* ✅ Popups & top-navigation removed: sandbox has no allow-popups,
+                allow-top-navigation, or allow-popups-to-escape-sandbox,
+                so links inside the iframe cannot open new tabs or replace
+                the current page. */
+          allow="autoplay; encrypted-media"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+          referrerPolicy="no-referrer"
+          loading="lazy"
         />
       </div>
     </div>
