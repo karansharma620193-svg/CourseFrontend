@@ -231,7 +231,6 @@ const CourseTable = () => {
 
   const [showTop, setShowTop] = useState(false);
 
-  // NEW:
   // Currently opened video/document
   const [viewer, setViewer] = useState(null);
 
@@ -400,6 +399,12 @@ const CourseTable = () => {
 
     setCollapsed(next);
   };
+
+  // ===========================================================
+  // CLOSE VIEWER (stable callback for ESC handler)
+  // ===========================================================
+
+  const closeViewer = useCallback(() => setViewer(null), []);
 
   // ===========================================================
   // LANGUAGES
@@ -672,9 +677,7 @@ const CourseTable = () => {
           VIDEO / DOCUMENT VIEWER
       ===================================================== */}
 
-      {viewer && (
-        <ResourceViewer resource={viewer} onClose={() => setViewer(null)} />
-      )}
+      {viewer && <ResourceViewer resource={viewer} onClose={closeViewer} />}
     </div>
   );
 };
@@ -1079,19 +1082,7 @@ const SolutionChips = ({ solutions, visibleLangs, onOpenViewer }) => {
 // =============================================================
 
 const ResourceViewer = ({ resource, onClose }) => {
-  if (!resource?.url) {
-    return null;
-  }
-
-  const url = cleanUrl(resource.url);
-
-  const viewerUrl = convertToViewerUrl(url);
-
-  const isVideo = url.includes("drive.google.com/file/");
-
-  const isDocument = url.includes("docs.google.com/document/");
-
-  // Close with ESC
+  // ✅ Hooks must run unconditionally — put them FIRST.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -1112,6 +1103,22 @@ const ResourceViewer = ({ resource, onClose }) => {
       document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
+
+  // ✅ Early return now happens AFTER the hook.
+  const url = cleanUrl(resource?.url);
+
+  if (!url) {
+    return null;
+  }
+
+  const viewerUrl = convertToViewerUrl(url);
+
+  const isVideo =
+    url.includes("drive.google.com/file/") ||
+    url.includes("youtube.com/") ||
+    url.includes("youtu.be/");
+
+  const isDocument = url.includes("docs.google.com/document/");
 
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col bg-slate-950">
