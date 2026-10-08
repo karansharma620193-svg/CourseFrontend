@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
-
 import course from "../851hrcourse/course.json";
 
 // =============================================================
@@ -47,14 +46,12 @@ const cleanUrl = (url) => {
     return "";
   }
 
-  // Example: [https://example.com](https://example.com)
   const markdownMatch = value.match(/\((https?:\/\/[^)]+)\)/);
 
   if (markdownMatch) {
     return markdownMatch[1];
   }
 
-  // Example: [https://example.com]
   if (value.startsWith("[") && value.endsWith("]")) {
     const inner = value.slice(1, -1);
 
@@ -176,7 +173,7 @@ const convertToViewerUrl = (url) => {
     return "";
   }
 
-  // /file/d/FILE_ID/view  ->  /file/d/FILE_ID/preview
+  // Google Drive file
   if (url.includes("drive.google.com/file/d/")) {
     const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
 
@@ -185,7 +182,7 @@ const convertToViewerUrl = (url) => {
     }
   }
 
-  // /document/d/FILE_ID/edit  ->  /document/d/FILE_ID/preview
+  // Google Docs
   if (url.includes("docs.google.com/document/d/")) {
     const match = url.match(/docs\.google\.com\/document\/d\/([^/]+)/);
 
@@ -197,15 +194,47 @@ const convertToViewerUrl = (url) => {
   return url;
 };
 
-// Motivational message based on overall progress
+// Motivational message
 const getCheer = (pct) => {
-  if (pct === 100) return { emoji: "🏆", text: "Course complete. You did it!" };
-  if (pct >= 75) return { emoji: "🚀", text: "Final stretch. Almost there!" };
-  if (pct >= 50) return { emoji: "🔥", text: "Halfway done. Keep going!" };
-  if (pct >= 25)
-    return { emoji: "⚡", text: "Great momentum. Don't stop now!" };
-  if (pct > 0) return { emoji: "🌱", text: "Nice start. Every lesson counts!" };
-  return { emoji: "✨", text: "Your journey starts here. Pick a topic!" };
+  if (pct === 100) {
+    return {
+      emoji: "🏆",
+      text: "Course complete. You did it!",
+    };
+  }
+
+  if (pct >= 75) {
+    return {
+      emoji: "🚀",
+      text: "Final stretch. Almost there!",
+    };
+  }
+
+  if (pct >= 50) {
+    return {
+      emoji: "🔥",
+      text: "Halfway done. Keep going!",
+    };
+  }
+
+  if (pct >= 25) {
+    return {
+      emoji: "⚡",
+      text: "Great momentum. Don't stop now!",
+    };
+  }
+
+  if (pct > 0) {
+    return {
+      emoji: "🌱",
+      text: "Nice start. Every lesson counts!",
+    };
+  }
+
+  return {
+    emoji: "✨",
+    text: "Your journey starts here. Pick a topic!",
+  };
 };
 
 // =============================================================
@@ -229,11 +258,17 @@ const Icon = ({ d, className = "h-4 w-4", fill = "none" }) => (
 
 const ICONS = {
   search: "m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
+
   chevron: "m6 9 6 6 6-6",
+
   external: "M7 17 17 7M8 7h9v9",
+
   play: "M8 5v14l11-7z",
+
   check: "M5 13l4 4L19 7",
+
   up: "m18 15-6-6-6 6",
+
   close: "M6 6l12 12M18 6 6 18",
 };
 
@@ -264,197 +299,208 @@ const TopicSidebar = ({
 }) => {
   const [activeId, setActiveId] = useState(sections[0]?.id);
 
-  // Highlight the topic currently in view
+  // Highlight topic currently in view
   useEffect(() => {
     const targets = sections
-      .map((s) => document.getElementById(s.id))
+      .map((section) => document.getElementById(section.id))
       .filter(Boolean);
 
-    if (targets.length === 0) return undefined;
+    if (!targets.length) {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
-          .filter((e) => e.isIntersecting)
+          .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
 
-        if (visible[0]) setActiveId(visible[0].target.id);
+        if (visible[0]) {
+          setActiveId(visible[0].target.id);
+        }
       },
-      { rootMargin: "-120px 0px -60% 0px", threshold: 0 },
+      {
+        rootMargin: "-120px 0px -65% 0px",
+        threshold: 0,
+      },
     );
 
-    targets.forEach((t) => observer.observe(t));
+    targets.forEach((target) => observer.observe(target));
 
     return () => observer.disconnect();
   }, [sections]);
 
   const cheer = useMemo(() => getCheer(progress), [progress]);
 
-  // Progress ring maths
-  const R = 26;
-  const C = 2 * Math.PI * R;
-  const offset = C - (progress / 100) * C;
+  const goTo = (event, id) => {
+    event.preventDefault();
 
-  const goTo = (e, id) => {
-    e.preventDefault();
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
     setActiveId(id);
   };
 
   return (
-    <aside className="hidden w-72 shrink-0 xl:block">
-      <nav className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        {/* ---------- Motivation card ---------- */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-4 text-white">
-          <div className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/10" />
-          <div className="pointer-events-none absolute -bottom-8 left-10 h-20 w-20 rounded-full bg-white/10" />
+    <aside className="hidden w-[280px] shrink-0 xl:block">
+      <div className="sticky top-24 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_10px_40px_rgba(15,23,42,0.06)]">
+        {/* Progress Header */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-5 text-white">
+          <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-white/10" />
 
-          <div className="relative flex items-center gap-3">
-            <div className="relative h-16 w-16 shrink-0">
-              <svg viewBox="0 0 64 64" className="h-16 w-16 -rotate-90">
-                <circle
-                  cx="32"
-                  cy="32"
-                  r={R}
-                  fill="none"
-                  stroke="rgba(255,255,255,0.25)"
-                  strokeWidth="6"
-                />
-                <circle
-                  cx="32"
-                  cy="32"
-                  r={R}
-                  fill="none"
-                  stroke="#6ee7b7"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  strokeDasharray={C}
-                  strokeDashoffset={offset}
-                  className="transition-all duration-700"
-                />
-              </svg>
+          <div className="absolute -bottom-12 -left-8 h-28 w-28 rounded-full bg-white/10" />
 
-              <span className="absolute inset-0 flex items-center justify-center text-sm font-extrabold">
-                {progress}%
-              </span>
+          <div className="relative">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-indigo-200">
+                  Course Progress
+                </p>
+
+                <p className="mt-1 text-2xl font-extrabold">{progress}%</p>
+              </div>
+
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-2xl backdrop-blur">
+                {cheer.emoji}
+              </div>
             </div>
 
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-100">
-                Your journey
-              </p>
-
-              <p className="mt-0.5 text-sm font-semibold leading-snug">
-                <span className="mr-1">{cheer.emoji}</span>
-                {cheer.text}
-              </p>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/20">
+              <div
+                className="h-full rounded-full bg-emerald-300 transition-all duration-700"
+                style={{
+                  width: `${progress}%`,
+                }}
+              />
             </div>
+
+            <p className="mt-3 text-xs font-medium text-indigo-100">
+              {doneCount} of {totalLessons} lessons completed
+            </p>
           </div>
-
-          <p className="relative mt-3 text-xs font-medium text-indigo-100">
-            {doneCount} of {totalLessons} lessons completed
-          </p>
         </div>
 
-        {/* ---------- Topic list ---------- */}
-        <div className="max-h-[calc(100vh-18rem)] overflow-y-auto p-3 [scrollbar-width:thin]">
-          <p className="px-2 pb-2 text-[11px] font-bold uppercase tracking-widest text-slate-400">
-            Topics · {sections.length}
-          </p>
+        {/* Topics */}
+        <div className="max-h-[calc(100vh-260px)] overflow-y-auto p-3 [scrollbar-width:thin]">
+          <div className="mb-2 flex items-center justify-between px-2">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-slate-400">
+              Course Content
+            </p>
 
-          <ul className="space-y-1">
+            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500">
+              {sections.length}
+            </span>
+          </div>
+
+          <div className="space-y-1.5">
             {sections.map((section, index) => {
               const total = section.rows.length;
+
               const completed = section.rows.filter(
                 ({ id }) => done[id],
               ).length;
+
               const pct = total ? Math.round((completed / total) * 100) : 0;
+
               const full = total > 0 && completed === total;
-              const started = completed > 0 && !full;
+
               const active = activeId === section.id;
 
               return (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    onClick={(e) => goTo(e, section.id)}
-                    className={`group relative flex items-start gap-3 rounded-xl px-2.5 py-2.5 transition ${
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  onClick={(event) => goTo(event, section.id)}
+                  className={`
+                    group relative block overflow-hidden rounded-2xl
+                    border px-3 py-3 transition-all duration-200
+                    ${
                       active
-                        ? "bg-gradient-to-r from-indigo-50 to-violet-50 ring-1 ring-indigo-200"
-                        : "hover:bg-slate-50"
-                    }`}
-                  >
-                    {/* active accent bar */}
-                    <span
-                      className={`absolute left-0 top-2.5 h-[calc(100%-1.25rem)] w-1 rounded-r-full bg-gradient-to-b from-indigo-500 to-fuchsia-500 transition-opacity ${
-                        active ? "opacity-100" : "opacity-0"
-                      }`}
-                    />
-
-                    {/* number / check badge */}
-                    <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition ${
-                        full
-                          ? "bg-emerald-500 text-white shadow-sm shadow-emerald-500/40"
-                          : active
-                            ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30"
-                            : started
-                              ? "bg-indigo-100 text-indigo-700"
+                        ? "border-indigo-200 bg-indigo-50/80 shadow-sm"
+                        : "border-transparent hover:border-slate-200 hover:bg-slate-50"
+                    }
+                  `}
+                >
+                  <div className="flex items-start gap-3">
+                    {/* Number */}
+                    <div
+                      className={`
+                        flex h-8 w-8 shrink-0 items-center justify-center
+                        rounded-xl text-xs font-extrabold transition
+                        ${
+                          full
+                            ? "bg-emerald-500 text-white"
+                            : active
+                              ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/20"
                               : "bg-slate-100 text-slate-500 group-hover:bg-indigo-100 group-hover:text-indigo-700"
-                      }`}
+                        }
+                      `}
                     >
                       {full ? (
-                        <Icon d={ICONS.check} className="h-3.5 w-3.5" />
+                        <Icon d={ICONS.check} className="h-4 w-4" />
                       ) : (
                         index + 1
                       )}
-                    </span>
+                    </div>
 
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className={`line-clamp-2 text-[13px] leading-snug ${
-                          active
-                            ? "font-bold text-indigo-900"
-                            : full
-                              ? "font-medium text-slate-400"
-                              : "font-medium text-slate-700"
-                        }`}
+                    {/* Content */}
+                    <div className="min-w-0 flex-1">
+                      <p
+                        className={`
+                          line-clamp-2 text-[13px] leading-5
+                          ${
+                            active
+                              ? "font-bold text-indigo-900"
+                              : full
+                                ? "font-medium text-slate-400"
+                                : "font-semibold text-slate-700"
+                          }
+                        `}
                       >
                         {section.title}
-                      </span>
+                      </p>
 
-                      {total > 0 && (
-                        <span className="mt-1.5 flex items-center gap-2">
-                          <span className="h-1 flex-1 overflow-hidden rounded-full bg-slate-200">
-                            <span
-                              className={`block h-full rounded-full transition-all duration-500 ${
+                      <div className="mt-2 flex items-center gap-2">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+                          <div
+                            className={`
+                              h-full rounded-full transition-all duration-500
+                              ${
                                 full
                                   ? "bg-emerald-500"
-                                  : "bg-gradient-to-r from-indigo-500 to-fuchsia-500"
-                              }`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </span>
+                                  : "bg-gradient-to-r from-indigo-500 to-violet-500"
+                              }
+                            `}
+                            style={{
+                              width: `${pct}%`,
+                            }}
+                          />
+                        </div>
 
-                          <span
-                            className={`text-[10px] font-semibold tabular-nums ${
-                              full ? "text-emerald-600" : "text-slate-400"
-                            }`}
-                          >
-                            {completed}/{total}
-                          </span>
+                        <span
+                          className={`
+                            text-[10px] font-bold tabular-nums
+                            ${full ? "text-emerald-600" : "text-slate-400"}
+                          `}
+                        >
+                          {completed}/{total}
                         </span>
-                      )}
-                    </span>
-                  </a>
-                </li>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Active indicator */}
+                  {active && (
+                    <div className="absolute left-0 top-3 h-12 w-1 rounded-r-full bg-gradient-to-b from-indigo-500 to-violet-500" />
+                  )}
+                </a>
               );
             })}
-          </ul>
+          </div>
         </div>
-      </nav>
+      </div>
     </aside>
   );
 };
@@ -464,7 +510,6 @@ const TopicSidebar = ({
 // =============================================================
 
 const ResourceViewer = ({ resource, onClose }) => {
-  // Hooks must run unconditionally — keep them FIRST.
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -480,7 +525,9 @@ const ResourceViewer = ({ resource, onClose }) => {
 
     const blockKeys = (event) => {
       const ctrl = event.ctrlKey || event.metaKey;
+
       const key = event.key?.toLowerCase();
+
       if (ctrl && ["c", "x", "v", "a", "s", "p", "u"].includes(key)) {
         event.preventDefault();
         event.stopPropagation();
@@ -489,24 +536,38 @@ const ResourceViewer = ({ resource, onClose }) => {
     };
 
     document.addEventListener("keydown", handleKeyDown);
+
     document.addEventListener("copy", blockEvent);
+
     document.addEventListener("cut", blockEvent);
+
     document.addEventListener("paste", blockEvent);
+
     document.addEventListener("contextmenu", blockEvent);
+
     document.addEventListener("dragstart", blockEvent);
+
     document.addEventListener("keydown", blockKeys, true);
 
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
+
       document.removeEventListener("copy", blockEvent);
+
       document.removeEventListener("cut", blockEvent);
+
       document.removeEventListener("paste", blockEvent);
+
       document.removeEventListener("contextmenu", blockEvent);
+
       document.removeEventListener("dragstart", blockEvent);
+
       document.removeEventListener("keydown", blockKeys, true);
+
       document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
@@ -529,13 +590,14 @@ const ResourceViewer = ({ resource, onClose }) => {
   return (
     <div
       className="fixed inset-0 z-[9999] flex select-none flex-col bg-slate-950"
-      onCopy={(e) => e.preventDefault()}
-      onCut={(e) => e.preventDefault()}
-      onPaste={(e) => e.preventDefault()}
-      onContextMenu={(e) => e.preventDefault()}
-      onDragStart={(e) => e.preventDefault()}
+      onCopy={(event) => event.preventDefault()}
+      onCut={(event) => event.preventDefault()}
+      onPaste={(event) => event.preventDefault()}
+      onContextMenu={(event) => event.preventDefault()}
+      onDragStart={(event) => event.preventDefault()}
     >
       {/* Header */}
+
       <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-slate-900 px-4 py-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
@@ -555,29 +617,28 @@ const ResourceViewer = ({ resource, onClose }) => {
           </h2>
         </div>
 
-        <div className="ml-3 flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-red-500"
-            aria-label="Close viewer"
-          >
-            <Icon d={ICONS.close} className="h-5 w-5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-red-500"
+          aria-label="Close viewer"
+        >
+          <Icon d={ICONS.close} className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Body */}
+
       {isDocument ? (
-        /* DOCUMENT MODE: outer container scrolls, iframe is extra tall,
-           overlay blocks selection / right-click but not wheel scroll. */
         <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden bg-slate-100">
           <div className="relative w-full" style={{ height: "2600px" }}>
             <iframe
               src={viewerUrl}
               title={resource.title}
               className="absolute inset-0 h-full w-full border-0"
-              style={{ pointerEvents: "none" }}
+              style={{
+                pointerEvents: "none",
+              }}
               allow="autoplay; encrypted-media"
               sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
               referrerPolicy="no-referrer"
@@ -592,17 +653,16 @@ const ResourceViewer = ({ resource, onClose }) => {
                 userSelect: "none",
                 touchAction: "auto",
               }}
-              onContextMenu={(e) => e.preventDefault()}
-              onCopy={(e) => e.preventDefault()}
-              onCut={(e) => e.preventDefault()}
-              onPaste={(e) => e.preventDefault()}
-              onDragStart={(e) => e.preventDefault()}
-              onMouseDown={(e) => e.preventDefault()}
+              onContextMenu={(event) => event.preventDefault()}
+              onCopy={(event) => event.preventDefault()}
+              onCut={(event) => event.preventDefault()}
+              onPaste={(event) => event.preventDefault()}
+              onDragStart={(event) => event.preventDefault()}
+              onMouseDown={(event) => event.preventDefault()}
             />
           </div>
         </div>
       ) : (
-        /* VIDEO MODE: keeps normal interaction for player controls. */
         <div className="relative min-h-0 flex-1 bg-slate-100">
           <iframe
             src={viewerUrl}
@@ -652,7 +712,13 @@ const SolutionChips = ({ solutions, visibleLangs, onOpenViewer }) => {
               ? `${group.label} ${index + 1}`
               : group.label;
 
-          const className = `inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 ring-inset transition ${group.chip}`;
+          const className = `
+            inline-flex items-center gap-1.5
+            rounded-lg px-2.5 py-1
+            text-xs font-semibold
+            ring-1 ring-inset transition
+            ${group.chip}
+          `;
 
           if (!url) {
             return (
@@ -697,42 +763,52 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs, onOpenViewer }) => {
     .filter(Boolean);
 
   const session = asArray(row?.session);
+
   const questions = asArray(row?.questions);
+
   const solutions = asArray(row?.solutions);
 
   return (
     <tr
-      className={`group align-top transition ${
-        checked ? "bg-emerald-50/40" : "hover:bg-indigo-50/40"
-      }`}
+      className={`
+        group align-top transition-all duration-200
+        ${checked ? "bg-emerald-50/50" : "hover:bg-indigo-50/60"}
+      `}
     >
       {/* Checkbox */}
-      <td className="py-4 pl-5 pr-2">
+
+      <td className="py-5 pl-5 pr-2">
         <button
+          type="button"
           onClick={onToggle}
           aria-label={checked ? "Mark as not done" : "Mark as done"}
-          className={`flex h-5 w-5 items-center justify-center rounded-md border-2 transition ${
-            checked
-              ? "border-emerald-500 bg-emerald-500 text-white"
-              : "border-slate-300 bg-white text-transparent hover:border-indigo-400"
-          }`}
+          className={`
+            flex h-5 w-5 items-center justify-center
+            rounded-md border-2 transition
+            ${
+              checked
+                ? "border-emerald-500 bg-emerald-500 text-white"
+                : "border-slate-300 bg-white text-transparent hover:border-indigo-400"
+            }
+          `}
         >
           <Icon d={ICONS.check} className="h-3.5 w-3.5" />
         </button>
       </td>
 
       {/* Topic */}
-      <td className="px-4 py-4">
+
+      <td className="px-4 py-5">
         <div className="space-y-1">
           {topicParts.map((part, index) => (
             <div
               key={index}
               className={
                 index === 0
-                  ? `font-bold leading-snug ${
-                      checked ? "text-slate-400 line-through" : "text-slate-900"
+                  ? `font-semibold leading-6 ${
+                      checked ? "text-slate-400 line-through" : "text-slate-800"
                     }`
-                  : "text-sm text-slate-500"
+                  : "text-xs leading-5 text-slate-500"
               }
             >
               {part}
@@ -742,7 +818,8 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs, onOpenViewer }) => {
       </td>
 
       {/* Session */}
-      <td className="px-4 py-4">
+
+      <td className="px-4 py-5">
         {session.length === 0 ? (
           <Dash />
         ) : (
@@ -787,7 +864,8 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs, onOpenViewer }) => {
       </td>
 
       {/* Questions */}
-      <td className="px-4 py-4">
+
+      <td className="px-4 py-5">
         {questions.length === 0 ? (
           <Dash />
         ) : (
@@ -835,7 +913,8 @@ const CourseRow = ({ row, checked, onToggle, visibleLangs, onOpenViewer }) => {
       </td>
 
       {/* Solutions */}
-      <td className="px-4 py-4">
+
+      <td className="px-4 py-5">
         <SolutionChips
           solutions={solutions}
           visibleLangs={visibleLangs}
@@ -869,12 +948,14 @@ const TopicSection = ({
   return (
     <section
       id={section.id}
-      className="scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="scroll-mt-28 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_8px_35px_rgba(15,23,42,0.05)]"
     >
-      {/* Topic header */}
+      {/* Topic Header */}
+
       <button
+        type="button"
         onClick={onToggle}
-        className="flex w-full items-center gap-4 bg-gradient-to-r from-indigo-50 via-white to-white px-5 py-4 text-left transition hover:from-indigo-100/70 md:px-6"
+        className="flex w-full items-center gap-4 border-b border-slate-100 bg-gradient-to-r from-indigo-50/80 via-white to-white px-5 py-5 text-left transition hover:from-indigo-100/70 md:px-6"
         aria-expanded={!isCollapsed}
       >
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-base font-extrabold text-white shadow-md shadow-indigo-600/25">
@@ -882,7 +963,7 @@ const TopicSection = ({
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-500">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-indigo-500">
             Major Topic
           </p>
 
@@ -893,7 +974,7 @@ const TopicSection = ({
 
         {total > 0 && (
           <div className="hidden w-40 sm:block">
-            <div className="flex justify-between text-[11px] font-semibold text-slate-500">
+            <div className="flex justify-between text-[11px] font-bold text-slate-500">
               <span>
                 {completed}/{total}
               </span>
@@ -901,11 +982,12 @@ const TopicSection = ({
               <span>{pct}%</span>
             </div>
 
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200">
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-200">
               <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  pct === 100 ? "bg-emerald-500" : "bg-indigo-500"
-                }`}
+                className={`
+                  h-full rounded-full transition-all duration-500
+                  ${pct === 100 ? "bg-emerald-500" : "bg-indigo-500"}
+                `}
                 style={{
                   width: `${pct}%`,
                 }}
@@ -915,26 +997,28 @@ const TopicSection = ({
         )}
 
         <span
-          className={`shrink-0 text-slate-400 transition-transform duration-200 ${
-            isCollapsed ? "-rotate-90" : ""
-          }`}
+          className={`
+            shrink-0 text-slate-400 transition-transform duration-200
+            ${isCollapsed ? "-rotate-90" : ""}
+          `}
         >
           <Icon d={ICONS.chevron} className="h-5 w-5" />
         </span>
       </button>
 
       {/* Body */}
+
       {!isCollapsed && (
-        <div className="border-t border-slate-200">
+        <div className="border-t border-slate-100">
           {total === 0 ? (
             <div className="p-6 text-sm text-slate-400">
               No content available for this topic.
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1000px] border-collapse">
+              <table className="w-full min-w-[1050px] border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <tr className="bg-slate-50/80 text-left text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-500">
                     <th className="w-12 border-b border-slate-200 py-3 pl-5 pr-2" />
 
                     <th className="w-[25%] border-b border-slate-200 px-4 py-3">
@@ -976,7 +1060,7 @@ const TopicSection = ({
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100/80">
                   {section.rows.map(({ row, id }) => (
                     <CourseRow
                       key={id}
@@ -1003,15 +1087,21 @@ const TopicSection = ({
 
 const CourseTable = () => {
   const [search, setSearch] = useState("");
+
   const [lang, setLang] = useState("all");
+
   const [collapsed, setCollapsed] = useState({});
+
   const [done, setDone] = useState(loadProgress);
+
   const [showTop, setShowTop] = useState(false);
 
-  // Currently opened video/document
   const [viewer, setViewer] = useState(null);
 
-  // Save progress
+  // ===========================================================
+  // SAVE PROGRESS
+  // ===========================================================
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(done));
@@ -1020,23 +1110,33 @@ const CourseTable = () => {
     }
   }, [done]);
 
-  // Back to top visibility
+  // ===========================================================
+  // BACK TO TOP
+  // ===========================================================
+
   useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 600);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  // Toggle completed
+  // ===========================================================
+  // TOGGLE COMPLETED
+  // ===========================================================
+
   const toggleDone = useCallback((id) => {
     setDone((previous) => {
-      const next = { ...previous };
+      const next = {
+        ...previous,
+      };
 
       if (next[id]) {
         delete next[id];
@@ -1048,7 +1148,10 @@ const CourseTable = () => {
     });
   }, []);
 
-  // Toggle section
+  // ===========================================================
+  // TOGGLE SECTION
+  // ===========================================================
+
   const toggleSection = (id) => {
     setCollapsed((previous) => ({
       ...previous,
@@ -1056,10 +1159,16 @@ const CourseTable = () => {
     }));
   };
 
-  // Build sections
+  // ===========================================================
+  // BUILD SECTIONS
+  // ===========================================================
+
   const sections = useMemo(() => buildSections(asArray(course?.rows)), []);
 
-  // Search
+  // ===========================================================
+  // SEARCH
+  // ===========================================================
+
   const keyword = search.trim().toLowerCase();
 
   const filteredSections = useMemo(() => {
@@ -1087,7 +1196,10 @@ const CourseTable = () => {
       );
   }, [sections, keyword]);
 
-  // Totals
+  // ===========================================================
+  // TOTALS
+  // ===========================================================
+
   const totals = useMemo(() => {
     let lessons = 0;
     let questions = 0;
@@ -1095,6 +1207,7 @@ const CourseTable = () => {
     sections.forEach((section) => {
       section.rows.forEach(({ row }) => {
         lessons += 1;
+
         questions += asArray(row?.questions).length;
       });
     });
@@ -1106,7 +1219,10 @@ const CourseTable = () => {
     };
   }, [sections]);
 
-  // Completed
+  // ===========================================================
+  // COMPLETED
+  // ===========================================================
+
   const doneCount = useMemo(() => {
     let count = 0;
 
@@ -1134,7 +1250,10 @@ const CourseTable = () => {
     filteredSections.length > 0 &&
     filteredSections.every((section) => collapsed[section.id]);
 
-  // Collapse / expand all
+  // ===========================================================
+  // COLLAPSE / EXPAND ALL
+  // ===========================================================
+
   const toggleAll = () => {
     const next = {};
 
@@ -1147,16 +1266,28 @@ const CourseTable = () => {
     setCollapsed(next);
   };
 
-  // Close viewer (stable callback for ESC handler)
+  // ===========================================================
+  // VIEWER
+  // ===========================================================
+
   const closeViewer = useCallback(() => setViewer(null), []);
 
-  // Languages
+  // ===========================================================
+  // LANGUAGES
+  // ===========================================================
+
   const visibleLangs =
     lang === "all" ? LANGS : LANGS.filter((language) => language.key === lang);
 
+  // ===========================================================
+  // RENDER
+  // ===========================================================
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* ===================== HERO ===================== */}
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900">
+      {/* =====================================================
+          HERO
+      ===================================================== */}
 
       <header className="relative overflow-hidden bg-slate-950">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.55),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(217,70,239,0.40),transparent_55%)]" />
@@ -1170,7 +1301,7 @@ const CourseTable = () => {
           }}
         />
 
-        <div className="relative mx-auto max-w-[1500px] px-4 pb-24 pt-12 md:px-8 md:pt-16">
+        <div className="relative mx-auto max-w-[1600px] px-4 pb-24 pt-12 md:px-8 md:pt-16">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-100 backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             Premium DSA Course
@@ -1184,14 +1315,20 @@ const CourseTable = () => {
             DSA + Online Assessment + Competitive Programming
           </p>
 
+          {/* Stats */}
+
           <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 md:max-w-3xl">
             <Stat value={totals.topics} label="Major Topics" />
+
             <Stat value={totals.lessons} label="Lessons" />
+
             <Stat value={totals.questions} label="Questions" />
+
             <Stat value="800+" label="Hours" />
           </div>
 
           {/* Progress */}
+
           <div className="mt-8 max-w-xl">
             <div className="flex items-center justify-between text-xs font-semibold text-indigo-100">
               <span>Your progress</span>
@@ -1213,12 +1350,15 @@ const CourseTable = () => {
         </div>
       </header>
 
-      {/* ===================== TOOLBAR ===================== */}
+      {/* =====================================================
+          TOOLBAR
+      ===================================================== */}
 
       <div className="sticky top-0 z-30 -mt-10 px-3 md:px-8">
-        <div className="mx-auto max-w-[1500px] rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-lg backdrop-blur-md">
+        <div className="mx-auto max-w-[1600px] rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-lg backdrop-blur-md">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             {/* Search */}
+
             <div className="relative w-full lg:max-w-md">
               <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
                 <Icon d={ICONS.search} className="h-5 w-5" />
@@ -1234,6 +1374,7 @@ const CourseTable = () => {
 
               {search && (
                 <button
+                  type="button"
                   onClick={() => setSearch("")}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-600"
                   aria-label="Clear search"
@@ -1244,6 +1385,7 @@ const CourseTable = () => {
             </div>
 
             {/* Filters */}
+
             <div className="flex flex-wrap items-center gap-3">
               <div className="inline-flex rounded-xl bg-slate-100 p-1">
                 {[
@@ -1255,12 +1397,18 @@ const CourseTable = () => {
                 ].map((language) => (
                   <button
                     key={language.key}
+                    type="button"
                     onClick={() => setLang(language.key)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                      lang === language.key
-                        ? "bg-white text-indigo-700 shadow-sm"
-                        : "text-slate-500 hover:text-slate-800"
-                    }`}
+                    className={`
+                      rounded-lg px-3 py-1.5
+                      text-xs font-semibold
+                      transition
+                      ${
+                        lang === language.key
+                          ? "bg-white text-indigo-700 shadow-sm"
+                          : "text-slate-500 hover:text-slate-800"
+                      }
+                    `}
                   >
                     {language.label}
                   </button>
@@ -1268,6 +1416,7 @@ const CourseTable = () => {
               </div>
 
               <button
+                type="button"
                 onClick={toggleAll}
                 className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700"
               >
@@ -1287,10 +1436,13 @@ const CourseTable = () => {
         </div>
       </div>
 
-      {/* ===================== BODY ===================== */}
+      {/* =====================================================
+          BODY
+      ===================================================== */}
 
-      <div className="mx-auto mt-6 flex max-w-[1500px] gap-6 px-3 pb-20 md:px-8">
+      <div className="mx-auto mt-8 flex max-w-[1600px] items-start gap-7 px-3 pb-20 md:px-8">
         {/* Sidebar */}
+
         <TopicSidebar
           sections={filteredSections}
           done={done}
@@ -1300,7 +1452,8 @@ const CourseTable = () => {
         />
 
         {/* Main */}
-        <main className="min-w-0 flex-1 space-y-6">
+
+        <main className="min-w-0 flex-1 space-y-7">
           {filteredSections.map((section, index) => (
             <TopicSection
               key={section.id}
@@ -1315,8 +1468,10 @@ const CourseTable = () => {
             />
           ))}
 
+          {/* No results */}
+
           {filteredSections.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
+            <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-14 text-center shadow-sm">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-400">
                 <Icon d={ICONS.search} className="h-6 w-6" />
               </div>
@@ -1328,6 +1483,7 @@ const CourseTable = () => {
               </p>
 
               <button
+                type="button"
                 onClick={() => setSearch("")}
                 className="mt-5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
               >
@@ -1338,10 +1494,13 @@ const CourseTable = () => {
         </main>
       </div>
 
-      {/* ===================== BACK TO TOP ===================== */}
+      {/* =====================================================
+          BACK TO TOP
+      ===================================================== */}
 
       {showTop && (
         <button
+          type="button"
           onClick={() =>
             window.scrollTo({
               top: 0,
@@ -1355,7 +1514,9 @@ const CourseTable = () => {
         </button>
       )}
 
-      {/* ===================== VIEWER ===================== */}
+      {/* =====================================================
+          VIEWER
+      ===================================================== */}
 
       {viewer && <ResourceViewer resource={viewer} onClose={closeViewer} />}
     </div>
