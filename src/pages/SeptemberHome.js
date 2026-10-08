@@ -114,6 +114,7 @@ const SeptemberHome = () => {
       component: <DSAStudyPlanSeptember />,
       color: "from-orange-500 to-orange-600",
     },
+    
     {
       id: "c5",
       title: "Interview & Communication Skill Prep",
