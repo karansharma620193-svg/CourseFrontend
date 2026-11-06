@@ -25,13 +25,13 @@ const NovRevisionTable = () => {
     {
       title: "Resume Guide",
       action: "Read this article and watch the video",
-      link: "https://docs.google.com/document/d/1yu_njsY7pKoWcWM2DQDkpT0FeYupnAuqnv9zGMmjuAY/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1sWBC4Edk039U84xuQvpLS2e6_8XOrbtqKPhuOBB3UYI/edit?tab=t.0",
       type: "article-video",
     },
     {
       title: "LinkedIn Guide",
       action: "Read this article",
-      link: "https://docs.google.com/document/d/1fc1wDQ0JWRd1TtcXLF02pP72QTRim1XxwrG-9tyJic0/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1I6A_LjFfM1iNHiO_ItXoFs4LZGg3RgcdKF-EhT9M_ZQ/edit?tab=t.0",
       type: "article",
     },
 
@@ -86,7 +86,7 @@ const NovRevisionTable = () => {
     {
       title: "51 hour Off Campus course",
       action: "Watch all the videos and read all the articles",
-      link: "https://docs.google.com/document/d/1kUlKWjplWWPR14ckeHQPRUfd1JYEPVP7sIK8mCtx2dA/edit?tab=t.0",
+      link: "https://docs.google.com/document/d/1sCDJooRTudzUrqh1iiCrGl1CoXOlE2ckOujSbQGiTrs/edit?tab=t.0",
       type: "course",
     },
   ];
@@ -223,7 +223,7 @@ const NovRevisionTable = () => {
                       <td className="px-6 py-4">
                         <span
                           className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getTypeColor(
-                            item.type
+                            item.type,
                           )}`}
                         >
                           {item.type.replace("-", " & ")}
