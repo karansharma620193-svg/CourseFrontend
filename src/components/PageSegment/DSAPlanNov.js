@@ -216,7 +216,7 @@ const DSAStudyPlanNov = () => {
           <div className="relative h-96 overflow-hidden">
             {/* SVG for connections */}
 
-            <img src="https://res.cloudinary.com/dg3djpzq2/image/upload/v1793981538/c51e6829-116a-47c6-a5d4-5fe3aa6fb189.png"></img>
+            <img src="https://res.cloudinary.com/dg3djpzq2/image/upload/v1793982629/Screenshot_2026-11-06_213956_vbfkai.png"></img>
 
             {/* Topic Nodes */}
             {/* {roadmapNodes.map((node) => (
