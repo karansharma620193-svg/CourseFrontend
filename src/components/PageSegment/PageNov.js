@@ -52,7 +52,7 @@ const CourseInfoNov = () => {
                 🎯 851 hour course link for hard level DSA + OA + CP
               </div>
               <a
-                href="https://docs.google.com/document/d/1Ik0Y0gtpwt-rCSzfdU2SdcwxYryDQ-gUkjpDyNonmZg/edit?tab=t.0"
+                href="https://docs.google.com/document/d/1pah7XTVXTdviSja_i1tRdDoWZiFL3FoHwvsv8mpeDZo/edit?tab=t.0"
                 className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-md"
               >
                 Access Course Link
