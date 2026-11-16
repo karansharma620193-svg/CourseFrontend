@@ -1,188 +1,158 @@
 import React from "react";
 
-const CourseInfoNov = () => {
-  const achievements = [
-    {
-      title: "Student who cracks >=15 LPA",
-      description: "gets ultimate prize 👑 and special felicitations",
-      rewards: "💰 💵 💰 💵 💵 💰",
-    },
-    {
-      title:
-        "Student who brings good rank in coding contest or gets good rating",
-      description: "gets super prize 👑 and special felicitations",
-      rewards: "💰 💵 💰 💵 💵 💰",
-    },
-    {
-      title: "Student who cracks >=11LPA",
-      description: "gets big prize and special felicitation",
-      rewards: "💰 💵 💰 💵 💵 💰",
-    },
-    {
-      title: "Student who cracks >=8LPA",
-      description: "gets felicitation",
-      rewards: "💰 💵 💰 💵 💵 💰",
-    },
-  ];
+const resources = [
+  {
+    label: "Main course website",
+    links: [{ text: "kumarkdsacourse.in", href: "https://kumarkdsacourse.in" }],
+  },
+  {
+    label: "851-hour structured course for hard-level DSA + OA + CP",
+    links: [
+      {
+        text: "Open course document",
+        href: "https://docs.google.com/document/d/1pah7XTVXTdviSja_i1tRdDoWZiFL3FoHwvsv8mpeDZo/edit?tab=t.0",
+      },
+    ],
+  },
+  {
+    label: "Connect with Kumar K sir",
+    links: [
+      { text: "Instagram", href: "https://www.instagram.com/kumark_desiqna/" },
+      { text: "YouTube", href: "https://www.youtube.com/@kumarkdsa" },
+      { text: "X", href: "https://x.com/KaranKu37565867" },
+      {
+        text: "DesiQNA Instagram",
+        href: "https://www.instagram.com/desiqna_official/",
+      },
+    ],
+  },
+];
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 p-4 md:p-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Header Section */}
-        <div className="text-center mb-12">
-          <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/50 p-8 mb-8 transform hover:scale-105 transition-transform duration-300">
-            <div className="text-red-600 font-bold text-lg mb-4 leading-relaxed">
-              (The Course:Training and Mentoring of this program are the most
-              efficient in the whole country : if you work daily exactly as per
-              personalized schedule given by Kumar K in 1-1 Mentoring with faith
-              in God no force in this world can stop you)
-            </div>
+const prizes = [
+  {
+    title: "Cracks a package of 15 LPA or more",
+    reward: "Ultimate prize and special felicitation",
+  },
+  {
+    title: "Achieves a good rank in a coding contest or a good rating",
+    reward: "Super prize and special felicitation",
+  },
+  {
+    title: "Cracks a package of 11 LPA or more",
+    reward: "Big prize and special felicitation",
+  },
+  {
+    title: "Cracks a package of 8 LPA or more",
+    reward: "Felicitation",
+  },
+];
 
-            <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white text-2xl font-bold py-4 px-8 rounded-2xl mb-6 shadow-lg">
-              Nov
-            </div>
+const linkClass =
+  "text-blue-800 underline decoration-blue-300 underline-offset-4 hover:decoration-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 rounded-sm";
 
-            <div className="text-2xl font-semibold text-gray-800 mb-8 italic">
-              "The Best Way To Get What You Want Is By Deserving It"
-            </div>
+const CourseInfoNov = () => (
+  <div className="min-h-screen bg-slate-100 px-4 py-10 md:py-16 text-slate-800">
+    <main className="mx-auto max-w-3xl bg-white border border-slate-200 shadow-sm">
+      {/* Top rule */}
+      <div className="h-1.5 bg-red-700" />
 
-            {/* Course Link */}
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-6 text-white mb-6 shadow-lg">
-              <div className="text-lg font-medium mb-3">
-                🎯 851 hour course link for hard level DSA + OA + CP
-              </div>
-              <a
-                href="https://docs.google.com/document/d/1pah7XTVXTdviSja_i1tRdDoWZiFL3FoHwvsv8mpeDZo/edit?tab=t.0"
-                className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-md"
-              >
-                Access Course Link
-              </a>
-            </div>
+      <div className="px-6 py-10 md:px-14 md:py-14">
+        {/* Notice */}
+        <p className="mx-auto max-w-2xl text-center text-base md:text-lg font-semibold leading-relaxed text-red-700">
+          This course, training and mentoring programme is among the most
+          efficient in the country. If you work daily, exactly as per the
+          personalised schedule given by Kumar K sir during 1-1 mentoring, and
+          keep faith in God, no force in this world can stop you.
+        </p>
 
-            {/* Contact Links */}
-            <div className="bg-gray-100 rounded-2xl p-6 shadow-inner">
-              <div className="text-lg font-medium text-gray-800 mb-3">
-                📞 Connect with Kumar K sir
-              </div>
-              <div className="flex flex-wrap justify-center gap-4">
-                <a
-                  href="https://www.instagram.com/kumark_desiqna/"
-                  className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium transition-colors shadow-md"
-                >
-                  Link1
-                </a>
-                <a
-                  href="https://www.youtube.com/@kumarkdsa"
-                  className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-medium transition-colors shadow-md"
-                >
-                  Link2
-                </a>
-                <a
-                  href="https://x.com/KaranKu37565867"
-                  className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium transition-colors shadow-md"
-                >
-                  Link3
-                </a>
-                <a
-                  href="https://www.instagram.com/desiqna_official/"
-                  className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-medium transition-colors shadow-md"
-                >
-                  Link4
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Title */}
+        <header className="mt-12 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+            November
+          </h1>
+          <p className="mt-4 text-lg md:text-xl italic text-slate-600">
+            “The best way to get what you want is by deserving it.”
+          </p>
+        </header>
 
-        {/* Prizes Section */}
-        <div className="mb-8">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
-              🏆 Achievement Rewards
-            </h2>
-            <p className="text-xl text-gray-600">
-              We have created new prizes in mentoring:-
-            </p>
-          </div>
+        <hr className="my-12 border-slate-200" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {achievements.map((achievement, index) => (
-              <div key={index} className="group">
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/50 p-6 transform hover:scale-105 hover:rotate-1 transition-all duration-300 hover:shadow-2xl">
-                  <div className="flex items-start mb-4">
-                    <div className="text-2xl mr-3">⭐</div>
-                    <div className="flex-1">
-                      <h3 className="text-lg font-bold text-gray-800 mb-2 underline decoration-purple-400 decoration-2">
-                        {achievement.title}
-                      </h3>
-                      <p className="text-gray-600 mb-4">
-                        {achievement.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-yellow-200 to-green-200 rounded-lg p-4 text-center">
-                    <div className="text-2xl mb-2">{achievement.rewards}</div>
-                    <div className="text-sm font-medium text-gray-700">
-                      Rewards & Recognition
-                    </div>
-                  </div>
+        {/* Resources */}
+        <section aria-labelledby="resources-heading">
+          <h2
+            id="resources-heading"
+            className="text-xl font-bold text-slate-900"
+          >
+            Course resources
+          </h2>
+          <ol className="mt-6 space-y-6">
+            {resources.map((item, i) => (
+              <li key={item.label} className="flex gap-4">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-medium text-slate-900">{item.label}</p>
+                  <p className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                    {item.links.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                      >
+                        {l.text}
+                      </a>
+                    ))}
+                  </p>
                 </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <hr className="my-12 border-slate-200" />
+
+        {/* Prizes */}
+        <section aria-labelledby="prizes-heading">
+          <h2 id="prizes-heading" className="text-xl font-bold text-slate-900">
+            Special prizes for cohort students
+          </h2>
+          <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+            {prizes.map((p) => (
+              <div
+                key={p.title}
+                className="grid gap-1 py-5 md:grid-cols-2 md:gap-8"
+              >
+                <dt className="font-semibold text-slate-900">
+                  Student who{" "}
+                  {p.title.charAt(0).toLowerCase() + p.title.slice(1)}
+                </dt>
+                <dd className="text-slate-700 md:border-l-2 md:border-red-700 md:pl-6">
+                  {p.reward}
+                </dd>
               </div>
             ))}
-          </div>
-        </div>
+          </dl>
+        </section>
 
-        {/* Footer Message */}
-        <div className="text-center">
-          <div className="bg-gradient-to-r from-orange-400 to-pink-500 text-white rounded-2xl p-8 shadow-2xl transform hover:scale-105 transition-transform duration-300">
-            <div className="text-xl font-semibold mb-4">
-              📊 So accordingly report to Kumar K (+91 88793 55057) when you
-              achieve the milestone 🤩🔥💪🏻💪🏻 so that we can give you prizes 🤩🤩
-            </div>
-            <div className="flex justify-center space-x-4 text-3xl">
-              <span className="animate-bounce">🎯</span>
-              <span className="animate-bounce delay-100">🚀</span>
-              <span className="animate-bounce delay-200">⭐</span>
-              <span className="animate-bounce delay-300">🏆</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Floating Elements */}
-        <div className="fixed top-20 left-10 animate-float opacity-20">
-          <div className="text-6xl">💎</div>
-        </div>
-        <div
-          className="fixed top-32 right-10 animate-float opacity-20"
-          style={{ animationDelay: "1s" }}
-        >
-          <div className="text-6xl">🎯</div>
-        </div>
-        <div
-          className="fixed bottom-32 left-20 animate-float opacity-20"
-          style={{ animationDelay: "2s" }}
-        >
-          <div className="text-6xl">🚀</div>
-        </div>
+        {/* Closing */}
+        <section className="mt-12 bg-slate-50 border border-slate-200 px-6 py-6">
+          <p className="leading-relaxed text-slate-800">
+            When you achieve a milestone, report it to Kumar K sir so that we
+            can give you your prize.
+          </p>
+          <p className="mt-3 font-semibold text-slate-900">
+            Contact:{" "}
+            <a href="tel:+918879355057" className={linkClass}>
+              +91 88793 55057
+            </a>
+          </p>
+        </section>
       </div>
-
-      <style jsx>{`
-        @keyframes float {
-          0%,
-          100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-20px);
-          }
-        }
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-      `}</style>
-    </div>
-  );
-};
+    </main>
+  </div>
+);
 
 export default CourseInfoNov;
