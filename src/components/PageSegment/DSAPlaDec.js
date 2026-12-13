@@ -215,7 +215,7 @@ const DSAStudyPlanDec = () => {
           <div className="relative h-96 overflow-hidden">
             {/* SVG for connections */}
 
-            <img src="1.png"></img>
+            <img src="./roadmap.png"></img>
 
             {/* Topic Nodes */}
             {/* {roadmapNodes.map((node) => (
