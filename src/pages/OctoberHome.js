@@ -25,7 +25,7 @@ import CourseInOctober from "../components/PageSegment/PageOctober";
 import OctoberRevisionTable from "../components/PageSegment/OctoberRevisionTable";
 import DSAStudyPlanOctober from "../components/PageSegment/DSAPlanOctober";
 import FullStackDevelopmentOctober from "../components/PageSegment/OctoberFull copy";
-// import MainCours from "./851hrcourse/MainCours";
+import MainCours from "./851hrcourse/MainCours";
 
 const OctoberHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -163,14 +163,14 @@ const OctoberHome = () => {
       component: <DSAStudyPlanOctober />,
       color: "from-orange-500 to-orange-600",
     },
-    // {
-    //   id: "c5",
-    //   title: "851 DSA course for October",
-    //   subtitle: "Advanced algorithms and patterns",
-    //   icon: Brain,
-    //   component: <MainCours />,
-    //   color: "from-orange-500 to-orange-600",
-    // },
+    {
+      id: "c5",
+      title: "851 DSA course for October",
+      subtitle: "Advanced algorithms and patterns",
+      icon: Brain,
+      component: <MainCours />,
+      color: "from-orange-500 to-orange-600",
+    },
     {
       id: "c6",
       title: "Interview & Communication Skill Prep",

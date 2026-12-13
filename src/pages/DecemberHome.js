@@ -25,6 +25,7 @@ import InterviewResources from "../components/PageSegment/PageThird";
 
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
 import DSAStudyPlanDec from "../components/PageSegment/DSAPlaDec";
+import MainCours from "./851hrcourse/MainCours";
 
 const DecemberHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -163,6 +164,14 @@ const DecemberHome = () => {
     },
     {
       id: "c5",
+      title: "851 DSA course for October",
+      subtitle: "Advanced algorithms and patterns",
+      icon: Brain,
+      component: <MainCours />,
+      color: "from-orange-500 to-orange-600",
+    },
+    {
+      id: "c6",
       title: "Interview & Communication Skill Prep",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -170,7 +179,7 @@ const DecemberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c5",
+      id: "c7",
       title: "Miscellaneous",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -178,7 +187,7 @@ const DecemberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c6",
+      id: "c8",
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
@@ -186,7 +195,7 @@ const DecemberHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c7",
+      id: "c9",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,
