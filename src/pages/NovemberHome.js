@@ -168,7 +168,7 @@ const NovemberHome = () => {
     {
       id: "c5",
       title:
-        "Course Contest of Pro DSA Plan (851+hours of structured DSA video course)",
+        "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
       component: <MainCours />,
