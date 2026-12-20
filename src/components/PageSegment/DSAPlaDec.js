@@ -93,7 +93,7 @@ const DSAStudyPlanDec = () => {
             Pro Plan
           </span>
           <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-white leading-tight">
-            PRO DSA PLAN
+            Structure of Pro DSA Plan
           </h1>
           <h2 className="font-heading text-lg sm:text-xl font-semibold text-red-200 mt-1">
             Hard Level DSA + OA + CP
