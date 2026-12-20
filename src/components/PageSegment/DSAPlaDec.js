@@ -210,7 +210,7 @@ const DSAStudyPlanDec = () => {
         </section>
       </div>
 
-      <StudyPlanTableDec />
+      {/* <StudyPlanTableDec /> */}
     </>
   );
 };

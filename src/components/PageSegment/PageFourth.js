@@ -741,15 +741,6 @@ const StudyPlanTableDec = () => {
 
   return (
     <div className="max-w-7xl mx-auto p-6 bg-white">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
-          Now .. do topics in the given Manner :
-        </h1>
-        <p className="text-lg text-gray-700 italic">
-          (Go from left → right for each topic)
-        </p>
-      </div>
-
       <div className="overflow-x-auto shadow-lg rounded-lg border border-gray-300">
         <table className="min-w-full bg-white">
           <thead>
