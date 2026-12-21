@@ -160,7 +160,7 @@ const NovemberHome = () => {
     {
       id: "c4",
       title: "Pro DSA Plan",
-      subtitle: "Advanced algorithms and patterns",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
       icon: Brain,
       component: <DSAStudyPlanNov />,
       color: "from-orange-500 to-orange-600",
@@ -169,7 +169,7 @@ const NovemberHome = () => {
       id: "c5",
       title:
         "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
-      subtitle: "Advanced algorithms and patterns",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
       icon: Brain,
       component: <MainCours />,
       color: "from-orange-500 to-orange-600",
