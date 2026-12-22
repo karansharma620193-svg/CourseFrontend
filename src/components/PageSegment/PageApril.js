@@ -1,6 +1,6 @@
 import React from "react";
 
-const CourseInApril = () => {
+const CourseInfo = () => {
   const achievements = [
     {
       title: "Student who cracks >=15 LPA",
@@ -31,11 +31,20 @@ const CourseInApril = () => {
         {/* Header Section */}
         <div className="text-center mb-12">
           <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/50 p-8 mb-8 transform hover:scale-105 transition-transform duration-300">
-            <div className="text-red-600 font-bold text-lg mb-4 leading-relaxed">
-              (The Course:Training and Mentoring of this program are the most
-              efficient in the whole country : if you work daily exactly as per
-              personalized schedule given by Kumar K in 1-1 Mentoring with faith
-              in God no force in this world can stop you)
+            <div className="relative mb-6 rounded-lg border-l-4 border-red-700 bg-red-50 px-6 py-5 shadow-sm">
+              <p className="font-serif text-lg font-semibold leading-relaxed tracking-wide text-gray-900 md:text-xl">
+                The Course, Training and Mentoring of this program are the most
+                efficient in the whole country.
+              </p>
+              <p className="mt-3 font-serif text-base italic leading-relaxed text-gray-700 md:text-lg">
+                If you work daily, exactly as per the personalized schedule
+                given by{" "}
+                <span className="font-semibold not-italic text-red-700">
+                  Kumar K Sir
+                </span>{" "}
+                during 1-1 Mentoring, with faith in God, no force in this world
+                can stop you.
+              </p>
             </div>
 
             <div className="bg-gradient-to-r from-purple-600 to-pink-600 text-white text-2xl font-bold py-4 px-8 rounded-2xl mb-6 shadow-lg">
@@ -184,5 +193,4 @@ const CourseInApril = () => {
     </div>
   );
 };
-
-export default CourseInApril;
+export default CourseInfo;
