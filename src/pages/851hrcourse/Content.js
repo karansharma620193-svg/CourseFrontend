@@ -739,6 +739,90 @@ const TopicSection = ({
 };
 
 // =============================================================
+// PAGE SCROLLER
+// =============================================================
+
+const STEPS = 1000;
+
+const BUTTON =
+  "flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-indigo-600 disabled:opacity-30 disabled:hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500";
+
+const getMaxScroll = () =>
+  document.documentElement.scrollHeight - window.innerHeight;
+
+const PageScroller = () => {
+  const [position, setPosition] = useState(0);
+  const [scrollable, setScrollable] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      const max = getMaxScroll();
+      setScrollable(max > 0);
+      setPosition(max > 0 ? Math.round((window.scrollY / max) * STEPS) : 0);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    // Page height changes when topics are collapsed, expanded or searched
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      observer.disconnect();
+    };
+  }, []);
+
+  if (!scrollable) return null;
+
+  return (
+    <div className="fixed right-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-2">
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        disabled={position <= 0}
+        className={BUTTON}
+        aria-label="Scroll to top"
+      >
+        <Icon d={ICONS.up} />
+      </button>
+
+      {/* Draggable track, hidden on phones so it does not cover lessons */}
+      <input
+        type="range"
+        min="0"
+        max={STEPS}
+        value={position}
+        onChange={(event) =>
+          window.scrollTo({
+            top: (Number(event.target.value) / STEPS) * getMaxScroll(),
+            behavior: "instant",
+          })
+        }
+        style={{ writingMode: "vertical-lr", direction: "ltr" }}
+        className="hidden h-[40vh] w-5 cursor-pointer accent-indigo-600 sm:block"
+        aria-label="Page scroll position"
+      />
+
+      <button
+        type="button"
+        onClick={() =>
+          window.scrollTo({ top: getMaxScroll(), behavior: "smooth" })
+        }
+        disabled={position >= STEPS}
+        className={BUTTON}
+        aria-label="Scroll to bottom"
+      >
+        <Icon d={ICONS.chevron} />
+      </button>
+    </div>
+  );
+};
+
+// =============================================================
 // MAIN COMPONENT
 // =============================================================
 
@@ -747,7 +831,6 @@ const CourseTable = () => {
   const [lang, setLang] = useState("all");
   const [collapsed, setCollapsed] = useState({});
   const [done, setDone] = useState(loadProgress);
-  const [showTop, setShowTop] = useState(false);
   const [viewer, setViewer] = useState(null);
 
   useEffect(() => {
@@ -757,14 +840,6 @@ const CourseTable = () => {
       // Ignore localStorage errors
     }
   }, [done]);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 600);
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const toggleDone = useCallback((id) => {
     setDone((previous) => {
@@ -1032,16 +1107,7 @@ const CourseTable = () => {
         </main>
       </div>
 
-      {showTop && (
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-indigo-600 ${FOCUS}`}
-          aria-label="Back to top"
-        >
-          <Icon d={ICONS.up} className="h-5 w-5" />
-        </button>
-      )}
+      <PageScroller />
 
       {viewer && <ResourceViewer resource={viewer} onClose={closeViewer} />}
     </div>
