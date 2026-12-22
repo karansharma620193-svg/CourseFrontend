@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 
 import course from "../851hrcourse/course.json";
 
@@ -145,6 +145,8 @@ const getCheer = (pct) => {
   return "✨ Your journey starts here. Pick a topic!";
 };
 
+const SCROLLBAR = "[scrollbar-width:thin] [scrollbar-color:#94a3b8_#e2e8f0]";
+
 const percent = (part, total) => (total ? Math.round((part / total) * 100) : 0);
 
 // =============================================================
@@ -252,6 +254,22 @@ const TopicSidebar = ({ sections, done, onSelect }) => {
     return () => observer.disconnect();
   }, [sections]);
 
+  const listRef = useRef(null);
+
+  // Keep the highlighted topic visible inside the sidebar
+  useEffect(() => {
+    const list = listRef.current;
+    const link = list?.querySelector(`[href="#${activeId}"]`);
+    if (!link) return;
+
+    const listBox = list.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+
+    if (linkBox.top < listBox.top) list.scrollTop -= listBox.top - linkBox.top;
+    else if (linkBox.bottom > listBox.bottom)
+      list.scrollTop += linkBox.bottom - listBox.bottom;
+  }, [activeId]);
+
   const goTo = (event, id) => {
     event.preventDefault();
     onSelect(id);
@@ -259,13 +277,16 @@ const TopicSidebar = ({ sections, done, onSelect }) => {
   };
 
   return (
-    <aside className="hidden w-64 shrink-0 self-stretch xl:block">
-      <nav className="sticky top-24" aria-label="Topics">
+    <aside className="hidden min-h-0 w-64 shrink-0 self-stretch xl:flex xl:flex-col">
+      <nav className="flex min-h-0 flex-1 flex-col" aria-label="Topics">
         <p className="mb-2 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
           Topics
         </p>
 
-        <div className="max-h-[calc(100vh-140px)] space-y-0.5 overflow-y-auto pr-1 [scrollbar-width:thin]">
+        <div
+          ref={listRef}
+          className={`min-h-0 flex-1 space-y-0.5 overflow-y-auto pr-1 ${SCROLLBAR}`}
+        >
           {sections.map((section) => {
             const total = section.rows.length;
             const completed = section.rows.filter(({ id }) => done[id]).length;
@@ -658,7 +679,7 @@ const TopicSection = ({
   return (
     <section
       id={section.id}
-      className="scroll-mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:scroll-mt-36 lg:scroll-mt-24"
+      className="scroll-mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:scroll-mt-0"
     >
       <button
         type="button"
@@ -739,90 +760,6 @@ const TopicSection = ({
 };
 
 // =============================================================
-// PAGE SCROLLER
-// =============================================================
-
-const STEPS = 1000;
-
-const BUTTON =
-  "flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-indigo-600 disabled:opacity-30 disabled:hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500";
-
-const getMaxScroll = () =>
-  document.documentElement.scrollHeight - window.innerHeight;
-
-const PageScroller = () => {
-  const [position, setPosition] = useState(0);
-  const [scrollable, setScrollable] = useState(false);
-
-  useEffect(() => {
-    const update = () => {
-      const max = getMaxScroll();
-      setScrollable(max > 0);
-      setPosition(max > 0 ? Math.round((window.scrollY / max) * STEPS) : 0);
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-
-    // Page height changes when topics are collapsed, expanded or searched
-    const observer = new ResizeObserver(update);
-    observer.observe(document.body);
-
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-      observer.disconnect();
-    };
-  }, []);
-
-  if (!scrollable) return null;
-
-  return (
-    <div className="fixed right-0 top-1/2 z-40 flex -translate-y-1/2 flex-col items-center gap-2">
-      <button
-        type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        disabled={position <= 0}
-        className={BUTTON}
-        aria-label="Scroll to top"
-      >
-        <Icon d={ICONS.up} />
-      </button>
-
-      {/* Draggable track, hidden on phones so it does not cover lessons */}
-      <input
-        type="range"
-        min="0"
-        max={STEPS}
-        value={position}
-        onChange={(event) =>
-          window.scrollTo({
-            top: (Number(event.target.value) / STEPS) * getMaxScroll(),
-            behavior: "instant",
-          })
-        }
-        style={{ writingMode: "vertical-lr", direction: "ltr" }}
-        className="hidden h-[40vh] w-5 cursor-pointer accent-indigo-600 sm:block"
-        aria-label="Page scroll position"
-      />
-
-      <button
-        type="button"
-        onClick={() =>
-          window.scrollTo({ top: getMaxScroll(), behavior: "smooth" })
-        }
-        disabled={position >= STEPS}
-        className={BUTTON}
-        aria-label="Scroll to bottom"
-      >
-        <Icon d={ICONS.chevron} />
-      </button>
-    </div>
-  );
-};
-
-// =============================================================
 // MAIN COMPONENT
 // =============================================================
 
@@ -831,6 +768,7 @@ const CourseTable = () => {
   const [lang, setLang] = useState("all");
   const [collapsed, setCollapsed] = useState({});
   const [done, setDone] = useState(loadProgress);
+  const [showTop, setShowTop] = useState(false);
   const [viewer, setViewer] = useState(null);
 
   useEffect(() => {
@@ -840,6 +778,26 @@ const CourseTable = () => {
       // Ignore localStorage errors
     }
   }, [done]);
+
+  const panelRef = useRef(null); // toolbar + sidebar + table
+  const tableRef = useRef(null); // the scrolling lesson table
+
+  // On phones the whole page scrolls; on larger screens only the table does
+  const updateShowTop = () =>
+    setShowTop(
+      window.scrollY > 600 || (tableRef.current?.scrollTop || 0) > 600,
+    );
+
+  useEffect(() => {
+    window.addEventListener("scroll", updateShowTop, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateShowTop);
+  }, []);
+
+  const scrollToTop = () => {
+    tableRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const toggleDone = useCallback((id) => {
     setDone((previous) => {
@@ -857,14 +815,39 @@ const CourseTable = () => {
   const toggleSection = (id) =>
     setCollapsed((previous) => ({ ...previous, [id]: !previous[id] }));
 
-  const scrollToSection = (id) =>
-    document
-      .getElementById(id)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToSection = (id) => {
+    const target = document.getElementById(id);
+    const table = tableRef.current;
+    if (!target) return;
+
+    // Phones: the table has no scrollbar of its own
+    if (!table || getComputedStyle(table).overflowY !== "auto") {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    // Bring the panel into view, then scroll inside the table
+    window.scrollTo({
+      top: window.scrollY + panelRef.current.getBoundingClientRect().top,
+      behavior: "smooth",
+    });
+    table.scrollTo({
+      top:
+        table.scrollTop +
+        target.getBoundingClientRect().top -
+        table.getBoundingClientRect().top,
+      behavior: "smooth",
+    });
+  };
 
   const sections = useMemo(() => buildSections(asArray(course?.rows)), []);
 
   const keyword = search.trim().toLowerCase();
+
+  // Start search results from the top of the table
+  useEffect(() => {
+    if (keyword && tableRef.current) tableRef.current.scrollTop = 0;
+  }, [keyword]);
 
   const filteredSections = useMemo(() => {
     if (!keyword) return sections;
@@ -998,116 +981,135 @@ const CourseTable = () => {
         </div>
       </header>
 
-      {/* Toolbar */}
-      <div className="z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md md:sticky md:top-0">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 md:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative w-full lg:max-w-md">
-            <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
-              <Icon d={ICONS.search} />
-            </span>
+      {/* Toolbar and course content fill the screen on larger displays */}
+      <div
+        ref={panelRef}
+        className="md:sticky md:top-0 md:flex md:h-dvh md:flex-col"
+      >
+        {/* Toolbar */}
+        <div className="z-30 shrink-0 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 md:px-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="relative w-full lg:max-w-md">
+              <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                <Icon d={ICONS.search} />
+              </span>
 
-            <input
-              type="text"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search topics, sessions, questions..."
-              aria-label="Search the course"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
-            />
+              <input
+                type="text"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search topics, sessions, questions..."
+                aria-label="Search the course"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+              />
 
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-600"
-                aria-label="Clear search"
-              >
-                <Icon d={ICONS.close} />
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm text-slate-500">
-              {visibleRows} lessons · {filteredSections.length} topics
-            </span>
-
-            <div className="inline-flex rounded-xl bg-slate-100 p-1">
-              {[{ key: "all", label: "All" }, ...LANGS].map((language) => (
+              {search && (
                 <button
-                  key={language.key}
                   type="button"
-                  onClick={() => setLang(language.key)}
-                  aria-pressed={lang === language.key}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${FOCUS} ${
-                    lang === language.key
-                      ? "bg-white text-indigo-700 shadow-sm"
-                      : "text-slate-500 hover:text-slate-800"
-                  }`}
+                  onClick={() => setSearch("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-600"
+                  aria-label="Clear search"
                 >
-                  {language.label}
+                  <Icon d={ICONS.close} />
                 </button>
-              ))}
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={toggleAll}
-              disabled={!!keyword}
-              className={`rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-40 ${FOCUS}`}
-            >
-              {allCollapsed ? "Expand all" : "Collapse all"}
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm text-slate-500">
+                {visibleRows} lessons · {filteredSections.length} topics
+              </span>
+
+              <div className="inline-flex rounded-xl bg-slate-100 p-1">
+                {[{ key: "all", label: "All" }, ...LANGS].map((language) => (
+                  <button
+                    key={language.key}
+                    type="button"
+                    onClick={() => setLang(language.key)}
+                    aria-pressed={lang === language.key}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${FOCUS} ${
+                      lang === language.key
+                        ? "bg-white text-indigo-700 shadow-sm"
+                        : "text-slate-500 hover:text-slate-800"
+                    }`}
+                  >
+                    {language.label}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleAll}
+                disabled={!!keyword}
+                className={`rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-indigo-300 hover:text-indigo-700 disabled:opacity-40 ${FOCUS}`}
+              >
+                {allCollapsed ? "Expand all" : "Collapse all"}
+              </button>
+            </div>
           </div>
+        </div>
+
+        {/* Body */}
+        <div className="mx-auto flex w-full max-w-[1440px] items-start gap-6 px-3 pb-20 pt-6 md:min-h-0 md:flex-1 md:px-8 md:pb-4 md:pt-4">
+          <TopicSidebar
+            sections={filteredSections}
+            done={done}
+            onSelect={scrollToSection}
+          />
+
+          <main
+            ref={tableRef}
+            onScroll={updateShowTop}
+            className={`min-w-0 flex-1 space-y-4 md:h-full md:overflow-y-auto md:pr-2 ${SCROLLBAR}`}
+          >
+            {filteredSections.map((section, index) => (
+              <TopicSection
+                key={section.id}
+                section={section}
+                number={
+                  keyword
+                    ? sections.findIndex((s) => s.id === section.id) + 1
+                    : index + 1
+                }
+                isCollapsed={!!collapsed[section.id] && !keyword}
+                onToggle={() => toggleSection(section.id)}
+                visibleLangs={visibleLangs}
+                done={done}
+                onToggleDone={toggleDone}
+                onOpenViewer={setViewer}
+              />
+            ))}
+
+            {filteredSections.length === 0 && (
+              <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
+                <h3 className="text-lg font-bold">No topics found</h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  Nothing matches "{search}". Try a different keyword.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className={`mt-5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 ${FOCUS}`}
+                >
+                  Clear search
+                </button>
+              </div>
+            )}
+          </main>
         </div>
       </div>
 
-      {/* Body */}
-      <div className="mx-auto flex max-w-[1440px] items-start gap-6 px-3 pb-20 pt-6 md:px-8">
-        <TopicSidebar
-          sections={filteredSections}
-          done={done}
-          onSelect={scrollToSection}
-        />
-
-        <main className="min-w-0 flex-1 space-y-4">
-          {filteredSections.map((section, index) => (
-            <TopicSection
-              key={section.id}
-              section={section}
-              number={
-                keyword
-                  ? sections.findIndex((s) => s.id === section.id) + 1
-                  : index + 1
-              }
-              isCollapsed={!!collapsed[section.id] && !keyword}
-              onToggle={() => toggleSection(section.id)}
-              visibleLangs={visibleLangs}
-              done={done}
-              onToggleDone={toggleDone}
-              onOpenViewer={setViewer}
-            />
-          ))}
-
-          {filteredSections.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-14 text-center">
-              <h3 className="text-lg font-bold">No topics found</h3>
-              <p className="mt-1 text-sm text-slate-500">
-                Nothing matches "{search}". Try a different keyword.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                className={`mt-5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 ${FOCUS}`}
-              >
-                Clear search
-              </button>
-            </div>
-          )}
-        </main>
-      </div>
-
-      <PageScroller />
+      {showTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className={`fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition hover:bg-indigo-600 ${FOCUS}`}
+          aria-label="Back to top"
+        >
+          <Icon d={ICONS.up} className="h-5 w-5" />
+        </button>
+      )}
 
       {viewer && <ResourceViewer resource={viewer} onClose={closeViewer} />}
     </div>
