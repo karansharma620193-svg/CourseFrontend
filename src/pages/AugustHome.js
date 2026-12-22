@@ -25,6 +25,7 @@ import CourseInAugust from "../components/PageSegment/PageAugust";
 import DSAStudyPlanAugust from "../components/PageSegment/DSAPlanJulyAugust";
 import FullStackDevelopmentAugust from "../components/PageSegment/AugsutFull";
 import AugustRevisionTable from "../components/PageSegment/AugustRevisionTable copy 2";
+import MainCours from "./851hrcourse/MainCours";
 
 const AugustHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -111,6 +112,15 @@ const AugustHome = () => {
       subtitle: "Advanced algorithms and patterns",
       icon: Brain,
       component: <DSAStudyPlanAugust />,
+      color: "from-orange-500 to-orange-600",
+    },
+    {
+      id: "c5",
+      title:
+        "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
+      icon: Brain,
+      component: <MainCours />,
       color: "from-orange-500 to-orange-600",
     },
     {

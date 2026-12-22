@@ -26,6 +26,7 @@ import CourseInSeptember from "../components/PageSegment/PageSeptember";
 import DSAStudyPlanSeptember from "../components/PageSegment/DSAPlanSeptember";
 import FullStackDevelopmentSeptember from "../components/PageSegment/SeptemberFull";
 import SeptemberRevisionTable from "../components/PageSegment/SeptemberRevisionTable copy 2";
+import MainCours from "./851hrcourse/MainCours";
 
 const SeptemberHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -114,9 +115,17 @@ const SeptemberHome = () => {
       component: <DSAStudyPlanSeptember />,
       color: "from-orange-500 to-orange-600",
     },
-    
     {
       id: "c5",
+      title:
+        "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
+      icon: Brain,
+      component: <MainCours />,
+      color: "from-orange-500 to-orange-600",
+    },
+    {
+      id: "c6",
       title: "Interview & Communication Skill Prep",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -124,7 +133,7 @@ const SeptemberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c6",
+      id: "c7",
       title: "Miscellaneous",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -132,7 +141,7 @@ const SeptemberHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c7",
+      id: "c8",
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
@@ -140,7 +149,7 @@ const SeptemberHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c8",
+      id: "c9",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,

@@ -165,8 +165,9 @@ const OctoberHome = () => {
     },
     {
       id: "c5",
-      title: "851 DSA course for October",
-      subtitle: "Advanced algorithms and patterns",
+      title:
+        "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
       icon: Brain,
       component: <MainCours />,
       color: "from-orange-500 to-orange-600",

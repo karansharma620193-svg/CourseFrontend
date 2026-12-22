@@ -40,6 +40,7 @@ import CourseInJune from "../components/PageSegment/PageJune";
 import JuneRevisionTable from "../components/PageSegment/RevisionJune";
 import FullStackDevelopmentJune from "../components/PageSegment/JUneFull copy";
 import DSAStudyPlanJune from "../components/PageSegment/DSAPlanJune";
+import MainCours from "./851hrcourse/MainCours";
 
 const JuneHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -179,6 +180,15 @@ const JuneHome = () => {
     },
     {
       id: "c5",
+      title:
+        "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
+      icon: Brain,
+      component: <MainCours />,
+      color: "from-orange-500 to-orange-600",
+    },
+    {
+      id: "c6",
       title: "Interview & Communication Skill Prep",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -186,7 +196,7 @@ const JuneHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c5",
+      id: "c7",
       title: "Miscellaneous",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -194,7 +204,7 @@ const JuneHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c6",
+      id: "c8",
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
@@ -202,7 +212,7 @@ const JuneHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c7",
+      id: "c9",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,

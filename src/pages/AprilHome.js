@@ -35,6 +35,7 @@ import CourseInApril from "../components/PageSegment/PageApril";
 import AprilRevisionTable from "../components/PageSegment/RevisionApril";
 import FullStackDevelopmentApril from "../components/PageSegment/FebApril";
 import DSAStudyPlanApril from "../components/PageSegment/DSAPlanApril";
+import MainCours from "./851hrcourse/MainCours";
 
 const AprilHome = () => {
   const [expandedChapters, setExpandedChapters] = useState({});
@@ -181,7 +182,16 @@ const AprilHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c5",
+      id: "c6",
+      title:
+        "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
+      icon: Brain,
+      component: <MainCours />,
+      color: "from-orange-500 to-orange-600",
+    },
+    {
+      id: "c7",
       title: "Miscellaneous",
       subtitle: "Ace your technical interviews",
       icon: Users,
@@ -189,7 +199,7 @@ const AprilHome = () => {
       color: "from-red-500 to-red-600",
     },
     {
-      id: "c6",
+      id: "c8",
       title: "Full Stack + System Design",
       subtitle: "Build scalable applications",
       icon: Layers,
@@ -197,7 +207,7 @@ const AprilHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c7",
+      id: "c9",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,
