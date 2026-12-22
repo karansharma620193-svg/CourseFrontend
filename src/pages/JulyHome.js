@@ -20,23 +20,7 @@ import DSAStepByStepPlan from "../components/PageSegment/CodingPlan";
 import InterviewPrep from "../components/PageSegment/Interview";
 import InterviewResources from "../components/PageSegment/PageThird";
 import Miscellaneous from "../components/PageSegment/Miscellaneous";
-import FullStackDevelopmentJan from "../components/PageSegment/JanPage";
-import DSAStudyPlanJan from "../components/PageSegment/DSAPlanJan";
-import CourseInfoFeb from "../components/PageSegment/PageFeb";
-import FullStackDevelopmentFeb from "../components/PageSegment/FebPage";
-import FebRevisionTable from "../components/PageSegment/RevisionJFeb";
-import CourseInfoMarch from "../components/PageSegment/PageMarch";
-import FullStackDevelopmentMarch from "../components/PageSegment/FebMarch";
-import MarchRevisionTable from "../components/PageSegment/RevisionMarch";
-import CourseInApril from "../components/PageSegment/PageApril";
-import AprilRevisionTable from "../components/PageSegment/RevisionApril";
-import FullStackDevelopmentApril from "../components/PageSegment/FebApril";
-import FullStackDevelopmentMay from "../components/PageSegment/MayFull";
-import CourseInMay from "../components/PageSegment/PageMay";
-import CourseInJune from "../components/PageSegment/PageJune";
-import JuneRevisionTable from "../components/PageSegment/RevisionJune";
-import FullStackDevelopmentJune from "../components/PageSegment/JUneFull copy";
-import DSAStudyPlanJune from "../components/PageSegment/DSAPlanJune";
+
 import JulyRevisionTable from "../components/PageSegment/JulyRevisionTable";
 import FullStackDevelopmentJuly from "../components/PageSegment/JulyFull";
 import DSAStudyPlanJuly from "../components/PageSegment/DSAPlanJuly";
@@ -125,7 +109,7 @@ const JulyHome = () => {
     {
       id: "c4",
       title: "Pro DSA Plan",
-      subtitle: "Advanced algorithms and patterns",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
       icon: Brain,
       component: <DSAStudyPlanJuly />,
       color: "from-orange-500 to-orange-600",

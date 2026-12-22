@@ -110,7 +110,7 @@ const SeptemberHome = () => {
     {
       id: "c4",
       title: "Pro DSA Plan",
-      subtitle: "Advanced algorithms and patterns",
+      subtitle: "Intermediate to Advanced algorithms and patterns",
       icon: Brain,
       component: <DSAStudyPlanSeptember />,
       color: "from-orange-500 to-orange-600",
