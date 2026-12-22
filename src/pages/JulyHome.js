@@ -164,7 +164,7 @@ const JulyHome = () => {
       color: "from-indigo-500 to-indigo-600",
     },
     {
-      id: "c8",
+      id: "c9",
       title: "Resources",
       subtitle: "Tools and materials for success",
       icon: Map,

@@ -175,14 +175,6 @@ const AprilHome = () => {
     },
     {
       id: "c5",
-      title: "Interview & Communication Skill Prep",
-      subtitle: "Ace your technical interviews",
-      icon: Users,
-      component: <InterviewPrep />,
-      color: "from-red-500 to-red-600",
-    },
-    {
-      id: "c6",
       title:
         "Course Content of Pro DSA Plan (851+hours of structured DSA video course)",
       subtitle: "Intermediate to Advanced algorithms and patterns",
@@ -190,6 +182,15 @@ const AprilHome = () => {
       component: <MainCours />,
       color: "from-orange-500 to-orange-600",
     },
+    {
+      id: "c6",
+      title: "Interview & Communication Skill Prep",
+      subtitle: "Ace your technical interviews",
+      icon: Users,
+      component: <InterviewPrep />,
+      color: "from-red-500 to-red-600",
+    },
+
     {
       id: "c7",
       title: "Miscellaneous",
