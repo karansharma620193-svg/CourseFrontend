@@ -75,7 +75,7 @@ const CourseInJuly = () => {
               </div>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
-                  href="https://docs.google.com/document/d/1XditOprtsueGCqQKAQys1kLSgcrB912uZ4xs3TXY1aM/edit?tab=t.0"
+                  href="https://docs.google.com/document/d/1XditOprtsueGCqQKAQys1kLSgcrB912uZ4xs3TXY1aM/edit?usp=drivesdk"
                   className="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-md"
                 >
                   Access Course Link
