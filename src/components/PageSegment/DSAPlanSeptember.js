@@ -51,7 +51,7 @@ const planSteps = [
   {
     title: "851-Hour Structured Course",
     text: "Intermediate to Hard level DSA + OA + CP, fully structured.",
-    href: "https://docs.google.com/document/d/1HcI1vdD8sHWyvB8ikk6Ne4xjMtc3LSM2sdhOn_sXtvQ/edit?tab=t.0",
+    href: "https://docs.google.com/document/d/1Tf6HRv8fnZvIOMUgTvUTzQkWYzDlKvPZfYABMN95iHo/edit?usp=drivesdk",
     cta: "Open course",
   },
   {

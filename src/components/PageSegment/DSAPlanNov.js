@@ -1,248 +1,214 @@
 import React from "react";
 
-import StudyPlanTableJan from "./PageFourthJan";
-import StudyPlanTableNov from "./PageFourthNov";
+// Google Fonts: Plus Jakarta Sans (headings) + Inter (body)
+const fontStyles = `
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+.dsa-plan { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.dsa-plan .font-heading { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; }
+`;
+
+const mustWatchLinks = [
+  {
+    label: "Roadmap Video: Link 1",
+    tag: "Must Watch",
+    href: "https://drive.google.com/file/d/16_arKkdOu7SkVeQ_6C7lux3lK-tlP3oU/view?usp=sharing",
+  },
+  {
+    label: "Roadmap Video: Link 2",
+    tag: "Must Watch",
+    href: "https://drive.google.com/file/d/1TJNiXYBMSNVsBR5foj8_hMlMQcKixlif/view",
+  },
+  {
+    label: "Roadmap Document",
+    tag: "Must Read",
+    href: "https://docs.google.com/document/d/1BELhqWnCV8NDUrrSzgOLadw52luSX0Zo8RS6nKWD6Jk/edit?tab=t.0",
+  },
+  {
+    label: "Guide 1",
+    tag: "Must Watch",
+    href: "https://drive.google.com/file/d/1wwetU56GjlIeNRa__VeRrzdFoEItdxUa/view?usp=sharing",
+  },
+  {
+    label: "Guide 2",
+    tag: "Must Watch",
+    href: "https://drive.google.com/file/d/1iEyCxG_PzwBs5Kb6JTRha0RDmZmTnB6n/view?usp=sharing",
+  },
+  {
+    label: "Guide 3",
+    tag: "Must Watch",
+    href: "https://drive.google.com/file/d/1V2vpzwZrixIj4F5YILn8AODwbsc4Y13V/view?usp=sharing",
+  },
+];
+
+const planSteps = [
+  {
+    title: "Warmup Course",
+    text: "Complete this warmup course before starting the Pro DSA Plan.",
+    href: "https://docs.google.com/document/d/1DMJKY_L2wem72ygUCao4IpZ7_jOW9LxZMyOPlH-gZQA/edit",
+    cta: "Open warmup course",
+  },
+  {
+    title: "851-Hour Structured Course",
+    text: "Intermediate to Hard level DSA + OA + CP, fully structured.",
+    href: "https://docs.google.com/document/d/1pah7XTVXTdviSja_i1tRdDoWZiFL3FoHwvsv8mpeDZo/edit?usp=drivesdk",
+    cta: "Open course",
+  },
+  {
+    title: "Kumar K Interview DSA Sheet",
+    text: "Standard interview-focused DSA problem sheet.",
+    href: "https://docs.google.com/spreadsheets/d/1Cbzz94wljkGSHJ3XS0xXvbdLKz0L2yGr/edit?gid=451760203#gid=451760203",
+    cta: "Open sheet",
+  },
+];
+
+const ExternalIcon = () => (
+  <svg
+    className="w-4 h-4"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    <polyline points="15 3 21 3 21 9" />
+    <line x1="10" y1="14" x2="21" y2="3" />
+  </svg>
+);
+
 const DSAStudyPlanNov = () => {
-  const roadmapNodes = [
-    {
-      id: 1,
-      text: "Arrays & Strings",
-      x: 200,
-      y: 50,
-      color: "bg-pink-100 border-pink-300 text-pink-800",
-    },
-    {
-      id: 2,
-      text: "Two Pointers",
-      x: 350,
-      y: 80,
-      color: "bg-blue-100 border-blue-300 text-blue-800",
-    },
-    {
-      id: 3,
-      text: "Sliding Window",
-      x: 100,
-      y: 120,
-      color: "bg-green-100 border-green-300 text-green-800",
-    },
-    {
-      id: 4,
-      text: "Binary Search",
-      x: 300,
-      y: 150,
-      color: "bg-yellow-100 border-yellow-300 text-yellow-800",
-    },
-    {
-      id: 5,
-      text: "Hashing",
-      x: 50,
-      y: 200,
-      color: "bg-purple-100 border-purple-300 text-purple-800",
-    },
-    {
-      id: 6,
-      text: "Linked Lists",
-      x: 200,
-      y: 220,
-      color: "bg-indigo-100 border-indigo-300 text-indigo-800",
-    },
-    {
-      id: 7,
-      text: "Stacks & Queues",
-      x: 380,
-      y: 200,
-      color: "bg-red-100 border-red-300 text-red-800",
-    },
-    {
-      id: 8,
-      text: "Trees",
-      x: 150,
-      y: 280,
-      color: "bg-teal-100 border-teal-300 text-teal-800",
-    },
-    {
-      id: 9,
-      text: "Graphs",
-      x: 300,
-      y: 300,
-      color: "bg-orange-100 border-orange-300 text-orange-800",
-    },
-    {
-      id: 10,
-      text: "Dynamic Programming",
-      x: 100,
-      y: 350,
-      color: "bg-cyan-100 border-cyan-300 text-cyan-800",
-    },
-    {
-      id: 11,
-      text: "Greedy",
-      x: 280,
-      y: 370,
-      color: "bg-lime-100 border-lime-300 text-lime-800",
-    },
-    {
-      id: 12,
-      text: "Backtracking",
-      x: 200,
-      y: 420,
-      color: "bg-rose-100 border-rose-300 text-rose-800",
-    },
-  ];
-
-  const connections = [
-    { from: 1, to: 2 },
-    { from: 1, to: 3 },
-    { from: 2, to: 4 },
-    { from: 3, to: 5 },
-    { from: 4, to: 6 },
-    { from: 5, to: 8 },
-    { from: 6, to: 7 },
-    { from: 7, to: 9 },
-    { from: 8, to: 10 },
-    { from: 9, to: 11 },
-    { from: 10, to: 12 },
-    { from: 11, to: 12 },
-  ];
-
   return (
     <>
-      <div className="max-w-4xl mx-auto p-6 bg-white">
-        {/* Header Section */}
-        <div className="mb-6">
-          <p className="text-sm text-gray-600 mb-2">[Beginner DSA plan over]</p>
-          <p className="text-sm text-gray-700 mb-4">
-            Please do this Warmup before starting the real DSA plan →
-            <a
-              href="http://videsiqna.in"
-              className="text-blue-600 underline hover:text-blue-800 ml-1"
-            >
-              Link (optional)
-            </a>
+      <style>{fontStyles}</style>
+
+      <div className="dsa-plan max-w-4xl mx-auto px-4 sm:px-6 py-8 bg-white text-slate-700">
+        {/* Hero */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-red-900 p-8 sm:p-10 mb-8 shadow-lg">
+          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-red-200 bg-white/10 border border-white/20 rounded-full px-3 py-1 mb-4">
+            Pro Plan
+          </span>
+          <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Structure of Pro DSA Plan
+          </h1>
+          <h2 className="font-heading text-lg sm:text-xl font-semibold text-red-200 mt-1">
+            Hard Level DSA + OA + CP
+          </h2>
+          <p className="text-slate-300 text-sm sm:text-base mt-4 max-w-2xl leading-relaxed">
+            It is compulsory to watch this set of videos to understand the best
+            roadmap for the Pro DSA Plan:{" "}
+            <span className="font-semibold text-white">
+              DSA + OA + CP + Higher Level Thinking Skills
+            </span>
+            .
           </p>
         </div>
 
-        {/* PRO DSA PLAN Section */}
-        <div className="bg-red-50 border-2 border-red-200 rounded-lg p-6 mb-6">
-          <h1 className="text-2xl font-bold text-red-600 mb-2">
-            PRO DSA PLAN :->
-          </h1>
-          <h2 className="text-xl font-semibold text-red-700 mb-4">
-            (Hard Level DSA + OA + CP)
-          </h2>
-
-          <div className="bg-white border border-red-300 rounded-md p-4 mb-4">
-            <p className="text-red-800 font-medium mb-2">
-              Watch this video to understand the best roadmap for PRO DSA PLAN
-            </p>
-            <p className="text-red-700 font-semibold">DSA + OA + CP -></p>
-          </div>
-
-          {/* Links Section */}
-          <div className="space-y-2 mb-4">
-            <div className="flex items-center">
-              <span className="text-red-600 mr-2">-></span>
-              <a
-                href="https://drive.google.com/file/d/16_arKkdOu7SkVeQ_6C7lux3lK-tlP3oU/view?usp=sharing"
-                className="text-blue-600 underline hover:text-blue-800 font-medium"
-              >
-                Link 1
-              </a>
-            </div>
-            <div className="flex items-center">
-              <span className="text-red-600 mr-2">-></span>
-              <a
-                href="https://drive.google.com/file/d/1TJNiXYBMSNVsBR5foj8_hMlMQcKixlif/view"
-                className="text-blue-600 underline hover:text-blue-800 font-medium"
-              >
-                Link 2
-              </a>
-            </div>
-            <div className="flex items-center">
-              <span className="text-red-600 mr-2">-></span>
-              <a
-                href="https://docs.google.com/document/d/1BELhqWnCV8NDUrrSzgOLadw52luSX0Zo8RS6nKWD6Jk/edit?tab=t.0"
-                className="text-blue-600 underline hover:text-blue-800 font-medium"
-              >
-                Doc
-              </a>
-            </div>
-
-            <div className="flex items-center">
-              <span className="text-red-600 mr-2">-></span>
-              <a
-                href="https://drive.google.com/file/d/1wwetU56GjlIeNRa__VeRrzdFoEItdxUa/view?usp=sharing"
-                className="text-blue-600 underline hover:text-blue-800 font-medium"
-              >
-                Guide 1
-              </a>
-            </div>
-            <div className="flex items-center">
-              <span className="text-red-600 mr-2">-></span>
-              <a
-                href="https://drive.google.com/file/d/1iEyCxG_PzwBs5Kb6JTRha0RDmZmTnB6n/view?usp=sharing"
-                className="text-blue-600 underline hover:text-blue-800 font-medium"
-              >
-                Guide 2
-              </a>
-            </div>
-            <div className="flex items-center">
-              <span className="text-red-600 mr-2">-></span>
-              <a
-                href="https://drive.google.com/file/d/1V2vpzwZrixIj4F5YILn8AODwbsc4Y13V/view?usp=sharing"
-                className="text-blue-600 underline hover:text-blue-800 font-medium"
-              >
-                Guide 3
-              </a>
-            </div>
-          </div>
-
-          {/* Specific Roadmap Section */}
-          <div className="mt-6">
-            <h3 className="text-lg font-semibold text-red-700 mb-2">
-              Specific Roadmap for OA :->
-              <a
-                href="https://www.youtube.com/watch?v=I6FKSXOEUPs&ab_channel=KumarK%5BAmazon%5D"
-                className="text-blue-600 underline hover:text-blue-800 ml-1"
-              >
-                Link
-              </a>
+        {/* Must Watch / Must Read */}
+        <section className="mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="h-6 w-1 rounded-full bg-red-600" />
+            <h3 className="font-heading text-xl font-bold text-slate-900">
+              Start Here: Compulsory Resources
             </h3>
           </div>
-        </div>
 
-        {/* Roadmap Visualization */}
-        <div className="bg-gray-50 border-2 border-gray-200 rounded-lg p-8 mb-6">
-          <div className="relative h-96 overflow-hidden">
-            {/* SVG for connections */}
-
-            <img src="https://res.cloudinary.com/dg3djpzq2/image/upload/v1793982629/Screenshot_2026-11-06_213956_vbfkai.png"></img>
-
-            {/* Topic Nodes */}
-            {/* {roadmapNodes.map((node) => (
-              <div
-                key={node.id}
-                className={`absolute z-10 px-3 py-2 rounded-lg border-2 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer text-sm font-medium ${node.color}`}
-                style={{
-                  left: `${node.x}px`,
-                  top: `${node.y}px`,
-                  transform: "translate(-50%, -50%)",
-                }}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {mustWatchLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition hover:border-red-300 hover:shadow-md hover:-translate-y-0.5"
               >
-                {node.text}
-              </div>
-            ))} */}
+                <div className="min-w-0">
+                  <p className="font-medium text-slate-900 truncate">
+                    {item.label}
+                  </p>
+                  <span
+                    className={`inline-block mt-1 text-xs font-semibold rounded-full px-2 py-0.5 ${
+                      item.tag === "Must Read"
+                        ? "bg-blue-50 text-blue-700"
+                        : "bg-red-50 text-red-700"
+                    }`}
+                  >
+                    {item.tag}
+                  </span>
+                </div>
+                <span className="text-slate-400 group-hover:text-red-600 transition">
+                  <ExternalIcon />
+                </span>
+              </a>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Bottom Note */}
+        {/* OA Roadmap */}
+        <section className="mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-amber-200 bg-amber-50 p-5">
+            <div>
+              <h3 className="font-heading text-lg font-bold text-slate-900">
+                Specific Roadmap for OA
+              </h3>
+              <p className="text-sm text-slate-600 mt-1">
+                Focused online assessment preparation strategy.
+              </p>
+            </div>
+            <a
+              href="https://www.youtube.com/watch?v=I6FKSXOEUPs&ab_channel=KumarK%5BAmazon%5D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+            >
+              Watch on YouTube
+              <ExternalIcon />
+            </a>
+          </div>
+        </section>
 
-        {/* Action Buttons */}
+        {/* Step-by-step plan */}
+        <section className="mb-4">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="h-6 w-1 rounded-full bg-red-600" />
+            <h3 className="font-heading text-xl font-bold text-slate-900">
+              Your Step-by-Step Plan
+            </h3>
+          </div>
 
-        {/* Progress Tracker */}
-        <div className="mt-8 bg-gray-100 rounded-lg p-4"></div>
+          <ol className="space-y-4">
+            {planSteps.map((step, index) => (
+              <li
+                key={step.href}
+                className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              >
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 font-heading text-base font-bold text-white">
+                  {index + 1}
+                </div>
+                <div className="flex-1">
+                  <h4 className="font-heading text-base font-bold text-slate-900">
+                    {step.title}
+                  </h4>
+                  <p className="text-sm text-slate-600 mt-1">{step.text}</p>
+                  <a
+                    href={step.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-800"
+                  >
+                    {step.cta}
+                    <ExternalIcon />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
-      <StudyPlanTableNov />
+
+      {/* <StudyPlanTableDec /> */}
     </>
   );
 };
