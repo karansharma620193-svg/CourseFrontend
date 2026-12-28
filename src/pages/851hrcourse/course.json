@@ -17207,8 +17207,13 @@
    
     { "topic": "Sorted Sets [PBDS]" },
     {
-      "topic": "Introduction Session 1",
+      "topic": "Intro[1]",
       "session": [
+
+        {
+          "title": "Introduction Session 1",
+          "url": "https://drive.google.com/file/d/1ESAsYDDKNZnbKk2PHCV9FvtIqa7hv5VA/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/15LD53ap3lr6frBW9eUFowSnDWdnnRD4Vc-dHO_4jURQ/edit?usp=sharing"
@@ -17218,8 +17223,13 @@
       "solutions": []
     },
     {
-      "topic": "Atlassian SDE-2 OA Session!",
+      "topic": "Problem Solving[2]",
       "session": [
+
+        {
+          "title": "Atlassian SDE-2 OA Session!",
+          "url": "https://drive.google.com/file/d/1q-v1vSn6QCUV3sm39Cqhuii5Ts4HP9s9/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/14VC06ecyA6hLuWB1IngYx3LSyNCPrF_GkRSO952RpQ0/edit"
@@ -17229,8 +17239,12 @@
       "solutions": []
     },
     {
-      "topic": "Amazon HackOn OA Session",
+      "topic": "Problem Solving[3]",
       "session": [
+         {
+          "title": "Amazon HackOn OA Sessionc",
+          "url": "https://drive.google.com/file/d/1xAQF474ZhSTP_3pKz26XFLhNbu5xYrSX/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1LeEukEIM2B9wNXsSOVwl9GoRgFxbWLjoHYAq3NvGnlU/edit"
@@ -17240,8 +17254,12 @@
       "solutions": []
     },
     {
-      "topic": "Google OA",
+      "topic": "PBDS Sorted Multisets[4] ",
       "session": [
+        {
+          "title": "Google OA",
+          "url": "https://youtu.be/W7PBk9slc0E?si=kmeZM5NRvcoBniY2"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1n6DzruBi01ZHJvDEe4mtN5dUw24hAG7Fw5z_mB1XgJ8/edit?tab=t.0"
@@ -17251,8 +17269,12 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Weekly Contest",
+      "topic": "Hashing[i..j Trick + Mathematical Concept + PBDS Sorted Multisets] (5)",
       "session": [
+        {
+          "title": "Leetcode Weekly Contest",
+          "url": "https://drive.google.com/file/d/1D6zjm-pL_EhvPZ7z3B_yUkCfSCJ6DxoF/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1366B6TzVw-6d_ROk62FVw3SZsJeskMScgC1cg3I3ECM/edit?tab=t.0"
@@ -17262,8 +17284,17 @@
       "solutions": []
     },
     {
-      "topic": "Google OA Session 0\n\nGoogle OA Session 1",
+      "topic": "Problem Solving[6]",
       "session": [
+
+        {
+          "title": "Google OA Session 0\n\nGoogle OA Session 1",
+          "url": "https://drive.google.com/file/d/15BXXB6CpRPnMA6lb_8asBcOTah4bqWUv/view?usp=sharing"
+        },
+        {
+          "title": "Google OA Session 1",
+          "url": "https://drive.google.com/file/d/15BXXB6CpRPnMA6lb_8asBcOTah4bqWUv/view?usp=sharin"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/19wSxwKFzhBgjy59QMtxQHCnQs8OKeX_gtWUOlzeqyFI/edit"
@@ -17273,19 +17304,36 @@
       "solutions": []
     },
     {
-      "topic": "Amazon OA P1\n\nAmazon OA P11",
+      "topic": "Greedy(Range Interval + Sorting + Set)[7] ",
       "session": [
+
+         {
+          "title": "Amazon OA P1\n\nAmazon OA P11",
+          "url": "https://drive.google.com/file/d/1KGDawk5u-T4gkTcvKfB3r7F2nL_V8e3t/view?usp=sharing"
+        },
         {
+          "title": "Amazon OA P11",
+          "url": "https://drive.google.com/file/d/1-eG_pnuXqOAYxO1rJhxD0KENU2V8mi6H/view?usp=sharing"
+        },{
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1Hv1Q7IRQ6LMOaGeMh5OkdS5lXuyuReXeWIChgDlkdgI/edit?tab=t.0"
         }
+       
       ],
       "questions": [],
       "solutions": []
     },
     {
-      "topic": "Microsoft OA P1\n\nMicrosoft OA P2",
+      "topic": "DP + Sorted Set[8]",
       "session": [
+         {
+          "title": "Microsoft OA P1",
+          "url": "https://drive.google.com/file/d/1fJrTCfRE0zBE-zGCt8Ah4_R-RoSGwaAp/view?usp=sharing"
+        },
+        {
+          "title": "Microsoft OA P2",
+          "url": "https://drive.google.com/file/d/1NCm7qlN5qsIskX7eG6Nl2e8EpegGYzyH/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/12E7-VhVEkn_hlYxV1850-cejHPEyNNm5_EWx5b6s82U/edit?tab=t.0"
@@ -17295,8 +17343,19 @@
       "solutions": []
     },
     {
-      "topic": "Amazon OA P1\n\nAmazon OA P2",
+      "topic": "String + Sorted Set[9]",
       "session": [
+
+        {
+          "title": "Amazon OA P1",
+          "url": "https://www.youtube.com/watch?v=VrFHmmeRWq0&ab_channel=KumarK%5BAmazon%5D"
+        },
+        {
+          "title": "Amazon OA P2",
+          "url": "https://drive.google.com/file/d/1mqNRE2FUyBwmuvpBb3Cwtxym3v6xwvqB/view?usp=sharing"
+        },
+
+        
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1YoXWwpT_NIFsligcJ2NnP126ThawJ-RBWUmnUm14g0U/edit?tab=t.0"
