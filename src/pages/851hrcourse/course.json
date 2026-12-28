@@ -16484,8 +16484,13 @@
     },
     { "topic": "Math and Combinatorics" },
     {
-      "topic": "Modulo Knowledge",
+      "topic": "Math(1)",
       "session": [
+
+        {
+          "title": "Modulo Knowledge ",
+          "url": "https://drive.google.com/file/d/1BK41aHry_nU_RxI_U9xSUKOMuc7BioAH/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1H8obAFY6lkBeJus2cBe0FYtvoXgvyGmdhgaovr1N28A/edit"
@@ -16509,8 +16514,13 @@
       ]
     },
     {
-      "topic": "Rubrik OA Session",
+      "topic": "Math(2)",
       "session": [
+
+         {
+          "title": "Rubrik OA Session",
+          "url": "https://drive.google.com/file/d/1vrfTOzi0lma69vpgrYK2MmebVjX7fPvR/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1hKnZz9FYjr2j0BykQhd38xypRq5DwQ0WtwZC3fVvpp0/edit"
@@ -16534,8 +16544,12 @@
       ]
     },
     {
-      "topic": "Walmart OA Session",
+      "topic": "Math(Prime Number + Factor)(3)",
       "session": [
+        {
+          "title": "Walmart OA Session",
+          "url": "https://drive.google.com/file/d/10DxWrIWnhMcx4SBzotH6tUVpUhTz62Xx/view?usp=sharing"
+        },
         {
           "title": "Q",
           "url": "https://docs.google.com/document/d/18bqCoIhpCLd4s_0isxe311QZA3QWdeySMlmq8vuvIFs/edit"
@@ -16559,8 +16573,26 @@
       ]
     },
     {
-      "topic": "Uber OA P0",
+      "topic": "Math(4)(GCD)",
       "session": [
+        {
+          "title": "Uber OA P0",
+          "url": "https://drive.google.com/file/d/1JCHn-s-PrZr-qgI1ZVOnQA9T03Gp-G3U/view?usp=sharing"
+        },{
+          "title": "doc",
+          "url": "https://docs.google.com/document/d/1gNONIBLScbPdzjqj14yToPd1rcPnMemg4lkED-fh-bE/edit?tab=t.0"
+        }
+      ],
+      "questions": [],
+      "solutions": []
+    },
+    {
+      "topic": "Math(5)",
+      "session": [
+        {
+          "title": "Uber OA P1",
+          "url": "https://drive.google.com/file/d/1OIFnJpl949piwNR4b2Ksiw22JFd0v4Tf/view?usp=sharing"
+        },
         {
           "title": "doc",
           "url": "https://docs.google.com/document/d/1gNONIBLScbPdzjqj14yToPd1rcPnMemg4lkED-fh-bE/edit?tab=t.0"
@@ -16570,19 +16602,13 @@
       "solutions": []
     },
     {
-      "topic": "Uber OA P1",
+      "topic": "Math(6)",
       "session": [
+
         {
-          "title": "doc",
-          "url": "https://docs.google.com/document/d/1gNONIBLScbPdzjqj14yToPd1rcPnMemg4lkED-fh-bE/edit?tab=t.0"
-        }
-      ],
-      "questions": [],
-      "solutions": []
-    },
-    {
-      "topic": "DBS OA",
-      "session": [
+          "title": "DBS OA",
+          "url": "https://drive.google.com/file/d/1T_SokZ6qGzrdODBSjvyKety06L6yfO3B/view?usp=sharing"
+        },
         {
           "title": "DOC",
           "url": "https://docs.google.com/document/d/1rdLqxw2B6dC3nZ5Ba7-wx6QTnXImIPW74NGcUH62Itg/edit"
@@ -16592,10 +16618,14 @@
       "solutions": []
     },
     {
-      "topic": "Foundational Concept",
+      "topic": "Math(nCR)",
       "session": [
         {
-          "title": "Doc",
+          "title": "Foundational concept",
+          "url": "https://drive.google.com/file/d/1YqKzjNopb-94Wqm2ZaSMVd-eT4Jj3vkP/view?usp=sharing"
+        },
+        {
+          "title": "Foundational concept",
           "url": "https://docs.google.com/document/d/1NvETpx6f5WlgjPsthyiYgnLOq5hm10j31H0CxOp0b80/edit?tab=t.0"
         }
       ],
@@ -16603,10 +16633,15 @@
       "solutions": []
     },
     {
-      "topic": "PayPal OA",
+      "topic": "Greedy + Math + Distribution(8)",
       "session": [
+
+ {
+          "title": "PayPal OA",
+          "url": "https://drive.google.com/file/d/1YGppu31HYn5zkSZXhRB3J6ABf9dyL5Bu/view?usp=sharing"
+        },
         {
-          "title": "Doc",
+          "title": "PayPal OA",
           "url": "https://docs.google.com/document/d/1g8ai2JrMrYJkJAaDWE2z7auTEkokAmlmFxq-XZhsvh4/edit?tab=t.0"
         }
       ],
@@ -16614,10 +16649,14 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Contest Session",
+      "topic": "Math(9)",
       "session": [
+         {
+          "title": "Leetcode Contest Session",
+          "url": "https://drive.google.com/file/d/10hVN34tRqpHVtPALnbvnvhSKMwPoekXx/view?usp=sharing"
+        },
         {
-          "title": "Doc",
+          "title": "Leetcode Contest Session",
           "url": "https://docs.google.com/document/d/1UYXztkcYysoxhwrrdHdBeCgFjGVuHjJHrG-Ln1N6XdM/edit"
         }
       ],
@@ -16625,10 +16664,14 @@
       "solutions": []
     },
     {
-      "topic": "Flipkart OA",
+      "topic": "Math(10)",
       "session": [
         {
-          "title": "Doc",
+          "title": "Flipkart OA",
+          "url": "https://drive.google.com/file/d/10nbzgVUD5STCgWcpfZdSY8pVW4t_IgmB/view?usp=sharing"
+        },
+        {
+          "title": "Flipkart OA",
           "url": "https://docs.google.com/document/d/1ifdQioFGxTLJQ0Fe2AFVwnDEH0kZvJTVqnuY97NBIh0/edit"
         }
       ],
@@ -16636,8 +16679,13 @@
       "solutions": []
     },
     {
-      "topic": "Codechef Contest",
+      "topic": "Greedy + Math(11) ",
       "session": [
+
+         {
+          "title": "Codechef Contest ",
+          "url": "https://drive.google.com/file/d/1GY8e1_MY632r9C-G-eDzH0B-BnBZQEcg/view?usp=sharing"
+        },
         {
           "title": "https://docs.google.com/document/d/1-ijXBg-koUzCAtLnRD1tBq1kzWs_e-DpUHY-zW9rvfg/edit",
           "url": "https://docs.google.com/document/d/1-ijXBg-koUzCAtLnRD1tBq1kzWs_e-DpUHY-zW9rvfg/edit"
@@ -16647,8 +16695,20 @@
       "solutions": []
     },
     {
-      "topic": "Intuit OA Session 1\n\nIntuit OA Session 2.\n\nIntuit OA Session 3.",
+      "topic": "Math + Factors(12)",
       "session": [
+        {
+          "title": "Intuit OA Session 1",
+          "url": "https://drive.google.com/file/d/1Qggxtq-2iJVPX8Vih_JV5kNZc3LaCiSd/view?usp=sharing"
+        },
+        {
+          "title": "Intuit OA Session 2",
+          "url": "https://drive.google.com/file/d/19j4N7PopTVjvHRzqojCt4-8t4TdTwqRm/view?usp=sharing"
+        },
+        {
+          "title": "Intuit OA Session 3",
+          "url": "https://drive.google.com/file/d/12dnf4R783u0QjO2T-IMPew-ncvFoSACP/view?usp=sharing"
+        },
         {
           "title": "Q.",
           "url": "https://docs.google.com/document/d/1ttOkkg-n31FLHoIbToaCD3x6sYC8g29XDRcPtPwzGXo/edit"
@@ -16672,8 +16732,17 @@
       ]
     },
     {
-      "topic": "Google OA Session Part - 1\n\nPart - 2",
+      "topic": "Math 13(Combinatorics)",
       "session": [
+
+         {
+          "title": "Google OA Session Part - 1",
+          "url": "https://drive.google.com/file/d/1yFV0KUE04PclkTJCw93r8xEGP-0VOQ7U/view?usp=sharing"
+        },
+         {
+          "title": "Google OA Session Part - 2",
+          "url": "https://drive.google.com/file/d/1yFV0KUE04PclkTJCw93r8xEGP-0VOQ7U/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1DO5lruqlA4TMe12w-xesS8APCf4xwNPi5k1C63r4syc/edit"
@@ -16683,8 +16752,12 @@
       "solutions": []
     },
     {
-      "topic": "Intro 0",
+      "topic": "Factor + Prime Factor",
       "session": [
+        {
+          "title": "Intro 0 ",
+          "url": "https://drive.google.com/file/d/1ginV-ZWVf-iE_KBSRWeWaoMhnER0hTq0/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1zBJbYKG_hOWDiq7dQasZTJulqug37Gqjn_HcuLjcLyE/edit?tab=t.0"
@@ -16694,8 +16767,12 @@
       "solutions": []
     },
     {
-      "topic": "Intro 1",
+      "topic": "Factor + Prime Factor",
       "session": [
+        {
+          "title": "Intro 1",
+          "url": "https://drive.google.com/file/d/1ThcGpV6DVjrXG_J5sgsFKw6CN4a5FFkV/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1zBJbYKG_hOWDiq7dQasZTJulqug37Gqjn_HcuLjcLyE/edit?tab=t.0"
@@ -16705,8 +16782,16 @@
       "solutions": []
     },
     {
-      "topic": "Codechef Contest P0 \n\nCodechef Contest P1",
+      "topic": "Factor + Prime Factor",
       "session": [
+        {
+          "title": "Codechef Contest P0 \n\nCodechef Contest P0",
+          "url": "https://drive.google.com/file/d/1ginV-ZWVf-iE_KBSRWeWaoMhnER0hTq0/view?usp=sharing"
+        },
+        {
+          "title": "Codechef Contest P0 \n\nCodechef Contest P1",
+          "url": "https://drive.google.com/file/d/1w6MQnIwMLYmFgq7SM04brNFxm7sAGKBd/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1zBJbYKG_hOWDiq7dQasZTJulqug37Gqjn_HcuLjcLyE/edit?tab=t.0"
@@ -16716,8 +16801,12 @@
       "solutions": []
     },
     {
-      "topic": "Codechef Contest P5",
+      "topic": "Factor + Prime Factor",
       "session": [
+        {
+          "title": "Codechef Contest P5",
+          "url": "https://drive.google.com/file/d/1kSyCfDo17k9VL8mY4ypxpuKI-Pw3wGGJ/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1zBJbYKG_hOWDiq7dQasZTJulqug37Gqjn_HcuLjcLyE/edit?tab=t.0"
@@ -16727,8 +16816,20 @@
       "solutions": []
     },
     {
-      "topic": "Google SDE-2 Interview P0\n\nGoogle SDE-2 Interview P1\n\nGoogle SDE-2 Interview P2",
+      "topic": "Factor Optimization",
       "session": [
+        {
+          "title": "Google SDE-2 Interview P0",
+          "url": "https://drive.google.com/file/d/1_85y4J9Qz4Nbm9M5Y3_j0TvcvNfBImoX/view?usp=sharing"
+        },
+        {
+          "title": "Google SDE-2 Interview P1",
+          "url": "https://drive.google.com/file/d/1eKbOeqZJTuA373LPW8RkVEJAy5TDEd0S/view?usp=sharing"
+        },
+        {
+          "title": "Google SDE-2 Interview P2",
+          "url": "https://drive.google.com/file/d/15je83OPb5H1Frc91tQ6CxNcun38rQlbX/view?usp=sharing"
+        },
         {
           "title": "https://docs.google.com/document/d/1lL9K7c5REKXIl6PKm7AV__hH5n6jU5B8XJTNus9Km5s/edit?tab=t.0",
           "url": "https://docs.google.com/document/d/1lL9K7c5REKXIl6PKm7AV__hH5n6jU5B8XJTNus9Km5s/edit?tab=t.0"
@@ -16738,8 +16839,12 @@
       "solutions": []
     },
     {
-      "topic": "Codeforces Contest",
+      "topic": "Factor + Prime Factor + DP",
       "session": [
+        {
+          "title": "Codeforces Contest",
+          "url": "https://drive.google.com/file/d/1HwO2l5119Qdq-5TrPwBpq6IQ8WKy4Spk/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1j3YePXKOUbK9yIk5DoK5DiBmhzGPN5IKOuAOPnPgXfw/edit?tab=t.0"
@@ -16749,8 +16854,12 @@
       "solutions": []
     },
     {
-      "topic": "Codeforces Contest",
+      "topic": "Math Equation + Cases",
       "session": [
+        {
+          "title": "Codeforces Contest",
+          "url": "https://drive.google.com/file/d/1PtqriMVX1h8Dz51H18azNfurh59YGV3l/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1a64u2aceUq0if9kJDl9V5t6jhZgb7-JUmkve-blEw74/edit?tab=t.0"
@@ -16760,8 +16869,16 @@
       "solutions": []
     },
     {
-      "topic": "Codechef Contest part 1\n\nPart - 2",
+      "topic": "Greedy + Combinatorics 19",
       "session": [
+        {
+          "title": "Codechef Contest part 1",
+          "url": "https://drive.google.com/file/d/1bVCI0b4q1m4IQELAmAW93Ynzj2aZ7nMC/view?usp=sharing"
+        },
+        {
+          "title": "Part - 2",
+          "url": "https://drive.google.com/file/d/1b-vP_mVPnCqT8v18_lWDIduFyquV6zhl/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1qFzaD-NqdRkyATyP8RJ-uBOB0ATEblEkRIGd0SXQz2Y/edit"
@@ -16771,8 +16888,12 @@
       "solutions": []
     },
     {
-      "topic": "Apple OA",
+      "topic": "Bit Manipulation + Combinatorics 20",
       "session": [
+        {
+          "title": "Apple OA",
+          "url": "https://drive.google.com/file/d/1CQq1sIdIHwsyNKTnRQSRp1_PqcR2ccyl/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/19acVrUO0TzjL-i9UPfCKmLJ1A6Dg9CkzvOFuDBcs6TE/edit"
@@ -16782,8 +16903,12 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Contest",
+      "topic": "DP + Combinatorics 21",
       "session": [
+        {
+          "title": "Leetcode Contest",
+          "url": "https://drive.google.com/file/d/1JIHeFpBehAFISKowEc0W-e6W0Ub16m7D/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1OVk45ebM2k6Vmdv6tXuV26YePNfvcDdd0EVuO2i0PE8/edit?tab=t.0"
@@ -16793,8 +16918,12 @@
       "solutions": []
     },
     {
-      "topic": "Codechef Contest",
+      "topic": "Combinatorics 22",
       "session": [
+        {
+          "title": "Codechef Contest",
+          "url": "https://drive.google.com/file/d/13Pha9FdusbdJkSEw7nFi_uwOlEE0ujQa/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1B44bGRUyVoqBHk7E-wwsHPN46j0-BJLru31VVCJvFR4/edit?tab=t.0"
@@ -16804,9 +16933,12 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Contest",
+      "topic": "DP + Combinatorics (23)",
       "session": [
         {
+          "title": "Leetcode Contest",
+          "url": "https://drive.google.com/file/d/1AAIGvYozLtN005vhUU9T4tZ6BP7nQncB/view?usp=sharing"
+        },{
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1hjmdXRJDxYPJTP7oblS8aY3bcEtFFXK1FuoR0pmsAic/edit?tab=t.0"
         }
@@ -16815,9 +16947,13 @@
       "solutions": []
     },
     {
-      "topic": "Codechef 2100 Rating Problem  Session Contest",
+      "topic": "Math +",
       "session": [
         {
+          "title": "Codechef ",
+          "url": "https://drive.google.com/file/d/1oDwzENOql8fTEuqld--HpGIcS5k3cLOD/view?usp=sharing"
+        },
+         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1jyBX7Tlz9PyjEXj2Nj9o8AQQDqt_JmhwlDLB_Jnp0mw/edit?tab=t.0"
         }
@@ -16826,10 +16962,28 @@
       "solutions": []
     },
     {
-      "topic": "Rubrik OA.",
+      "topic": "Distribution(24)",
       "session": [
         {
-          "title": "Analysis Doc",
+          "title": "2100 Rating Problem  Session Contest  ",
+          "url": "https://drive.google.com/file/d/1oDwzENOql8fTEuqld--HpGIcS5k3cLOD/view?usp=sharing"
+        }
+         
+      ],
+      "questions": [],
+      "solutions": []
+    },
+    
+
+    {
+      "topic": "Math + Distribution      (25)",
+      "session": [
+        {
+          "title": "Rubrik OA.",
+          "url": "https://drive.google.com/file/d/1sjcIGVUJ12h5tfsJ52MsJ_fEc5rPgpQX/view?usp=sharing"
+        },
+        {
+          "title": "Rubrik OA.",
           "url": "https://docs.google.com/document/d/1nrCxJQ97W7qYIV_5cjHjC16Gh1P-fe8sOocN5ZSmdEk/edit?tab=t.0"
         }
       ],
@@ -16837,8 +16991,12 @@
       "solutions": []
     },
     {
-      "topic": "Atlassian OA .",
+      "topic": "Math + nCR   (26)",
       "session": [
+        {
+          "title": "Atlassian OA .",
+          "url": "https://drive.google.com/file/d/1lWL4mx_dG3jDO9K-IURIU9XAwryp4zIM/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1cnE4lOCJWZBaZibbCyTtC0nH2n7eH9selvUqIPwIToQ/edit?tab=t.0"
@@ -16848,8 +17006,12 @@
       "solutions": []
     },
     {
-      "topic": "6 star Codechef Problem Contest P0\n\n\n6 star Problem Contest P1",
+      "topic": "Math + nCR   (27)",
       "session": [
+        {
+          "title": "6 star Codechef Problem Contest ",
+          "url": "https://docs.google.com/document/d/1uiXXTRSmB8Cfox66PQVGRLIJ5_AQyfK2lhtAa_y_Hhk/edit?tab=t.0"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1wtaE4i-EBA0WC5p-009qr57mbGtZN6BWK7Ynwy37S6w/edit?tab=t.0"
@@ -16859,8 +17021,12 @@
       "solutions": []
     },
     {
-      "topic": "6 star Codechef Problem Contest",
+      "topic": "Math + nCR (29)",
       "session": [
+        {
+          "title": "Rubrik OA .  ",
+          "url": "https://drive.google.com/file/d/1ZQ3poaypnatWvzmTGEoOl-u37xqtQ5L1/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1uiXXTRSmB8Cfox66PQVGRLIJ5_AQyfK2lhtAa_y_Hhk/edit?tab=t.0"
@@ -16870,8 +17036,12 @@
       "solutions": []
     },
     {
-      "topic": "Rubrik OA .",
+      "topic": "Math +nCR +Star and Bar (30)",
       "session": [
+        {
+          "title": "Rubrik OA Hard.",
+          "url": "https://drive.google.com/file/d/17l-I4aWdWilSd44_CRaMIrP5MIiwX5t_/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1mFVTsyw4iUFrYuakleaqmiNK7Lysu7LCEL8D86qS-V4/edit?tab=t.0"
@@ -16880,21 +17050,15 @@
       "questions": [],
       "solutions": []
     },
-    {
-      "topic": "Rubrik OA Hard.",
-      "session": [
-        {
-          "title": "Doc",
-          "url": "https://docs.google.com/document/d/1mFVTsyw4iUFrYuakleaqmiNK7Lysu7LCEL8D86qS-V4/edit?tab=t.0"
-        }
-      ],
-      "questions": [],
-      "solutions": []
-    },
+    
     { "topic": "Bit Masking" },
     {
       "topic": "Microsoft OA Session 1",
       "session": [
+        {
+          "title": "Microsoft OA Session 1",
+          "url": "https://drive.google.com/file/d/1244JnakWYICm21feS9VB7gyvel4xvYv-/view?usp=sharing"
+        },
         {
           "title": "Q",
           "url": "https://docs.google.com/document/d/1V_AJraTp12AXORlHQs-yepVpd7WDwp3h3bfgPvnXugo/edit"
