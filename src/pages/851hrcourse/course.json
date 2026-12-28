@@ -17509,7 +17509,98 @@
       "questions": [],
       "solutions": []
     },
-   
+{ "topic": "Inversion Count" },
+    {
+      "topic": "Session 1",
+      "session": [
+        {
+          "title": "Uber SDE Interview Session",
+          "url": "https://drive.google.com/file/d/1C2ixfvutKjHJlsJ_z64fGq9q1cWuZI0v/view?usp=sharing"
+        },
+        {
+          "title": "Uber SDE Interview Session-2",
+          "url": "https://drive.google.com/file/d/1jub2PQkWqZh3yClchT6fVlJOgsqLJuSl/view?usp=sharing"
+        },
+        {
+          "title": "Q",
+          "url": "https://docs.google.com/document/d/1WxyIoFwf4JF9ebLIz22kCwiSjVz_uA1zjJxfZS4fhjE/edit"
+        }
+      ],
+      
+      "solutions": [
+        {
+          "title": "C++",
+          "url": "https://ideone.com/Rg6oKu"
+        },
+        {
+          "title": "Java",
+          "url": "https://ideone.com/hsWPIU"
+        },
+         {
+          "title": "python",
+          "url": "https://ideone.com/vSxlsl"
+        }
+      ]
+    },
+
+
+    {
+      "topic": "Session 2",
+      "session": [
+
+        {
+          "title": "Segment Tree(Upcoming)",
+          "url": "#"
+        }
+        
+      ]
+      
+    },
+    {
+      "topic": "Session 3",
+      "session": [
+
+        {
+          "title": "DP(Upcoming)",
+          "url": "#"
+        }
+        
+      ]
+      
+    },
+    {
+      "topic": "Session 4",
+      "session": [
+
+        {
+          "title": "Codechef Contest Session",
+          "url": "https://drive.google.com/file/d/1rAROxKaWlZwlpMwdBDDhmi7GnBn0Y2D_/view?usp=sharing"
+        },
+        {
+          "title": "Codechef Contest Session",
+          "url": "https://docs.google.com/document/d/1NKb9uIgQRmfoQ-4E7k05xIO-lwR7_SQ_Paa2mtg1Lhc/edit"
+        }
+        
+      ]
+      
+    },
+    {
+      "topic": "Session 5(Permutation to Graph cycles)",
+      "session": [
+
+        {
+          "title": "Codechef Contest",
+          "url": "https://drive.google.com/file/d/1N7lOBgkbx74jk7Op9bQ4YAIemT9OsUll/view?usp=sharing"
+        },
+        {
+          "title": "Codechef Contest Session",
+          "url": "https://docs.google.com/document/d/17XnphWdzL7y9y4WUnUOwYkCTZARxjYwcc1WIQJHIqmk/edit?tab=t.0"
+        }
+        
+      ]
+      
+    },
+
     { "topic": "Sorted Sets [PBDS]" },
     {
       "topic": "Intro[1]",
