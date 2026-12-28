@@ -17365,53 +17365,66 @@
       "solutions": []
     },
     { "topic": "Inversion Count + Permutations" },
-    {
-      "topic": "Uber SDE Interview Session\n\nPart - 2",
-      "session": [
-        {
-          "title": "Doc",
-          "url": "https://docs.google.com/document/d/1WxyIoFwf4JF9ebLIz22kCwiSjVz_uA1zjJxfZS4fhjE/edit"
-        }
-      ],
-      "questions": [{ "title": "C++", "url": "https://ideone.com/Rg6oKu" }],
-      "solutions": [
-        { "title": "C++ - Java", "url": "https://ideone.com/hsWPIU" },
-        { "title": "Java - Py", "url": "https://ideone.com/vSxlsl" }
-      ]
-    },
-    {
-      "topic": "Segment Tree(Upcoming)",
-      "session": [],
-      "questions": [],
-      "solutions": []
-    },
-    {
-      "topic": "DP(Upcoming)",
-      "session": [],
-      "questions": [],
-      "solutions": []
-    },
-    {
-      "topic": "Codechef Contest Session",
-      "session": [
-        {
-          "title": "Doc",
-          "url": "https://docs.google.com/document/d/1NKb9uIgQRmfoQ-4E7k05xIO-lwR7_SQ_Paa2mtg1Lhc/edit"
-        }
-      ],
-      "questions": [],
-      "solutions": []
-    },
-    {
-      "topic": "Codechef Contest",
-      "session": [
-        {
-          "title": "Doc",
-          "url": "https://docs.google.com/document/d/17XnphWdzL7y9y4WUnUOwYkCTZARxjYwcc1WIQJHIqmk/edit?tab=t.0"
-        }
-      ],
-      "questions": [],
-      "solutions": []
-    }
+    [
+  {
+    "topic": "Uber SDE Interview Session\n\nPart - 2",
+    "session": [
+      {
+        "title": "Doc",
+        "url": "https://docs.google.com/document/d/1WxyIoFwf4JF9ebLIz22kCwiSjVz_uA1zjJxfZS4fhjE/edit"
+      }
+    ],
+    "questions": [
+      {
+        "title": "C++",
+        "url": "https://ideone.com/Rg6oKu"
+      }
+    ],
+    "solutions": [
+      {
+        "title": "C++ - Java",
+        "url": "https://ideone.com/hsWPIU"
+      },
+      {
+        "title": "Java - Py",
+        "url": "https://ideone.com/vSxlsl"
+      }
+    ]
+  },
+  {
+    "topic": "Segment Tree(Upcoming)",
+    "session": [],
+    "questions": [],
+    "solutions": []
+  },
+  {
+    "topic": "DP(Upcoming)",
+    "session": [],
+    "questions": [],
+    "solutions": []
+  },
+  {
+    "topic": "Codechef Contest Session",
+    "session": [
+      {
+        "title": "Doc",
+        "url": "https://docs.google.com/document/d/1NKb9uIgQRmfoQ-4E7k05xIO-lwR7_SQ_Paa2mtg1Lhc/edit"
+      }
+    ],
+    "questions": [],
+    "solutions": []
+  },
+  {
+    "topic": "Codechef Contest",
+    "session": [
+      {
+        "title": "Doc",
+        "url": "https://docs.google.com/document/d/17XnphWdzL7y9y4WUnUOwYkCTZARxjYwcc1WIQJHIqmk/edit?tab=t.0"
+      }
+    ],
+    "questions": [],
+    "solutions": []
+  }
+]
   ]
 }
