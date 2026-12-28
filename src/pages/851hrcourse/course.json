@@ -17087,7 +17087,7 @@
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
-        },
+        }
       ],
       "questions": [],
       "solutions": []
@@ -17204,7 +17204,6 @@
       "questions": [],
       "solutions": []
     },
-   
    
     { "topic": "Sorted Sets [PBDS]" },
     {
