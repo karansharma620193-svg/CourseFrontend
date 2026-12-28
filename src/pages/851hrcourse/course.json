@@ -17249,47 +17249,29 @@
       "questions": [],
       "solutions": []
     },
+    { "topic": "Inversion Count + Permutations" },
     {
-  "topics": [
-    {
-      "topic": "Inversion Count + Permutations",
-      "session": [],
-      "questions": [],
-      "solutions": []
-    },
-    {
-      "topic": "Uber SDE Interview Session Part - 2",
+      "topic": "Uber SDE Interview Session\n\nPart - 2",
       "session": [
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1WxyIoFwf4JF9ebLIz22kCwiSjVz_uA1zjJxfZS4fhjE/edit"
         }
       ],
-      "questions": [
-        {
-          "title": "C++",
-          "url": "https://ideone.com/Rg6oKu"
-        }
-      ],
+      "questions": [{ "title": "C++", "url": "https://ideone.com/Rg6oKu" }],
       "solutions": [
-        {
-          "title": "C++ - Java",
-          "url": "https://ideone.com/hsWPIU"
-        },
-        {
-          "title": "Java - Py",
-          "url": "https://ideone.com/vSxlsl"
-        }
+        { "title": "C++ - Java", "url": "https://ideone.com/hsWPIU" },
+        { "title": "Java - Py", "url": "https://ideone.com/vSxlsl" }
       ]
     },
     {
-      "topic": "Segment Tree (Upcoming)",
+      "topic": "Segment Tree(Upcoming)",
       "session": [],
       "questions": [],
       "solutions": []
     },
     {
-      "topic": "DP (Upcoming)",
+      "topic": "DP(Upcoming)",
       "session": [],
       "questions": [],
       "solutions": []
@@ -17316,7 +17298,5 @@
       "questions": [],
       "solutions": []
     }
-  ]
-}
   ]
 }
