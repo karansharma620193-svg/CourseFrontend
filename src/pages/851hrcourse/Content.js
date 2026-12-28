@@ -124,8 +124,19 @@ const loadProgress = () => {
   }
 };
 
+const YOUTUBE_ID =
+  /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/;
+
 const convertToViewerUrl = (url) => {
   if (!url) return "";
+
+  const video = url.match(YOUTUBE_ID);
+  if (video) {
+    // Keeps a start time such as ?t=90 or ?t=90s
+    const start = url.match(/[?&](?:t|start)=(\d+)s?(?=&|#|$)/);
+    const query = start ? `?start=${start[1]}` : "";
+    return `https://www.youtube.com/embed/${video[1]}${query}`;
+  }
 
   const file = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
   if (file) return `https://drive.google.com/file/d/${file[1]}/preview`;
@@ -401,7 +412,7 @@ const ResourceViewer = ({ resource, onClose }) => {
     title: resource?.title,
     className: "absolute inset-0 h-full w-full border-0",
     sandbox: "allow-scripts allow-same-origin allow-forms allow-presentation",
-    referrerPolicy: "no-referrer",
+    referrerPolicy: "strict-origin-when-cross-origin",
     loading: "lazy",
   };
 
