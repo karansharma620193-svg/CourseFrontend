@@ -17051,6 +17051,10 @@
       "topic": "Introduction Session 1",
       "session": [
         {
+          "title": "Introduction Session 1",
+          "url": "https://drive.google.com/file/d/1j2I5koLySl58s3Dp3z8CfVfAshrhcfKZ/view?usp=sharing"
+        },
+         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
         }
@@ -17061,6 +17065,10 @@
     {
       "topic": "Introduction Session 2",
       "session": [
+        {
+          "title": "Introduction Session 2",
+          "url": "https://drive.google.com/file/d/1_PSTL0UyGSjT-eK8H7-V1jimlxOzxAYi/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
@@ -17073,9 +17081,13 @@
       "topic": "Session 3",
       "session": [
         {
+          "title": "Session 3",
+          "url": "https://drive.google.com/file/d/127iYRfURac8wIzKMI_jLwg6MZhW0IADj/view?usp=sharing"
+        },
+        {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
-        }
+        },
       ],
       "questions": [],
       "solutions": []
@@ -17083,6 +17095,10 @@
     {
       "topic": "Session 4",
       "session": [
+        {
+          "title": "Session 4",
+          "url": "https://drive.google.com/file/d/1krElB-JKCUEY8P_L0mg_dDwWllsF0jFp/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/12ZEQqdkqdDWTiI7tGS-i6i6dmRnhm3ddgm7czOAay6c/edit"
@@ -17094,6 +17110,11 @@
     {
       "topic": "Google SDE3 interview 5",
       "session": [
+
+         {
+          "title": "Google SDE3 interview 5",
+          "url": "https://drive.google.com/file/d/1WAl8Vbx0ChEBZggj4xz99FB7zzkOZO5s/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1i6fNJla0FqtlM2-KcCVhxaJtyLY_8anzMYexu3GhSo4/edit"
@@ -17103,8 +17124,13 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Biweekly Contest Session",
+      "topic": "Segment Tree [6]",
       "session": [
+
+        {
+          "title": "Leetcode Biweekly Contest Session",
+          "url": "https://drive.google.com/file/d/14nwOFK4h9tHhYmXeycmEuf7Dnn_c0esg/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1MIFTIFGOQu_pA9nilr29Q_R-Gi4DLxqk5mjlJ-RdWf4/edit"
@@ -17136,8 +17162,17 @@
       ]
     },
     {
-      "topic": "Leetcode Contest P1\n\nLeetcode Contest P2",
+      "topic": "Segment Tree [7]",
       "session": [
+
+        {
+          "title": "Leetcode Contest P1",
+          "url": "https://drive.google.com/file/d/1zM2YnvczoHjC35rsSJheiYGN3VE9abNP/view?usp=sharing"
+        },
+        {
+          "title": "Leetcode Contest P2 ",
+          "url": "https://drive.google.com/file/d/1iSz2MRjI257Ork1qG22EQOpIaw4ZjyHR/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1UZB3ebOKdMZbEvS1KkFaKEebp6Zt5RnoAk6aUAAILIc/edit?usp=sharing"
@@ -17147,9 +17182,21 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Contest P1\n\nLeetcode Contest P2\n\nLeetcode Contest P3",
+      "topic": "[LIS DP + Segment Tree]",
       "session": [
         {
+          "title": "Leetcode Contest P1",
+          "url": "https://drive.google.com/file/d/1p6jf_K7MaKGLdWzip0dW6nzoZDVy6kBv/view?usp=sharing"
+        },
+        {
+          "title": "Leetcode Contest P2",
+          "url": "https://drive.google.com/file/d/1urytwtbJrlGI-SaSj1ggZeMVhAIef2Je/view?usp=sharing"
+        },
+         {
+          "title": "Leetcode Contest P3",
+          "url": "https://drive.google.com/file/d/1mbhIPhZqN9_TMdg8qiTCTmYp6JGdt_xd/view?usp=sharing"
+        },
+          {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1Pfr_RT1wq7GUbOUeTyJOp9joCEXCIkx1hSlRE3g3zMY/edit?tab=t.0"
         }
