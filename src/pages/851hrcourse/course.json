@@ -16919,8 +16919,17 @@
     },
     { "topic": "Matrices + Geometry" },
     {
-      "topic": "Prefix Sum on Matrix",
+      "topic": "Matrix",
       "session": [
+
+        {
+          "title": "Prefix Sum on",
+          "url": "https://drive.google.com/file/d/1uLf4jUGwWGwqU7ivzMZNWPSJ_LMBIxDX/view?usp=sharing"
+        },
+        {
+          "title": "Matrix",
+          "url": "https://drive.google.com/file/d/1uLf4jUGwWGwqU7ivzMZNWPSJ_LMBIxDX/view?usp=sharing"
+        },
         {
           "title": "Thought",
           "url": "https://docs.google.com/document/d/1jW2keH8yHAuC4Q1L4F9PcCE5FjBl4aMTk1QX0TsCM7c/edit?addon_store"
@@ -16930,8 +16939,12 @@
       "solutions": []
     },
     {
-      "topic": "Intuit OA",
+      "topic": "Matrix",
       "session": [
+         {
+          "title": "Intuit OA",
+          "url": "https://drive.google.com/file/d/1xwjFAzbchJWtBcE9210TL_rf9SPSWDkl/view?usp=sharing"
+        },
         {
           "title": "Q.",
           "url": "https://docs.google.com/document/d/1mpKwPTDWbO3TvXVqALySOAugLqpEf7AgMxL2rDQSxbY/edit"
@@ -16941,8 +16954,12 @@
       "solutions": []
     },
     {
-      "topic": "Intuit OA",
+      "topic": "Matrix",
       "session": [
+        {
+          "title": "Intuit OA",
+          "url": "https://drive.google.com/file/d/1nVUSJYsffy5y9tkP376zxAYgXCfc4pyj/view?usp=sharing"
+        },
         {
           "title": "Q.",
           "url": "https://docs.google.com/document/d/1-USZp5_aApQUevmLVqru47A64o9QI0grLB5uC3KeddU/edit"
@@ -16952,8 +16969,20 @@
       "solutions": []
     },
     {
-      "topic": "Google SWE Interview Part - 1\nPart-2\nPart-3",
+      "topic": "Matrix",
       "session": [
+        {
+          "title": "Google SWE Interview Part - 1",
+          "url": "https://drive.google.com/file/d/1K7NK5ia3k9RXhwrvCdq1imy1-hvNHBSj/view?usp=sharing"
+        },
+         {
+          "title": "Google SWE Interview Part - 2",
+          "url": "https://drive.google.com/file/d/1slW_5GP8HpCw9e3cwsfovlvwE36kZEH7/view?usp=sharing"
+        },
+         {
+          "title": "Google SWE Interview Part - 3",
+          "url": "https://drive.google.com/file/d/10Yz8yAbow-yPQDVLFW1qUhUdywAV1GNv/view?usp=sharing"
+        },
         {
           "title": "Q.",
           "url": "https://docs.google.com/document/d/1Kwh2mIHg4zpnrDM4jPefiI9H737-I7sX3wbmOVJQayM/edit"
@@ -16963,8 +16992,12 @@
       "solutions": []
     },
     {
-      "topic": "Google OA Session",
+      "topic": "Matrix",
       "session": [
+         {
+          "title": "Google OA Session. ",
+          "url": "https://drive.google.com/file/d/1C40PuNco4yzyeQOrXGlqfCZrPxoxPZ7F/view?usp=sharing"
+        },
         {
           "title": "doc",
           "url": "https://docs.google.com/document/d/1l7kysN9GKCY-Ti8OLrJGRopA2mPUeEoKAJQj57AzIWY/edit?tab=t.0"
@@ -16974,8 +17007,12 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Contest",
+      "topic": "Matrix",
       "session": [
+        {
+          "title": "Leetcode Contest",
+          "url": "https://drive.google.com/file/d/1i1_zAtT3WEZi93APDLCaPDTzPi8uRW1r/view?usp=sharing"
+        },
         {
           "title": "Q.",
           "url": "https://docs.google.com/document/d/1oFmJSo-irKI4RsFkV5FK1l3owki3whODiviCO1fXkmc/edit"
@@ -16985,8 +17022,13 @@
       "solutions": []
     },
     {
-      "topic": "Leetcode Contest Problem",
+      "topic": "Matrix",
       "session": [
+
+        {
+          "title": "Leetcode Contest Problem",
+          "url": "https://drive.google.com/file/d/1-8kp5BdD-xdaHaz6CtLRiuIEe0lnXICm/view?usp=sharing"
+        },
         {
           "title": "Doc",
           "url": "https://docs.google.com/document/d/1JrVU2I1xETOkt2jKUQzw8MSIYjVEkJsCWvvSsoCThNY/edit"
@@ -17365,11 +17407,7 @@
       "solutions": []
     },
 
-
-
-    
-    { "topic": "Inversion Count + Permutations" },
-    [
+[
   {
     "topic": "Uber SDE Interview Session\n\nPart - 2",
     "session": [
@@ -17430,5 +17468,7 @@
     "solutions": []
   }
 ]
+
+    
   ]
 }
